@@ -23,7 +23,8 @@ RSpec.describe Etassia::Notation::PlantUML do
   end
 
   def offsets(svg)
-    box = REXML::XPath.first(svg, "//rect[@height='48']")
+    # The box height is a Float, so it renders as "48.0".
+    box = REXML::XPath.first(svg, "//rect[@height='48.0']")
     spot = REXML::XPath.first(svg, "//circle")
     rules = REXML::XPath.match(svg, "//line").first(2)
     [attribute(spot, "cx") - attribute(box, "x"),
