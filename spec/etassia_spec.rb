@@ -23,7 +23,7 @@ RSpec.describe Etassia do
     end
 
     it "exposes its loaded version" do
-      expect(Object.const_get(:Etassia).const_get(:VERSION)).to eq("0.1.0")
+      expect(Object.const_get(:Etassia).const_get(:VERSION)).to eq("0.1.1")
     end
   end
 end
