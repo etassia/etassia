@@ -1122,6 +1122,19 @@ RSpec.describe Etassia::Parser::Flowchart do
         expect { node_for(source) }
           .to raise_error(Etassia::Parser::ParseError, /nested too deeply/)
       end
+
+      # The same refusal from the other side of the parser: on some libyaml
+      # builds -- the CI macOS runners among them -- Psych stops an over-deep
+      # document itself with "exceeded maximum nesting depth" inside an
+      # ordinary SyntaxError, so the compose walk never runs.
+      it "refuses it the same way when Psych's own parser stops first" do
+        depth_error = Psych::SyntaxError.new("(unknown)", 1, 1, 0, nil,
+                                             "exceeded maximum nesting depth")
+        allow(Psych).to receive(:parse_stream).and_raise(depth_error)
+
+        expect { node_for(source) }
+          .to raise_error(Etassia::Parser::ParseError, /nested too deeply/)
+      end
     end
   end
 

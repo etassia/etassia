@@ -168,8 +168,25 @@ module Etassia
 
         stream.children.first&.children&.first
       rescue Psych::Exception, ArgumentError => e
-        warn "ETASSIA_DIAG frontmatter: #{e.class}: #{e.message}"
-        raise MalformedFrontmatter, "Malformed frontmatter."
+        raise MalformedFrontmatter, refusal_message(e)
+      end
+
+      # Psych's parser refuses a document nested past its own limit BEFORE
+      # the walk reaches MAX_NESTING, and it refuses as a SyntaxError like
+      # any other malformed input. Measured on the CI macOS runners, where
+      # `title: [[[[...` never reaches the walk at all:
+      # "exceeded maximum nesting depth". That is the same refusal the walk
+      # and the SystemStackError guard already make, so it reads the same,
+      # and every other SyntaxError stays "Malformed frontmatter."
+      def refusal_message(error)
+        return "Malformed frontmatter." unless depth_refusal?(error)
+
+        "Frontmatter is nested too deeply."
+      end
+
+      def depth_refusal?(error)
+        error.is_a?(Psych::SyntaxError) &&
+          error.message.include?("exceeded maximum nesting depth")
       end
 
       # Bytes that are not valid text are not whitespace, and asking the
