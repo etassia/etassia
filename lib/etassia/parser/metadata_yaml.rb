@@ -217,7 +217,8 @@ module Etassia
         raise ParseError, "Malformed metadata." unless documents.one?
 
         documents.first.children.first
-      rescue Psych::Exception
+      rescue Psych::Exception => e
+        warn "ETASSIA_DIAG metadata: #{e.class}: #{e.message}"
         raise ParseError, "Malformed metadata."
       end
 

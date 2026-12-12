@@ -167,7 +167,8 @@ module Etassia
         reject_multiple if stream.children.length > 1
 
         stream.children.first&.children&.first
-      rescue Psych::Exception, ArgumentError
+      rescue Psych::Exception, ArgumentError => e
+        warn "ETASSIA_DIAG frontmatter: #{e.class}: #{e.message}"
         raise MalformedFrontmatter, "Malformed frontmatter."
       end
 
