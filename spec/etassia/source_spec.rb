@@ -24,6 +24,14 @@ module SourceSpecHelpers
   end
   module_function :deep_map
 
+  # Psych's own complaint about a document, as the parser raises it. The
+  # CI macOS runners stop an over-deep document here, so this is how that
+  # answer is reproduced on a platform whose libyaml parses it instead.
+  def parser_error(message)
+    Psych::SyntaxError.new("(unknown)", 1, 1, 0, nil, message)
+  end
+  module_function :parser_error
+
   def alias_chain(links)
     lines = ["k0: &a0 [x]"]
     (1..links).each { |i| lines << "k#{i}: &a#{i} [*a#{i - 1}]" }
@@ -1134,6 +1142,30 @@ RSpec.describe Etassia::Source do
       it "refuses ten thousand rather than exhausting the stack" do
         expect { described_class.title(deep_nest(10_000)) }
           .to raise_error(Etassia::Source::MalformedFrontmatter, /deeply/)
+      end
+
+      # The other platform's answer to the same document. Psych's parser
+      # refuses an over-deep document itself on some libyaml builds -- the
+      # CI macOS runners among them -- with "exceeded maximum nesting
+      # depth" inside an ordinary SyntaxError, so the walk never runs and
+      # the refusal has to be recognised where the parser raises it.
+      it "refuses it the same way when Psych's own parser stops first" do
+        allow(Psych).to receive(:parse_stream)
+          .and_raise(parser_error("exceeded maximum nesting depth"))
+
+        expect { described_class.title("title: T") }
+          .to raise_error(Etassia::Source::MalformedFrontmatter, /deeply/)
+      end
+
+      # Any other parser complaint is still an ordinary malformed document:
+      # the depth message is reserved for the depth refusal.
+      it "keeps an ordinary parser complaint malformed, not deep" do
+        allow(Psych).to receive(:parse_stream)
+          .and_raise(parser_error("did not find expected key"))
+
+        expect { described_class.title("title: [T") }
+          .to raise_error(Etassia::Source::MalformedFrontmatter,
+                          /Malformed frontmatter/)
       end
 
       it "refuses a long alias chain the same way" do

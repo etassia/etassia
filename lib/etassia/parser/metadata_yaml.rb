@@ -218,8 +218,24 @@ module Etassia
 
         documents.first.children.first
       rescue Psych::Exception => e
-        warn "ETASSIA_DIAG metadata: #{e.class}: #{e.message}"
-        raise ParseError, "Malformed metadata."
+        raise ParseError, refusal_message(e)
+      end
+
+      # The case frontmatter meets too: Psych refuses a document nested past
+      # its own limit before the compose walk can, with "exceeded maximum
+      # nesting depth" inside an ordinary SyntaxError. Measured on the CI
+      # macOS runners; the local libyaml parses the document and lets the
+      # walk's SystemStackError guard answer instead. Same refusal, same
+      # message, and every other SyntaxError stays "Malformed metadata."
+      def refusal_message(error)
+        return "Malformed metadata." unless depth_refusal?(error)
+
+        "Metadata nested too deeply."
+      end
+
+      def depth_refusal?(error)
+        error.is_a?(Psych::SyntaxError) &&
+          error.message.include?("exceeded maximum nesting depth")
       end
 
       # Two characters the two parsers read differently, and neither leaves
