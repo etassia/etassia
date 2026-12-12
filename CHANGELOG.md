@@ -37,6 +37,17 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 - Etassia now requires Ruby 3.3 or newer and elkrb `~> 2.0`. elkrb 2 itself
   requires Ruby 3.3.
 
+## [0.1.1] - 2026-12-12
+
+### Changed
+
+- Etassia depends on `lutaml` `~> 0.12.0` instead of the retired
+  `lutaml-model` `~> 0.8.x`.
+- Rendered SVG writes an integral Float with its trailing `.0`: a bent
+  link carries `stroke-width="4.0"` and a class box `height="48.0"`,
+  while a value that stays an Integer keeps its bare spelling, so a
+  straight link still carries `stroke-width="4"`.
+
 ## [0.2.0] - 2026-10-16
 
 ### Added
