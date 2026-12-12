@@ -11,10 +11,16 @@ RSpec.describe Etassia::Notation::PlantUML::Component do
   before { Etassia::Notation.register(Etassia::Notation::PlantUML) }
 
   # A link's line, which is a path once it bends and a line when straight.
+  # A bent link's width is a Float and renders as "4.0"; a straight one
+  # carries the parsed digits and renders as "4". Both spell the same
+  # four-pixel line.
   def thick_lines(body)
     root = svg_root(render(body))
-    REXML::XPath.match(root,
-                       "//*[(self::line or self::path) and @stroke-width='4']")
+    REXML::XPath.match(
+      root,
+      "//*[(self::line or self::path) and " \
+      "(@stroke-width='4' or @stroke-width='4.0')]",
+    )
   end
 
   def parse_component(body)
