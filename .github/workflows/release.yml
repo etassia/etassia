@@ -96,6 +96,8 @@ jobs:
 
       - name: push version commit and tag
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           tag="v$TARGET_VERSION"
           if git rev-parse --verify --quiet "refs/tags/$tag"; then
             test "$(git rev-list -n 1 "$tag")" = "$(git rev-parse HEAD)"
