@@ -129,7 +129,7 @@ module WorkflowHelpers
       "experimental" => [false],
       "shard" => shards,
       "exclude" => expected_unsharded_cells(shards.drop(1)),
-      "include" => expected_ruby4_cells(shards),
+      "include" => expected_ruby4_cells(shards) + expected_ruby41_cells,
     }
   end
 
@@ -150,9 +150,24 @@ module WorkflowHelpers
     end
   end
 
+  # Ruby 4.1 is experimental on Ubuntu and macOS: ruby-builder ships no 4.1
+  # build for Windows, so that cell cannot be queued.
+  def expected_ruby41_cells
+    %w[ubuntu-latest macos-latest].map do |os|
+      { "os" => os, "ruby" => "4.1", "experimental" => true }
+    end
+  end
+
   def unit_rake_step(jobs)
     jobs.fetch("unit").fetch("steps").find do |step|
       step["run"] == "bundle exec rake"
+    end
+  end
+
+  def setup_ruby_refs(files)
+    files.flat_map do |file|
+      WorkflowPins.uses_of(YAML.safe_load_file(file))
+        .select { |ref| ref.start_with?("ruby/setup-ruby@") }
     end
   end
 end
@@ -177,6 +192,13 @@ RSpec.describe WorkflowPins, :aggregate_failures do
       expect(problems).to eq([])
     end
 
+    it "keeps ruby/setup-ruby on the floating v1 tag in every workflow" do
+      refs = setup_ruby_refs(workflow_files)
+
+      expect(refs).not_to be_empty
+      expect(refs.uniq).to eq(["ruby/setup-ruby@v1"])
+    end
+
     {
       "actions/checkout@v4" => true,
       "actions/checkout@main" => true,
@@ -186,6 +208,9 @@ RSpec.describe WorkflowPins, :aggregate_failures do
       "actions/checkout@11D5960A326750D5838078E36CF38B85AF677262" => true,
       "./.github/workflows/links.yml" => false,
       "metanorma/ci/.github/workflows/x.yml@main" => true,
+      "ruby/setup-ruby@v1" => false,
+      "ruby/setup-ruby@master" => true,
+      "ruby/setup-ruby@v2" => true,
     }.each do |ref, rejected|
       it "#{rejected ? 'rejects' : 'accepts'} #{ref}" do
         expect(described_class.unpinned(workflow_with(ref)))

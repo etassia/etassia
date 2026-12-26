@@ -4,9 +4,12 @@ require "yaml"
 
 # Rejects any external `uses:` that is not pinned to a 40-hex commit SHA, and
 # any non-reusable job without `timeout-minutes`. Local `./` references are
-# ours, not external.
+# ours, not external. `ruby/setup-ruby@v1` is the one floating ref: it resolves
+# the Ruby version list from its own ref, so a SHA pin cannot install a Ruby
+# released after the pin.
 module WorkflowPins
   SHA_REF = /\A[^@\s]+@[0-9a-f]{40}\z/
+  FLOATING_REFS = %w[ruby/setup-ruby@v1].freeze
 
   module_function
 
@@ -18,9 +21,12 @@ module WorkflowPins
   end
 
   def unpinned(workflow)
-    uses_of(workflow).reject do |ref|
-      ref.start_with?("./") || ref.match?(SHA_REF)
-    end
+    uses_of(workflow).reject { |ref| pinned?(ref) }
+  end
+
+  # A ref is pinned when it is ours, a 40-hex SHA, or the one floating ref.
+  def pinned?(ref)
+    ref.start_with?("./") || ref.match?(SHA_REF) || FLOATING_REFS.include?(ref)
   end
 
   # Jobs that call a reusable workflow cannot carry timeout-minutes.

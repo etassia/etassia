@@ -35,6 +35,7 @@ RSpec.describe WorkflowPins do
         4.0|ubuntu-latest||true 4.0|macos-latest||true
         4.0|windows-latest|1/3|true 4.0|windows-latest|2/3|true
         4.0|windows-latest|3/3|true
+        4.1|ubuntu-latest||true 4.1|macos-latest||true
       ]
     end
 
