@@ -4,7 +4,7 @@
 
 | Lane | Aggregator (required check) | Contents today | Budget |
 |---|---|---|---|
-| Fast | `fast-lane` | `unit` (`bundle exec rake` on Ruby 3.3/3.4 stable and 4.0 experimental x ubuntu/macos/windows), `pins`, `oracle-toolchain`, `scoreboard-baseline`, `lint` (`bundle exec rubocop` and `bundle exec rake lint:debt:check`) | < 10 min |
+| Fast | `fast-lane` | `unit` (`bundle exec rake` on Ruby 3.3/3.4 stable, 4.0 experimental x ubuntu/macos/windows, and 4.1 experimental x ubuntu/macos), `pins`, `oracle-toolchain`, `scoreboard-baseline`, `lint` (`bundle exec rubocop` and `bundle exec rake lint:debt:check`) | < 10 min |
 | Full | `full-lane` | `docs-build` (build_deploy.yml), `links` (links.yml), `conformance` (`rake conformance:check`), `fresh-resolution` (no lockfile, `bundle exec rake`), `plantuml-toolchain` (pinned PlantUML jar + Java 21 + Graphviz, `spec/plantuml/toolchain_probe_spec.rb`), `coverage` (`bundle exec rake coverage:guard`), `scoreboard-baseline` | < 30 min |
 
 `coverage` measures the corpus-excluded suite once and enforces the configured
@@ -82,7 +82,7 @@ Worked example, a conformance job for the full lane:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
-      - uses: ruby/setup-ruby@a0102e0972be65f351c307e2d64b9314a57c8073  # v1
+      - uses: ruby/setup-ruby@v1
         with: { ruby-version: '3.3', bundler-cache: true }
       - run: bundle exec rspec spec/etassia/svg_conformance_spec.rb
   # ...and in full-lane:  needs: [docs-build, links, conformance]
@@ -92,6 +92,10 @@ Worked example, a conformance job for the full lane:
 
 Every external `uses:` is a 40-hex commit SHA with the tag in a trailing
 comment; `scripts/check_workflow_pins.rb` (job `pins`) rejects anything else.
+The one exception is `ruby/setup-ruby@v1`: it resolves the Ruby version list
+from its own ref, so a SHA pin cannot install a Ruby released after that pin.
+It is the only floating ref the checker accepts (`FLOATING_REFS`); `@master`,
+`@v2` and other floating tags are still rejected.
 
 Bump procedure: `gh api repos/<owner>/<repo>/commits/<tag-or-branch> --jq .sha`,
 replace the SHA, update the comment, run `bundle exec rspec spec/workflows`.
@@ -99,8 +103,9 @@ replace the SHA, update the comment, run `bundle exec rspec spec/workflows`.
 ## What generic-rake ran (audit, metanorma/ci@875ae77e)
 
 Explicit now in `unit`: checkout, `ruby/setup-ruby` with bundler cache,
-`bundle exec rake` over Ruby 3.3 and 3.4 as stable versions and Ruby 4.0
-as experimental on macOS, Ubuntu, and Windows. Not carried over: Java 17 setup
+`bundle exec rake` over Ruby 3.3 and 3.4 as stable versions, Ruby 4.0
+as experimental on macOS, Ubuntu, and Windows, and Ruby 4.1 as experimental
+on macOS and Ubuntu (ruby-builder ships no 4.1 build for Windows). Not carried over: Java 17 setup
 (nothing here uses it), recursive submodules (there are none), the
 metanorma tool installers, private fonts. Its `tests-passed` repository
 dispatch moved to the `cascade` job and now fires only on push events
@@ -116,8 +121,8 @@ metanorma's `ruby-matrix.json`, which did not include Etassia's Ruby 3.2 floor.
 `release.yml` is detached from Cimas; no generator is tracked here, so this
 YAML is authoritative. It contains the complete release implementation and
 does not call an external reusable workflow or install a release helper. Its
-only external actions are checkout and Ruby setup, both pinned to immutable
-commit SHAs.
+only external actions are checkout and Ruby setup: checkout is pinned to an
+immutable commit SHA, and Ruby setup floats on `ruby/setup-ruby@v1`.
 
 The manual entrypoint first runs `scripts/check_changelog.rb` with the
 requested version. The publishing job then verifies that the workflow source

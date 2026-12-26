@@ -21,6 +21,8 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-26
+
 ### Added
 
 - `Etassia.render` uses the Rust runtime of the optional `etassia-native` gem
