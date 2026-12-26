@@ -105,7 +105,8 @@ replace the SHA, update the comment, run `bundle exec rspec spec/workflows`.
 Explicit now in `unit`: checkout, `ruby/setup-ruby` with bundler cache,
 `bundle exec rake` over Ruby 3.3 and 3.4 as stable versions, Ruby 4.0
 as experimental on macOS, Ubuntu, and Windows, and Ruby 4.1 as experimental
-on macOS and Ubuntu (ruby-builder ships no 4.1 build for Windows). Not carried over: Java 17 setup
+on macOS and Ubuntu (ruby-builder ships no 4.1 build for Windows).
+Not carried over: Java 17 setup
 (nothing here uses it), recursive submodules (there are none), the
 metanorma tool installers, private fonts. Its `tests-passed` repository
 dispatch moved to the `cascade` job and now fires only on push events
