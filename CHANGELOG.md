@@ -14,10 +14,12 @@ number makes is in [VERSIONING.md](VERSIONING.md).
   entries.
 - **Releasable version**: the release preflight
   (`scripts/check_changelog.rb <next_version>`) passes only when a dated
-  `## [X.Y.Z]` section exists for the version being cut and holds at least one
-  bullet under a category above. Before dispatching a release, a
-  changelog-only PR renames `[Unreleased]` to `[X.Y.Z] - date` and adds a
-  fresh empty `[Unreleased]`. No PR changes `lib/etassia/version.rb`.
+  `## [X.Y.Z]` section exists for the version in `lib/etassia/version.rb` and
+  holds at least one bullet under a category above. Before dispatching a
+  release, a Release PR renames `[Unreleased]` to `[X.Y.Z] - date`, adds a
+  fresh empty `[Unreleased]`, sets `lib/etassia/version.rb` and the
+  `Etassia::VERSION` pin in `spec/etassia_spec.rb` to `X.Y.Z`. The release
+  workflow publishes that version; it never bumps it.
 
 ## [Unreleased]
 

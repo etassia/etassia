@@ -125,15 +125,16 @@ does not call an external reusable workflow or install a release helper. Its
 only external actions are checkout and Ruby setup: checkout is pinned to an
 immutable commit SHA, and Ruby setup floats on `ruby/setup-ruby@v1`.
 
-The manual entrypoint first runs `scripts/check_changelog.rb` with the
-requested version. The publishing job then verifies that the workflow source
+The workflow never writes to `main`. The version that ships is the one in
+`lib/etassia/version.rb`, bumped in a Release PR together with the
+`## [X.Y.Z] - YYYY-MM-DD` changelog section and the `Etassia::VERSION` spec
+pin, and merged through the required checks like any other change. On
+dispatch, the preflight runs `scripts/check_changelog.rb` for that version
+(`next_version` is only an optional assertion — `skip`, or the same `x.y.z` —
+and never a bump). The publishing job then verifies that the workflow source
 is the current `main` head and that the latest `fast-lane` and `full-lane`
-checks for that exact SHA succeeded. It generates a commit that may change
-only `lib/etassia/version.rb`, verifies the requested version through
-`scripts/check_release_source.rb`, builds the gem, atomically pushes the
-version commit and tag, and publishes with the repository's RubyGems API key.
-
-The remaining owner action is to grant the release workflow's identity a
-narrow bypass on the protected `main` ruleset. Until that bypass is applied,
-the repository-owned release intentionally cannot push its generated version
-commit.
+checks for that exact SHA succeeded, builds the gem, pushes the tag `vX.Y.Z`
+only when the remote does not have it, and publishes — treating a gem version
+RubyGems already holds as published — with the repository's RubyGems API key.
+A dispatch repeated after a failed run is therefore safe, and no
+branch-protection bypass is needed.
