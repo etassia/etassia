@@ -58,10 +58,11 @@ jobs:
           - {os: windows-latest, ruby: '4.0', experimental: true, shard: '1/3'}
           - {os: windows-latest, ruby: '4.0', experimental: true, shard: '2/3'}
           - {os: windows-latest, ruby: '4.0', experimental: true, shard: '3/3'}
-          # ruby/setup-ruby has no Ruby 4.1 build for Windows yet (ruby-builder
-          # ships 4.1 for Linux and macOS only), so that combination cannot run.
-          - {os: ubuntu-latest, ruby: '4.1', experimental: true}
-          - {os: macos-latest, ruby: '4.1', experimental: true}
+          # Ruby 4.1 is a stable leg. ruby/setup-ruby has no 4.1 build for
+          # Windows yet (ruby-builder ships 4.1 for Linux and macOS only), so
+          # that combination cannot run.
+          - {os: ubuntu-latest, ruby: '4.1', experimental: false}
+          - {os: macos-latest, ruby: '4.1', experimental: false}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: ruby/setup-ruby@v1
