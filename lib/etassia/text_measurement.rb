@@ -172,9 +172,11 @@ module Etassia
     end
 
     # Never raises on an undecodable string: a layout must not fail on bytes.
-    # The final re-tag is needed for UTF-8 too: encode from CESU-8 and the
-    # UTF8-DoCoMo/KDDI/SoftBank family can leave a stray continuation byte
-    # that still reports valid, and only a re-scan of the bytes sees it.
+    # The final re-tag is needed for UTF-8 too: a string can carry a byte no
+    # reader accepts while valid_encoding? still says yes, and only a re-scan
+    # of the bytes sees it. Ruby 3.3 to 4.0 transcode from CESU-8 and the
+    # UTF8-DoCoMo/KDDI/SoftBank family into exactly that; 4.1 replaces the
+    # malformed sequence with valid UTF-8 instead.
     def self.normalize(text)
       string = text.to_s
       unless string.encoding == Encoding::UTF_8

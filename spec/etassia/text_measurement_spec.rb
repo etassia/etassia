@@ -137,14 +137,44 @@ RSpec.describe Etassia::TextMeasurement do
       expect(undecodable.map { |text| width(text) }).to all(be > 0)
     end
 
-    # Transcoding CESU-8 with invalid: :replace leaves a stray continuation
-    # byte after U+FFFD that valid_encoding? accepts but String#ord rejects.
-    it "never raises on a UTF-8 string that reports valid but cannot be read" do
-      stray = (+"\xD7\xC2\xA8").force_encoding("CESU-8")
-        .encode("UTF-8", invalid: :replace, undef: :replace)
+    describe "a UTF-8 string with a bare continuation byte after U+FFFD" do
+      # String#scan rejects the bare byte, and Ruby 3.3 to 4.0's CESU-8
+      # transcode leaves one and reports the result valid. Ruby 4.1 replaces
+      # the whole malformed sequence (ruby/ruby df53983e5c, fd1be729c3), so
+      # the bytes are built directly to keep the fixture on every Ruby.
+      let(:stray) { "\uFFFD\xA8".b.force_encoding(Encoding::UTF_8) }
 
-      expect([stray.valid_encoding?, width(stray)])
-        .to eq([true, width("\uFFFD\uFFFD")])
+      it "cannot be read as characters" do
+        expect { stray.scan(/./m) }.to raise_error(ArgumentError)
+      end
+
+      it "measures the two replacement characters" do
+        expect(width(stray)).to eq(width("\uFFFD\uFFFD"))
+      end
+    end
+
+    describe "a malformed CESU-8 sequence's replacement" do
+      # The replacement is the running Ruby's choice, not ours: 3.3 to 4.0
+      # keep the bare continuation byte after U+FFFD (a second U+FFFD once
+      # re-scanned: 2 em at font size 100) and 4.1 converts it to U+00A8
+      # (1.333 em). Both are pinned.
+      let(:transcoded) do
+        (+"\xD7\xC2\xA8").force_encoding("CESU-8")
+          .encode("UTF-8", invalid: :replace, undef: :replace)
+      end
+
+      let(:pinned) do
+        { "\xEF\xBF\xBD\xA8".b => 200.0,
+          "\xEF\xBF\xBD\xC2\xA8".b => 133.3 }
+      end
+
+      it "reports the transcoded bytes valid" do
+        expect(transcoded.valid_encoding?).to be(true)
+      end
+
+      it "measures the bytes the transcoder kept" do
+        expect(width(transcoded)).to eq(pinned.fetch(transcoded.b))
+      end
     end
 
     it "treats high bytes tagged as UTF-7 as replacement characters" do
