@@ -70,29 +70,26 @@ module WorkflowHelpers
     fragments.map { |fragment| command.include?(fragment) }
   end
 
-  def version_push_values(jobs)
-    release_job = jobs.fetch("release")
-    prepare = named_step(
-      release_job,
-      "prepare version-only release commit",
-    ).fetch("run")
-    push = named_step(release_job, "push version commit and tag").fetch("run")
-    checks = [
-      "check_release_source.rb write-version",
-      "check_release_source.rb version-only",
-    ]
-    [checks.all? { |fragment| prepare.include?(fragment) },
-     push.include?("git push --atomic")]
+  def release_runs(jobs)
+    jobs.values.flat_map do |job|
+      Array(job["steps"]).filter_map { |step| step["run"] }
+    end
+  end
+
+  # Every line of every release step that pushes anything, stripped.
+  def release_pushes(jobs)
+    release_runs(jobs).flat_map { |run| run.lines.grep(/git push/) }
+      .map(&:strip)
   end
 
   def published_gem_values(jobs)
     release_job = jobs.fetch("release")
     build = named_step(release_job, "build gem").fetch("run")
-    publish = named_step(release_job, "publish gem")
+    publish = named_step(release_job, "publish gem").fetch("run")
     [
       build,
-      publish.fetch("run").strip,
-      publish.dig("env", "RUBYGEMS_API_KEY"),
+      publish.include?('gem push "$RUNNER_TEMP/etassia-$TARGET_VERSION.gem"'),
+      named_step(release_job, "publish gem").dig("env", "RUBYGEMS_API_KEY"),
     ]
   end
 
@@ -100,7 +97,7 @@ module WorkflowHelpers
     command =
       "gem build etassia.gemspec --output " \
       '"$RUNNER_TEMP/etassia-$TARGET_VERSION.gem"'
-    [command, 'gem push "$RUNNER_TEMP/etassia-$TARGET_VERSION.gem"', nil]
+    [command, true, nil]
   end
 
   def authentication_step(jobs)
@@ -405,12 +402,32 @@ RSpec.describe WorkflowPins, :aggregate_failures do
       expect(release_requirement_values(jobs)).to eq([["preflight"], nil])
     end
 
-    it "requires the exact checked main head before preparing a release" do
+    it "requires the exact checked main head before publishing a release" do
       expect(checked_main_values(jobs)).to eq([true, true, true])
     end
 
-    it "permits only a version change before an atomic push" do
-      expect(version_push_values(jobs)).to eq([true, true])
+    it "never writes to main: its only push is the release tag" do
+      expect(release_pushes(jobs)).to eq(['git push origin "refs/tags/$tag"'])
+    end
+
+    it "skips the tag push when the remote already has the tag" do
+      step = named_step(jobs.fetch("release"), "push the release tag")
+      expect(step.fetch("run"))
+        .to include("git ls-remote --exit-code --tags",
+                    "already exists; skipping the tag push")
+    end
+
+    it "tolerates a gem version RubyGems already holds" do
+      publish = named_step(jobs.fetch("release"), "publish gem").fetch("run")
+
+      expect(publish).to include("already (exists|pushed)|Conflict|Repushing")
+    end
+
+    it "bumps nothing and commits nothing: a bump is a Release PR" do
+      runs = release_runs(jobs).join
+
+      expect(runs).not_to include("git commit")
+      expect(runs).not_to include("write-version")
     end
 
     it "grants OIDC permission only to the publishing job" do
@@ -432,10 +449,11 @@ RSpec.describe WorkflowPins, :aggregate_failures do
       expect(step).not_to have_key("if")
     end
 
-    it "authenticates before preparing or pushing a version" do
+    it "authenticates before tagging and publishing" do
       expected = ["authenticate with RubyGems",
-                  "prepare version-only release commit",
-                  "push version commit and tag"]
+                  "build gem",
+                  "push the release tag",
+                  "publish gem"]
       expect(release_step_names(jobs) & expected).to eq(expected)
     end
 

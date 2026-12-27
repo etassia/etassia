@@ -1,6 +1,15 @@
 # Detached from Cimas: this tracked file is authoritative. The complete
 # release implementation is repository-owned; do not delegate publishing to
 # an external reusable workflow.
+#
+# The release never writes to main. The version that ships is the one in
+# lib/etassia/version.rb, so a bump travels in a Release PR like any other
+# change: version.rb, the CHANGELOG's `## [X.Y.Z] - YYYY-MM-DD` section and
+# the Etassia::VERSION pin in spec/etassia_spec.rb, merged through the
+# required checks. This workflow verifies the checked main head, builds the
+# gem, pushes the tag vX.Y.Z and publishes it. Every write is a no-op when an
+# earlier run already made it (the tag exists, the gem version exists), so a
+# failed run is resumed by dispatching again.
 name: release
 
 permissions:
@@ -12,8 +21,11 @@ on:
     inputs:
       next_version:
         description: |
-          Next release version. Possible values: x.y.z, major, minor, patch or skip
-        required: true
+          Optional assertion: x.y.z or skip. x.y.z requires
+          lib/etassia/version.rb to hold that version; skip (the default)
+          publishes it as it stands. This workflow never bumps: a bump is a
+          Release PR.
+        required: false
         default: "skip"
 
 jobs:
@@ -51,7 +63,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      NEXT_VERSION: ${{ inputs.next_version }}
       TARGET_VERSION: ${{ needs.preflight.outputs.target_version }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
@@ -76,38 +87,36 @@ jobs:
         with:
           api-token: ${{ secrets.CLARICLE_CI_RUBYGEMS_API_KEY }}
 
-      - name: prepare version-only release commit
-        run: |
-          current=$(ruby -r ./scripts/check_changelog -e \
-            'puts Etassia::ChangelogCheck.current_version("lib/etassia/version.rb")')
-          if [ "$current" != "$TARGET_VERSION" ]; then
-            ruby scripts/check_release_source.rb write-version "$TARGET_VERSION"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add lib/etassia/version.rb
-            git commit -m "bump version to $TARGET_VERSION"
-          fi
-          git diff --name-only "$GITHUB_SHA"..HEAD > "$RUNNER_TEMP/release-paths"
-          ruby scripts/check_release_source.rb version-only \
-            "$TARGET_VERSION" "$NEXT_VERSION" "$RUNNER_TEMP/release-paths"
-
       - name: build gem
         run: gem build etassia.gemspec --output "$RUNNER_TEMP/etassia-$TARGET_VERSION.gem"
 
-      - name: push version commit and tag
+      - name: push the release tag
         run: |
+          tag="v$TARGET_VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "tag $tag already exists; skipping the tag push"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          tag="v$TARGET_VERSION"
-          if git rev-parse --verify --quiet "refs/tags/$tag"; then
-            test "$(git rev-list -n 1 "$tag")" = "$(git rev-parse HEAD)"
-          else
-            git tag -a "$tag" -m "Release $tag"
-          fi
-          git push --atomic origin HEAD:main "refs/tags/$tag"
+          git tag -a "$tag" -m "Release $tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$tag"
 
       - name: publish gem
-        run: gem push "$RUNNER_TEMP/etassia-$TARGET_VERSION.gem"
+        run: |
+          if output=$(gem push "$RUNNER_TEMP/etassia-$TARGET_VERSION.gem" 2>&1); then
+            echo "$output"
+            exit 0
+          fi
+          # RubyGems rejects re-pushing a version (422). A re-dispatch after a
+          # run that published and then failed must not fail on the publish it
+          # already did.
+          if echo "$output" | grep -qE "already (exists|pushed)|Conflict|Repushing"; then
+            echo "etassia $TARGET_VERSION is already published; skipping the push"
+            exit 0
+          fi
+          echo "$output" >&2
+          exit 1
 
       - name: remove publishing credentials
         if: always()

@@ -24,20 +24,6 @@ module ReleaseSourceCheckSpecHelpers
       check_runs: check_runs,
     )
   end
-
-  def version_problems(changed_paths:, requested:, target_version: "0.2.0")
-    described_class.version_change_problems(
-      changed_paths: changed_paths,
-      requested: requested,
-      target_version: target_version,
-      version_source: version_source,
-    )
-  end
-
-  def changed_version_problems(target_version)
-    version_problems(changed_paths: [described_class::VERSION_PATH],
-                     requested: "patch", target_version: target_version)
-  end
 end
 
 RSpec.describe Etassia::ReleaseSourceCheck do
@@ -77,47 +63,6 @@ RSpec.describe Etassia::ReleaseSourceCheck do
 
       problems = checked_main(check_runs: checks)
       expect(problems).to include(/no successful fast-lane check/)
-    end
-  end
-
-  describe ".version_change_problems" do
-    let(:version_source) { "module Etassia\n  VERSION = \"0.2.0\"\nend\n" }
-
-    it "accepts an exact version-only bump" do
-      paths = [described_class::VERSION_PATH]
-      problems = version_problems(changed_paths: paths, requested: "minor")
-      expect(problems).to eq([])
-    end
-
-    it "rejects any additional changed path" do
-      paths = [described_class::VERSION_PATH, "README.adoc"]
-
-      expect(version_problems(changed_paths: paths, requested: "0.2.0"))
-        .to include(/README\.adoc/)
-    end
-
-    it "rejects a version file that does not contain the target" do
-      problems = changed_version_problems("0.2.1")
-
-      expect(problems).to include(/expected "0\.2\.1"/)
-    end
-
-    it "accepts no commit when skip publishes the current version" do
-      expect(version_problems(changed_paths: [], requested: "skip")).to eq([])
-    end
-  end
-
-  describe ".replace_version" do
-    it "replaces the sole version assignment and preserves the file" do
-      source = "module Etassia\n  VERSION = \"0.1.0\"\nend\n"
-
-      expect(described_class.replace_version(source, "0.2.0"))
-        .to eq("module Etassia\n  VERSION = \"0.2.0\"\nend\n")
-    end
-
-    it "rejects a missing or ambiguous assignment" do
-      expect { described_class.replace_version("", "0.2.0") }
-        .to raise_error(ArgumentError, /exactly one/)
     end
   end
 end

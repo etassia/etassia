@@ -6,11 +6,18 @@
 #   ruby scripts/check_changelog.rb <next_version> [CHANGELOG.md]
 #     [lib/etassia/version.rb]
 #
-# <next_version> is the release workflow's input: x.y.z, major, minor, patch
-# or skip (release the version already in version.rb). pre/rc/etc are refused,
-# because the changelog must name the exact version.
+# The version that ships is the one in lib/etassia/version.rb: the release
+# workflow never bumps it. A bump travels in a Release PR — version.rb, the
+# CHANGELOG's `## [X.Y.Z] - YYYY-MM-DD` section and the Etassia::VERSION pin in
+# spec/etassia_spec.rb, merged and checked on main.
 #
-# Releasable means: a `## [X.Y.Z] - YYYY-MM-DD` section exists for the target
+# <next_version> is the release workflow's optional assertion: `skip` (its
+# default) publishes version.rb as it stands; x.y.z requires version.rb to
+# hold that same version; major, minor and patch are refused, because the
+# workflow does not bump. pre/rc/etc are refused too, because the changelog
+# must name the exact version.
+#
+# Releasable means: a `## [X.Y.Z] - YYYY-MM-DD` section exists for the shipped
 # version and holds at least one bullet under an allowed category heading.
 module Etassia
   module ChangelogCheck
@@ -23,34 +30,27 @@ module Etassia
 
     module_function
 
+    # The shipped version is version.rb's. A dispatch may only assert it, so a
+    # stale dispatch stops here instead of shipping something nobody merged.
     def target_version(next_version, current)
-      return current if next_version == "skip"
+      return current if [nil, "", "skip"].include?(next_version)
+      return current if next_version == current
 
-      version = Gem::Version.new(current)
-      segments = version.segments
-      case next_version
-      when "major", "minor", "patch" then bumped_version(next_version, segments)
-      when /\A\d+\.\d+\.\d+\z/ then explicit_version(next_version, version)
-      else invalid_bump!(next_version)
+      invalid_request!(next_version, current)
+    end
+
+    def invalid_request!(next_version, current)
+      if BUMPS.include?(next_version)
+        raise ArgumentError,
+              "next_version #{next_version.inspect} would bump the version: " \
+              "a bump travels in a Release PR, and the workflow publishes " \
+              "lib/etassia/version.rb as it stands"
       end
-    end
 
-    def bumped_version(bump, segments)
-      case bump
-      when "major" then [segments[0] + 1, 0, 0].join(".")
-      when "minor" then [segments[0], segments[1] + 1, 0].join(".")
-      when "patch" then [segments[0], segments[1], segments[2] + 1].join(".")
-      end
+      raise ArgumentError, "next_version #{next_version.inspect} must be " \
+                           "skip or the version in version.rb (#{current})"
     end
-    private_class_method :bumped_version
-
-    def explicit_version(next_version, current)
-      return next_version if Gem::Version.new(next_version) > current
-
-      message = "explicit version #{next_version} must be greater than " \
-                "current #{current}"
-      raise ArgumentError, message
-    end
+    private_class_method :invalid_request!
 
     # Returns a list of problems; empty means releasable.
     def problems(changelog, version)
@@ -61,12 +61,6 @@ module Etassia
       problems << "section [#{version}] has no date" unless section[:dated]
       problems << missing_entry(version) unless entry?(section[:lines])
       problems
-    end
-
-    def invalid_bump!(next_version)
-      message = "next_version must be x.y.z, major, minor, patch or " \
-                "skip: #{next_version.inspect}"
-      raise ArgumentError, message
     end
 
     def missing_section(version)

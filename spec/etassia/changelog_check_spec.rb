@@ -8,14 +8,14 @@ require "tmpdir"
 module ChangelogScriptHelper
   # Runs scripts/check_changelog.rb as a subprocess against a throwaway
   # CHANGELOG.md and version.rb; returns Open3.capture3's [out, err, status].
-  def run_script(*args, changelog:)
+  def run_script(*args, changelog:, version: "0.1.9")
     Dir.mktmpdir do |dir|
       path = File.join(dir, "CHANGELOG.md")
       File.write(path, changelog)
-      version = File.join(dir, "version.rb")
-      File.write(version, "VERSION = '0.1.9'\n")
+      version_file = File.join(dir, "version.rb")
+      File.write(version_file, "VERSION = '#{version}'\n")
       script = File.expand_path("../../scripts/check_changelog.rb", __dir__)
-      Open3.capture3(RbConfig.ruby, script, args.first, path, version)
+      Open3.capture3(RbConfig.ruby, script, args.first, path, version_file)
     end
   end
 end
@@ -31,33 +31,37 @@ RSpec.describe Etassia::ChangelogCheck do
   describe ".target_version" do
     {
       ["skip", "0.1.9"] => "0.1.9",
-      ["patch", "0.1.9"] => "0.1.10",
-      ["minor", "0.1.9"] => "0.2.0",
-      ["major", "0.1.9"] => "1.0.0",
-      ["0.4.2", "0.1.9"] => "0.4.2",
+      ["", "0.1.9"] => "0.1.9",
+      [nil, "0.1.9"] => "0.1.9",
+      ["0.1.9", "0.1.9"] => "0.1.9",
     }.each do |(input, current), expected|
-      it "maps #{input} from #{current} to #{expected}" do
+      it "ships #{current} when asked #{input.inspect}" do
         expect(described_class.target_version(input, current)).to eq(expected)
       end
     end
 
-    it "refuses pre-release keywords" do
+    it "refuses a bump keyword: the workflow does not bump" do
       expect do
-        described_class.target_version("rc",
-                                       "0.1.0")
-      end.to raise_error(ArgumentError, /rc/)
+        described_class.target_version("patch", "0.1.9")
+      end.to raise_error(ArgumentError, /travels in a Release PR/)
     end
 
-    it "refuses an explicit version equal to the current version" do
+    it "refuses an explicit version version.rb does not hold" do
       expect do
-        described_class.target_version("0.1.9", "0.1.9")
-      end.to raise_error(ArgumentError, /must be greater than current 0\.1\.9/)
+        described_class.target_version("0.2.0", "0.1.9")
+      end.to raise_error(ArgumentError, /must be skip or the version/)
     end
 
-    it "refuses an explicit version lower than the current version" do
+    it "refuses an explicit version lower than version.rb" do
       expect do
         described_class.target_version("0.1.8", "0.1.9")
-      end.to raise_error(ArgumentError, /must be greater than current 0\.1\.9/)
+      end.to raise_error(ArgumentError, /must be skip or the version/)
+    end
+
+    it "refuses pre-release keywords" do
+      expect do
+        described_class.target_version("rc", "0.1.0")
+      end.to raise_error(ArgumentError, /rc/)
     end
   end
 
@@ -102,22 +106,35 @@ RSpec.describe Etassia::ChangelogCheck do
   describe "command line" do
     include ChangelogScriptHelper
 
-    it "exits 0 when releasable" do
-      _out, _err, status = run_script("0.2.0", changelog: good)
+    it "exits 0 when the shipped version is releasable" do
+      _out, _err, status = run_script("skip", changelog: good, version: "0.2.0")
       expect(status.exitstatus).to eq(0)
     end
 
-    it "exits 1 when no releasable entry exists" do
-      _out, err, status = run_script("patch", changelog: good)
-      expect([status.exitstatus, err]).to match([1, /0\.1\.10/])
+    it "exits 0 when the requested version matches version.rb" do
+      matching = { changelog: good, version: "0.2.0" }
+      _out, _err, status = run_script("0.2.0", **matching)
+      expect(status.exitstatus).to eq(0)
     end
 
-    it "exits 1 before releasing an older explicit version" do
-      _out, err, status = run_script("0.1.8", changelog: good)
+    it "exits 1 when no releasable entry exists for the shipped version" do
+      _out, err, status = run_script("skip", changelog: good)
+
+      expect([status.exitstatus, err]).to match([1, /0\.1\.9/])
+    end
+
+    it "exits 1 when the request disagrees with version.rb" do
+      _out, err, status = run_script("0.2.0", changelog: good)
 
       expect([status.exitstatus, err]).to match(
-        [1, /must be greater than current 0\.1\.9/],
+        [1, /must be skip or the version in version\.rb \(0\.1\.9\)/],
       )
+    end
+
+    it "exits 1 on a bump keyword" do
+      _out, err, status = run_script("patch", changelog: good)
+
+      expect([status.exitstatus, err]).to match([1, /Release PR/])
     end
   end
 end

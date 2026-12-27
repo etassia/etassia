@@ -5,10 +5,11 @@ require "json"
 
 module Etassia
   # Guards the repository-owned release workflow against publishing from an
-  # unchecked commit or smuggling files into the generated version bump.
+  # unchecked commit. The workflow never writes to main — the version it
+  # ships arrives through a Release PR — so the only guard is that the
+  # workflow source is the checked main head.
   module ReleaseSourceCheck
     REQUIRED_CHECKS = %w[fast-lane full-lane].freeze
-    VERSION_PATH = "lib/etassia/version.rb"
 
     module_function
 
@@ -26,24 +27,6 @@ module Etassia
       problems
     end
 
-    def version_change_problems(
-      changed_paths:, requested:, target_version:, version_source:
-    )
-      [
-        changed_path_problem(changed_paths, requested),
-        version_source_problem(version_source, target_version),
-      ].compact
-    end
-
-    def replace_version(source, target_version)
-      pattern = /(VERSION = )(["'])[^"']+\2/
-      unless source.scan(pattern).one?
-        raise ArgumentError, "expected exactly one VERSION assignment"
-      end
-
-      source.sub(pattern) { "#{Regexp.last_match(1)}\"#{target_version}\"" }
-    end
-
     def successful_check?(check_runs, name, main_sha)
       latest = latest_check(check_runs, name, main_sha)
       latest&.values_at("status", "conclusion") == %w[completed success]
@@ -54,38 +37,14 @@ module Etassia
         .select { |run| run.values_at("name", "head_sha") == [name, main_sha] }
         .max_by { |run| run.fetch("id", 0) }
     end
-
-    def changed_path_problem(changed_paths, requested)
-      paths = changed_paths.reject(&:empty?).uniq.sort
-      expected = requested == "skip" ? [] : [VERSION_PATH]
-      return if paths == expected
-
-      "release commit changes #{paths.inspect}; expected #{expected.inspect}"
-    end
-
-    def version_source_problem(version_source, target_version)
-      actual = version_source[/VERSION = ['"]([^'"]+)['"]/, 1]
-      return if actual == target_version
-
-      "#{VERSION_PATH} contains #{actual.inspect}; " \
-        "expected #{target_version.inspect}"
-    end
-    private_class_method :changed_path_problem, :latest_check,
-                         :successful_check?, :version_source_problem
+    private_class_method :latest_check, :successful_check?
 
     # Parses the small command-line interface separately from the checks.
     class CLI
       CHECKED_MAIN_USAGE =
         "usage: check_release_source.rb checked-main " \
         "SOURCE_SHA MAIN_SHA CHECKS_JSON"
-      VERSION_ONLY_USAGE =
-        "usage: check_release_source.rb version-only " \
-        "TARGET REQUESTED PATHS_FILE [VERSION_FILE]"
-      WRITE_VERSION_USAGE =
-        "usage: check_release_source.rb write-version TARGET [VERSION_FILE]"
-      USAGE =
-        "usage: check_release_source.rb " \
-        "checked-main|version-only|write-version ..."
+      USAGE = "usage: check_release_source.rb checked-main ..."
 
       def initialize(arguments)
         @arguments = arguments.dup
@@ -104,8 +63,6 @@ module Etassia
       def problems_for(mode)
         case mode
         when "checked-main" then checked_main_problems
-        when "version-only" then version_change_problems
-        when "write-version" then write_version
         else abort USAGE
         end
       end
@@ -124,29 +81,6 @@ module Etassia
           main_sha: main_sha,
           check_runs: payload.fetch("check_runs"),
         )
-      end
-
-      def version_change_problems
-        target, requested, paths_path, version_path = @arguments
-        abort VERSION_ONLY_USAGE unless paths_path
-
-        path = version_path || ReleaseSourceCheck::VERSION_PATH
-        ReleaseSourceCheck.version_change_problems(
-          changed_paths: File.readlines(paths_path, chomp: true),
-          requested: requested,
-          target_version: target,
-          version_source: File.read(path),
-        )
-      end
-
-      def write_version
-        target, version_path = @arguments
-        abort WRITE_VERSION_USAGE unless target
-
-        path = version_path || ReleaseSourceCheck::VERSION_PATH
-        source = ReleaseSourceCheck.replace_version(File.read(path), target)
-        File.write(path, source)
-        []
       end
     end
   end
