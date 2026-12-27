@@ -150,11 +150,11 @@ module WorkflowHelpers
     end
   end
 
-  # Ruby 4.1 is experimental on Ubuntu and macOS: ruby-builder ships no 4.1
-  # build for Windows, so that cell cannot be queued.
+  # Ruby 4.1 is stable on Ubuntu and macOS: ruby-builder ships no 4.1 build
+  # for Windows, so that cell cannot be queued.
   def expected_ruby41_cells
     %w[ubuntu-latest macos-latest].map do |os|
-      { "os" => os, "ruby" => "4.1", "experimental" => true }
+      { "os" => os, "ruby" => "4.1", "experimental" => false }
     end
   end
 
@@ -279,7 +279,8 @@ RSpec.describe WorkflowPins, :aggregate_failures do
       ci.fetch("jobs")
     end
 
-    it "runs every stable Ruby on every OS and keeps Ruby 4 experimental" do
+    it "pins the Ruby matrix: 3.3/3.4 everywhere, 4.1 stable, 4.0 " \
+       "experimental" do
       expect(jobs.fetch("unit").dig("strategy", "matrix"))
         .to eq(expected_unit_matrix)
     end
