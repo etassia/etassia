@@ -39,9 +39,9 @@ plugin shape becomes public only when this file lists it.
 
 1. Merge changes; each releasable one adds a bullet under `## [Unreleased]`.
 2. Open a Release PR: rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, add an
-   empty `[Unreleased]`, set `lib/etassia/version.rb`, and update the
-   `Etassia::VERSION` pin in `spec/etassia_spec.rb`. It merges through the
-   same required checks as any other PR.
+   empty `[Unreleased]`, and set `lib/etassia/version.rb` to `X.Y.Z`. It
+   merges through the same required checks as any other PR. No spec pin needs
+   updating: `spec/etassia_spec.rb` derives the version from `version.rb`.
 3. The maintainer dispatches the `release` workflow (`workflow_dispatch`). It
    ships the version in `lib/etassia/version.rb`: repository-owned steps
    verify the checked `main` head, build the gem, push the tag `vX.Y.Z` and
