@@ -442,7 +442,7 @@ RSpec.describe WorkflowPins, :aggregate_failures do
         .to start_with("rubygems/configure-rubygems-credentials@")
     end
 
-    it "authenticates through Trusted Publishing (OIDC), not an API-key secret" do
+    it "authenticates via Trusted Publishing (OIDC), not an API-key secret" do
       step = authentication_step(jobs)
       expect(step).not_to have_key("with")
       expect(step).not_to have_key("if")

@@ -24,8 +24,10 @@ RSpec::Core::RakeTask.new(:benchmark) do |task|
   task.exclude_pattern = ""
 end
 
-# Load custom rake tasks
-Dir.glob("tasks/**/*.rake").each { |r| load r }
+# Load custom rake tasks. Expand the path: a bare relative `load` also
+# searches $LOAD_PATH, where a gem (canon 0.3.145) ships
+# lib/tasks/conformance.rake and shadows this repo's file.
+Dir.glob("tasks/**/*.rake").each { |r| load File.expand_path(r) }
 
 # TODO.architecture/01-safety-net.md, Part B step 5: the corpus ratchet has
 # to run wherever `rake` does, or a refactor can drop 200 cases and nothing
