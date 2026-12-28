@@ -81,11 +81,11 @@ jobs:
           ruby scripts/check_release_source.rb checked-main \
             "$GITHUB_SHA" "$main_sha" "$RUNNER_TEMP/check-runs.json"
 
-      - name: authenticate with RubyGems (Trusted Publishing)
+      - name: authenticate with RubyGems
         # RubyGems Trusted Publishing: the step exchanges the Actions id-token
         # (id-token: write above) for a short-lived push credential, matched
         # against the etassia/etassia release.yml publisher entry. No API-key
-        # secret is used.
+        # secret is used (with: api-token is deliberately absent).
         uses: rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a  # v2.1.0
 
       - name: build gem
