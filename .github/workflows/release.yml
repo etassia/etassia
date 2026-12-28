@@ -4,12 +4,11 @@
 #
 # The release never writes to main. The version that ships is the one in
 # lib/etassia/version.rb, so a bump travels in a Release PR like any other
-# change: version.rb, the CHANGELOG's `## [X.Y.Z] - YYYY-MM-DD` section and
-# the Etassia::VERSION pin in spec/etassia_spec.rb, merged through the
-# required checks. This workflow verifies the checked main head, builds the
-# gem, pushes the tag vX.Y.Z and publishes it. Every write is a no-op when an
-# earlier run already made it (the tag exists, the gem version exists), so a
-# failed run is resumed by dispatching again.
+# change: version.rb and the CHANGELOG's `## [X.Y.Z] - YYYY-MM-DD` section,
+# merged through the required checks. This workflow verifies the checked main
+# head, builds the gem, pushes the tag vX.Y.Z and publishes it. Every write is
+# a no-op when an earlier run already made it (the tag exists, the gem version
+# exists), so a failed run is resumed by dispatching again.
 name: release
 
 permissions:

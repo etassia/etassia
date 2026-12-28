@@ -7,9 +7,8 @@
 #     [lib/etassia/version.rb]
 #
 # The version that ships is the one in lib/etassia/version.rb: the release
-# workflow never bumps it. A bump travels in a Release PR — version.rb, the
-# CHANGELOG's `## [X.Y.Z] - YYYY-MM-DD` section and the Etassia::VERSION pin in
-# spec/etassia_spec.rb, merged and checked on main.
+# workflow never bumps it. A bump travels in a Release PR — version.rb and the
+# CHANGELOG's `## [X.Y.Z] - YYYY-MM-DD` section, merged and checked on main.
 #
 # <next_version> is the release workflow's optional assertion: `skip` (its
 # default) publishes version.rb as it stands; x.y.z requires version.rb to

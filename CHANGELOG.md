@@ -17,9 +17,8 @@ number makes is in [VERSIONING.md](VERSIONING.md).
   `## [X.Y.Z]` section exists for the version in `lib/etassia/version.rb` and
   holds at least one bullet under a category above. Before dispatching a
   release, a Release PR renames `[Unreleased]` to `[X.Y.Z] - date`, adds a
-  fresh empty `[Unreleased]`, sets `lib/etassia/version.rb` and the
-  `Etassia::VERSION` pin in `spec/etassia_spec.rb` to `X.Y.Z`. The release
-  workflow publishes that version; it never bumps it.
+  fresh empty `[Unreleased]`, and sets `lib/etassia/version.rb` to `X.Y.Z`.
+  The release workflow publishes that version; it never bumps it.
 
 ## [Unreleased]
 

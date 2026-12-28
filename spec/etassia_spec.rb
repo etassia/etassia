@@ -23,7 +23,11 @@ RSpec.describe Etassia do
     end
 
     it "exposes its loaded version" do
-      expect(Object.const_get(:Etassia).const_get(:VERSION)).to eq("0.1.2")
+      # Derive the expectation from version.rb instead of storing a copy:
+      # a version bump edits version.rb alone and this spec stays green.
+      declared = File.read(source)[/VERSION\s*=\s*"([^"]+)"/, 1]
+
+      expect(Object.const_get(:Etassia).const_get(:VERSION)).to eq(declared)
     end
   end
 end
