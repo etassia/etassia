@@ -25,6 +25,16 @@ module Etassia
             (newline.absent? >> any).repeat(1).as(:acc_descr) >> eol
         end
 
+        # Mermaid's common ID terminal: /[\w]([-\w]*\w)?/ — a word
+        # character, then word characters or hyphen runs ending in a word
+        # character. `axis my-axis` is an axis id; a trailing hyphen is not.
+        rule(:radar_id) do
+          match['\w'] >> (
+            match['\w'] |
+              (GreedyRun.new("[-]") >> match['\w'])
+          ).repeat
+        end
+
         # Axis definition: axis A,B,C or axis A["Label"], B["Label"]
         rule(:axis_label) do
           str("[") >> str('"') >>
@@ -34,7 +44,7 @@ module Etassia
 
         rule(:axis_item) do
           space? >>
-            identifier.as(:id) >>
+            radar_id.as(:id) >>
             axis_label.maybe >>
             space?
         end
@@ -61,7 +71,7 @@ module Etassia
         # "A: 1".
         rule(:named_value) do
           whitespace? >>
-            identifier.as(:axis) >>
+            radar_id.as(:axis) >>
             space? >> str(":").maybe >> space? >>
             value_number >>
             space?
@@ -89,7 +99,7 @@ module Etassia
 
         rule(:curve_line) do
           str("curve") >> space >>
-            identifier.as(:id) >>
+            radar_id.as(:id) >>
             curve_label.maybe >>
             space? >> curve_values >>
             eol
