@@ -108,11 +108,10 @@ The bundled PlantUML notation reads 15 PlantUML diagram kinds:
 * **Timing diagram**
 * **Git diagram**
 
-Eleven of the 15 kinds have corpus cases in `spec/plantuml/` (activity, class,
-component, ditaa, gantt, git, mindmap, sequence, state, timing, usecase), and
-all 275 oracle-valid cases pass against the pinned PlantUML oracle
-(`scoreboard/plantuml.json`). Entity, network, object and ebnf await corpus
-cases; BPMN is not carried.
+All 15 kinds have corpus cases in `spec/plantuml/` (upstream fixtures plus
+ledger cohorts for entity, network, object and ebnf), and all 283 oracle-valid
+cases pass against the pinned PlantUML oracle (`scoreboard/plantuml.json`).
+BPMN is not carried.
 
 === PlantUML Salt and PlantUML Data
 
@@ -472,13 +471,13 @@ mermaid-cli-generated reference output is a separate, optional task
 
 === PlantUML compatibility validation
 
-`spec/plantuml/` holds the PlantUML corpus for the 11 kinds with cases,
-extracted from PlantUML's own test suite (upstream fixtures, not real-world
-diagrams). `rake plantuml` measures the corpus against the pinned PlantUML
-oracle and records the result in `scoreboard/plantuml.json`; `rake
-plantuml:check` fails the build when a fresh measurement drifts from the
-recorded scoreboard. All 275 oracle-valid cases pass. Entity, network, object
-and ebnf are declared kinds without corpus cases yet.
+`spec/plantuml/` holds the PlantUML corpus: upstream fixtures from PlantUML's
+own test suite (not real-world diagrams) and ledger cohorts for the kinds the
+upstream suite has no text fixtures for (ditaa, git, entity, network, object,
+ebnf). `rake plantuml` measures the corpus against the pinned PlantUML oracle
+and records the result in `scoreboard/plantuml.json`; `rake plantuml:check`
+fails the build when a fresh measurement drifts from the recorded scoreboard.
+All 15 kinds have cases and all 283 oracle-valid cases pass.
 
 == Copyright and license
 
