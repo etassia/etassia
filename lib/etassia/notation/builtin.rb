@@ -4,6 +4,10 @@
 # diagram types in Notation::Mermaid::TYPES. Not public API; its contents
 # may change in any release.
 
+# Load lutaml's diagnostics profile under UTF-8 before theme loading
+# triggers lutaml transforms (see lutaml_diagnostics.rb).
+require_relative "../lutaml_diagnostics"
+
 # Load modules in dependency order
 require_relative "../js_number"
 require_relative "../source"

@@ -58,7 +58,7 @@ RSpec.describe Etassia::Svg do
     end
 
     # An empty opacity="" is syntactically legal and means "not set", not
-    # zero. lutaml-model would coerce a :float attribute to 0.0 here, which
+    # zero. lutaml would coerce a :float attribute to 0.0 here, which
     # composed_opacity cannot tell apart from a genuine opacity of zero --
     # opacity is :string so Numbers.read sees the real "" and returns nil.
     it "leaves the components alone when opacity is the empty string" do

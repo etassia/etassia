@@ -19,7 +19,7 @@ module MermaidDiffSpecSupport
       "flowchart LR\n  A --> B\n"
     end
 
-    # `yeptris` (lutaml-model's YAML backend as of 0.8.37) prints a one-time
+    # `yeptris` (lutaml's YAML backend as of 0.8.37) prints a one-time
     # namespace notice to stderr the first time any process requires
     # `yeptris/psych` -- unconditionally, regardless of PATH or env, so it
     # cannot be filtered by scrubbing the child's environment the way
