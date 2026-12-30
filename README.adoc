@@ -11,8 +11,15 @@ into SVG format.
 
 Etassia currently supports the following diagram definition syntaxes:
 
-// * PlantUML - the text-based UML diagramming language defined by PlantUML
 * Mermaid - the text-based diagramming language defined in mermaid-js
+* PlantUML - the text-based UML diagramming language defined by PlantUML
+  (bundled as a notation that a consumer loads with
+  `require "etassia/notation/plantuml"` or `--require
+  etassia/notation/plantuml`)
+* PlantUML Salt - the `@startsalt` UI mock-up language
+* PlantUML Data - `@startjson` and `@startyaml` data diagrams
+* DIM - Diagram Interchange Model 0.1 JSON documents, rendered through the
+  optional `etassia-native` engine
 
 Etassia aims to provide high compatibility with the original tools while offering
 a pure Ruby implementation that can be easily integrated into Ruby-based
@@ -37,21 +44,20 @@ structure. See link:ARCHITECTURE.md[] for the stages.
 
 === Diagram language support
 
-Mermaid defines a set of diagram type languages for composing different diagram
-types.
-
-Etassia registers 24 diagram types. 23 are Mermaid input languages; the 24th is
-`error`, the fallback Mermaid.js renders when its own parsing fails. Mermaid's
-ZenUML is not registered. Per-type compatibility with real Mermaid.js input
-varies (see below).
-
-// === PlantUML diagram types
+Etassia registers four notations by default — `mermaid`, `plantuml_salt`,
+`plantuml_data` and `dim` — and bundles the `plantuml` notation, which a
+consumer loads with `require "etassia/notation/plantuml"` (or
+`--require etassia/notation/plantuml` on the command line). The
+https://github.com/etassia/docs/blob/main/notations/README.md[notation status
+page] records what each notation carries.
 
 === Mermaid diagram types
 
 Etassia registers 24 Mermaid diagram types end-to-end (parser, transform, and
-renderer). Registration is not the same as full compatibility: the
-per-type pass rates against the mermaid-js corpus are generated from
+renderer). 23 are input languages; the 24th is `error`, the fallback
+Mermaid.js renders when its own parsing fails. Mermaid's ZenUML is not
+registered. Registration is not the same as full compatibility: the per-type
+pass rates against the mermaid-js corpus are generated from
 `scoreboard/corpus.json` onto the
 https://claricle.github.io/etassia/pages/compatibility/[compatibility page].
 
@@ -81,6 +87,46 @@ https://claricle.github.io/etassia/pages/compatibility/[compatibility page].
 * **Info diagram** - Information display
 
 See link:examples/README.adoc[] for working examples of all diagram types.
+
+=== PlantUML diagram types
+
+The bundled PlantUML notation reads 15 PlantUML diagram kinds:
+
+* **Activity diagram**
+* **Class diagram**
+* **Sequence diagram**
+* **State diagram**
+* **Component diagram**
+* **Use case diagram**
+* **Object diagram**
+* **Entity relationship diagram**
+* **Network diagram** (nwdiag)
+* **EBNF diagram**
+* **Ditaa**
+* **Gantt**
+* **Mindmap** (and WBS via `@startwbs`)
+* **Timing diagram**
+* **Git diagram**
+
+Eleven of the 15 kinds have corpus cases in `spec/plantuml/` (activity, class,
+component, ditaa, gantt, git, mindmap, sequence, state, timing, usecase), and
+all 275 oracle-valid cases pass against the pinned PlantUML oracle
+(`scoreboard/plantuml.json`). Entity, network, object and ebnf await corpus
+cases; BPMN is not carried.
+
+=== PlantUML Salt and PlantUML Data
+
+`@startsalt ... @endsalt` UI mock-ups (`plantuml_salt` notation, `.salt` files)
+and `@startjson` / `@startyaml` data diagrams (`plantuml_data` notation) are
+registered by default.
+
+=== DIM
+
+DIM 0.1 documents (`dim` notation, `.dim` files) are detected structurally — a
+JSON object carrying a `dim` version and a `graph` — and rendered through the
+optional native engine (`etassia-native`). The Ruby pipeline has no DIM
+renderer. The format is specified in the
+https://github.com/etassia/docs/blob/main/dim/SPEC.md[DIM specification].
 
 === Core capabilities
 
@@ -239,7 +285,7 @@ https://claricle.github.io/etassia[Etassia Documentation Site].
 
 * https://claricle.github.io/etassia/pages/comparison/[Tool Comparison] - Compare Etassia with Mermaid.js, PlantUML, and Graphviz
 * https://claricle.github.io/etassia/pages/compatibility/[Mermaid.js Compatibility] - Detailed syntax compatibility matrix
-* https://claricle.github.io/etassia/diagram_types/[Diagram Types Reference] - Complete syntax reference for all 24 diagram types
+* https://claricle.github.io/etassia/diagram_types/[Diagram Types Reference] - Complete syntax reference for all 24 Mermaid diagram types
 
 === Documentation Structure
 
@@ -248,7 +294,7 @@ The documentation uses a 6-collection architecture:
 . **Core Topics** - Compatibility and comparison
 . **Tutorials** - Step-by-step learning paths
 . **Guides** - Task-oriented how-to documentation
-. **Diagram Types** - Complete reference for all 24 diagram types with examples
+. **Diagram Types** - Complete reference for all 24 Mermaid diagram types with examples
 . **Features** - Detailed capability documentation
 . **References** - Reference index
 
@@ -424,10 +470,15 @@ mermaid-cli-generated reference output is a separate, optional task
 (each duplicated into a `correct/` subdirectory, so a naive file count reads
 ~1,694); no automated spec currently compares rendered output against them.
 
-// === PlantUML compatibility validation
+=== PlantUML compatibility validation
 
-// Etassia includes a large number of PlantUML compatibility test cases to ensure
-// seamless integration with PlantUML syntax for supported diagram types.
+`spec/plantuml/` holds the PlantUML corpus for the 11 kinds with cases,
+extracted from PlantUML's own test suite (upstream fixtures, not real-world
+diagrams). `rake plantuml` measures the corpus against the pinned PlantUML
+oracle and records the result in `scoreboard/plantuml.json`; `rake
+plantuml:check` fails the build when a fresh measurement drifts from the
+recorded scoreboard. All 275 oracle-valid cases pass. Entity, network, object
+and ebnf are declared kinds without corpus cases yet.
 
 == Copyright and license
 
