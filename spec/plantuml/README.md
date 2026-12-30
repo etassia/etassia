@@ -65,11 +65,12 @@ different value and a source URL, and none exists yet.
    documenting the crash). Revisit when the pinned jar moves.
 
 Result at the pinned SHA (cases, not files): 37 activity, 39 class,
-6 component, 17 gantt, 4 mindmap, 42 state, 3 timing, 2 usecase — and
-entity/network/ebnf/object stay empty: PlantUML's test resources carry no
-`@startuml` text fixtures for them (its ER coverage lives behind the
-uncarried `@startchen` wrapper). Three fixtures (one state, two timing)
-are excluded by rule 6. The sequence directory also holds 16
+6 component, 17 gantt, 4 mindmap, 42 state, 3 timing, 2 usecase. Entity,
+network, object and ebnf carry no upstream fixtures — PlantUML's test
+resources carry no `@startuml` text for them (its ER coverage lives behind
+the uncarried `@startchen` wrapper) — and are covered by hand-written
+ledger cohorts instead (two cases each; see below). Three fixtures (one
+state, two timing) are excluded by rule 6. The sequence directory also holds 16
 `etassia.*` ledger cases (no `.meta.json`, so outside the manifest
 checksum) that count in `pin.json` and the scoreboard. `!include`/
 `!define` blocks are kept and flagged `uses_preprocessor: true`.
@@ -153,6 +154,20 @@ oracle cannot render cannot be oracle-valid.
 Scoreboard rows live in `scoreboard/plantuml.json` and are measured the
 same way as every other row: `bundle exec rake plantuml`, checked by
 `bundle exec rake plantuml:check`.
+
+## The entity, network, object and ebnf ledger cohorts
+
+`entity/`, `network/`, `object/` and `ebnf/` are LEDGER cohorts like
+`ditaa/` and `git/`: hand-written cases, not upstream fixtures, because
+PlantUML's test resources carry no text fixtures for these kinds. Each
+cohort has two cases, one feature each: two entity blocks joined by a
+cardinality link and two bare entities with a cardinality link
+(`entity/`); two subnets with addresses and shapes and a grouped network
+(`network/`, opened with `@startnwdiag`, which the pinned PlantUML accepts);
+two objects with fields and a relation and a bare two-object link
+(`object/`); and two EBNF grammars (`ebnf/`). They carry no `.meta.json`,
+so they sit outside the manifest checksum like the ditaa, git and sequence
+ledger cases, and count in `pin.json` and the scoreboard.
 
 ## The archimate ledger cohort
 

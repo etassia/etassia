@@ -1,0 +1,5 @@
+@startuml
+entity Customer
+entity Address
+Customer }|..|| Address
+@enduml
