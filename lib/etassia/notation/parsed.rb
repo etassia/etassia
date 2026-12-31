@@ -6,7 +6,7 @@ module Etassia
     # parsed diagram model, and the classes that lay it out and draw it.
     class Parsed
       attr_reader :type, :diagram, :transform, :renderer, :layout_engine,
-                  :name, :theme
+                  :name, :theme, :font_family
 
       def initialize(type:, diagram:, transform:, renderer:,
                      layout_engine: nil)
@@ -16,6 +16,7 @@ module Etassia
         @renderer = renderer
         @layout_engine = layout_engine
         @theme = nil
+        @font_family = nil
         freeze
       end
 
@@ -26,6 +27,12 @@ module Etassia
       def with_theme(theme)
         copy = clone(freeze: false)
         copy.instance_variable_set(:@theme, theme)
+        copy.freeze
+      end
+
+      def with_font_family(font_family)
+        copy = clone(freeze: false)
+        copy.instance_variable_set(:@font_family, font_family)
         copy.freeze
       end
 

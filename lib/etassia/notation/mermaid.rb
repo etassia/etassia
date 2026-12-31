@@ -303,7 +303,9 @@ module Etassia
 
       def attach_theme(result, preamble)
         theme = ThemeConfig.theme(preamble[:directives])
-        theme ? result.with_theme(theme) : result
+        result = result.with_theme(theme) if theme
+        family = ThemeConfig.font_family(preamble[:directives])
+        family ? result.with_font_family(family) : result
       end
 
       def adapted_diagram(type, preamble, frontmatter, source, logger)
