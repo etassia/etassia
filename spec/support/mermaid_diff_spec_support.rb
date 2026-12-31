@@ -320,9 +320,12 @@ module MermaidDiffSpecSupport
     def escaping_child(pidfile)
       perl = %q(perl -e 'setpgrp(0,0); open(F, ">", $ARGV[0]) or die; ) +
         %q(print F $$; close F; exec("/bin/sleep", "20.29")')
+      # Keep mmdc alive long enough after the pidfile exists for a ps sweep
+      # under full-suite load to still see the child as its descendant; a
+      # 0.1s lifetime races the sweep and lets the child escape unkilled.
       "#!/bin/sh\n#{perl} '#{pidfile}' &\n" \
         "while [ ! -s '#{pidfile}' ]; do sleep 0.01; done\n" \
-        "sleep 0.1\n"
+        "sleep 0.4\n"
     end
 
     def child_in_the_group(pidfile)

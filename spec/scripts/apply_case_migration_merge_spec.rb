@@ -15,7 +15,7 @@ RSpec.describe ApplyCaseMigration do
 
   before { build_merge_repo }
 
-  after { FileUtils.remove_entry(root) }
+  after { FileUtils.rm_rf(root) }
 
   shared_examples "a refusal that writes nothing" do |error|
     it "raises #{error}" do

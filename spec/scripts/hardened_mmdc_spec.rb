@@ -201,8 +201,9 @@ RSpec.describe HardenedMmdc, :aggregate_failures do
         Dir.mktmpdir do |dir|
           pidfile = File.join(dir, "child.pid")
           status, output = run_fake_mmdc(dir, pidfile, escape: true)
+          pid = await_pid(pidfile)
           { status: status, output: output,
-            child_died: dies?(File.read(pidfile).to_i) }
+            child_died: dies?(pid) }
         ensure
           kill_quietly(File.read(pidfile).to_i) if File.size?(pidfile)
         end
