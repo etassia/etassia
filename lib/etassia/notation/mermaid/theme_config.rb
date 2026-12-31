@@ -21,6 +21,11 @@ module Etassia
           "background" => :background,
           "titleColor" => :title_text,
           "titleTextColor" => :title_text,
+          "nodeBorder" => :node_stroke,
+          "edgeLabelBackground" => :background,
+          "noteBkgColor" => :note_fill,
+          "clusterBkg" => :group_background,
+          "clusterBorder" => :border,
         }.freeze
         THEMES = {
           "default" => "default",
