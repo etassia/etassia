@@ -119,4 +119,38 @@ RSpec.describe Etassia::Runtime do
 
     expect(tally[:different]).to eq([])
   end
+
+  it "renders a built-in theme identically through Rust and Ruby",
+     skip: skipped do
+    source = "flowchart TD\n  A[Start] --> B[End]\n"
+    ruby = Etassia::Engine.new.render(source, { theme: "dark" })
+
+    expect(described_class.render(source, { theme: "dark" })).to eq(ruby)
+  end
+
+  it "renders PlantUML options identically through Rust and Ruby",
+     skip: skipped do
+    source = "@startuml\nAlice -> Bob : hello\n@enduml\n"
+    options = { notation: :plantuml }
+    ruby = Etassia::Engine.new.render(source, options)
+
+    expect(described_class.render(source, options)).to eq(ruby)
+  end
+
+  it "routes the grid option identically through Rust and Ruby",
+     skip: skipped do
+    source = "flowchart TD\n  A[Start] --> B[End]\n"
+    ruby = Etassia::Engine.new.render(source)
+
+    expect(described_class.render(source, { layout_engine: :grid }))
+      .to eq(ruby)
+  end
+
+  it "routes the verbose option identically through Rust and Ruby",
+     skip: skipped do
+    source = "flowchart TD\n  A[Start] --> B[End]\n"
+    ruby = Etassia::Engine.new.render(source)
+
+    expect(described_class.render(source, { verbose: true })).to eq(ruby)
+  end
 end

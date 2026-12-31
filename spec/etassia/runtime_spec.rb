@@ -11,7 +11,9 @@ RSpec.describe Etassia::Runtime do
     stub_const("Etassia::Native", Module.new { def self.library; end })
     stub_const("Etassia::Native::Unported", Class.new(StandardError))
     stub_const("Etassia::Native::RenderError", Class.new(StandardError))
-    stub_const("Etassia::Native::Library", Class.new { def render(_src); end })
+    stub_const("Etassia::Native::Library", Class.new do
+      def render(_src, _options = nil); end
+    end)
     allow(described_class).to receive(:library).and_return(library)
   end
 
@@ -89,12 +91,16 @@ RSpec.describe Etassia::Runtime do
       expect(described_class.render(pie, {})).to eq("<svg>x")
     end
 
-    it "leaves renders with options to Ruby" do
-      expect(described_class.render(pie, theme: "dark")).to be_nil
+    it "routes built-in theme renders through the library" do
+      expect(described_class.render(pie, theme: "dark")).to eq("<svg>x")
     end
 
-    it "does not call the library for renders with options" do
-      described_class.render(pie, theme: "dark")
+    it "leaves unsupported options to Ruby" do
+      expect(described_class.render(pie, layout_engine: :elk)).to be_nil
+    end
+
+    it "does not call the library for unsupported options" do
+      described_class.render(pie, layout_engine: :elk)
 
       expect(library).not_to have_received(:render)
     end
@@ -174,8 +180,8 @@ RSpec.describe Etassia::Runtime do
     end
 
     it "raises when options rule Rust out" do
-      expect { described_class.render(pie, theme: "dark") }
-        .to raise_error(pipeline_error, /options or a non-Mermaid/)
+      expect { described_class.render(pie, layout_engine: :elk) }
+        .to raise_error(pipeline_error, /options or a non-native/)
     end
   end
 
