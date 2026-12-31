@@ -64,6 +64,7 @@ module Etassia
 
           body = cleaned[(open + 1)...close]
             .gsub(/\{\s*rank\s*=\s*same\s*;?([^{}]*)\}/m, '\1')
+            .gsub(/\bsubgraph\s+(?:"[^"]*"|[A-Za-z0-9_]+)?\s*\{([^{}]*)\}/m, '\1')
           split_statements(body).each do |stmt|
             parse_statement(stmt, directed)
           end
@@ -161,6 +162,7 @@ module Etassia
             @direction = dir[1].upcase == "TB" ? "TD" : dir[1].upcase
             return
           end
+          return if main.match?(/\A[A-Za-z_][A-Za-z0-9_]*\s*=/)
 
           parts, arrows = split_chain(main)
           fail!("unexpected statement: #{main}") if arrows.empty? && parts.length != 1
