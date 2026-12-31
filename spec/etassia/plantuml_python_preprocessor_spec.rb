@@ -6,6 +6,14 @@ require "spec_helper"
 require "etassia/notation/plantuml"
 
 RSpec.describe "PlantUML Python preprocessor" do
+  include_context "with an isolated notation registry"
+
+  before do
+    next if Etassia::Notation.ids.include?(:plantuml)
+
+    Etassia::Notation.register(Etassia::Notation::PlantUML)
+  end
+
   it "rejects !python with a clear pipeline error" do
     src = "@startuml\n!python\nprint('x')\n@enduml\n"
 
