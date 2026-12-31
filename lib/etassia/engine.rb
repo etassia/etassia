@@ -5,6 +5,7 @@ require "logger"
 require_relative "error/diagram_type_error"
 require_relative "error/pipeline_error"
 require_relative "accessibility"
+require_relative "plantuml_links"
 require_relative "notation"
 require_relative "notation/mermaid"
 require_relative "theme/completion"
@@ -125,7 +126,7 @@ module Etassia
       )
       document = render_svg(layout_result, parsed.renderer, theme)
       apply_accessibility(document, source)
-      serialize(document)
+      PlantUmlLinks.rewrite(serialize(document), source)
     end
 
     def layout_diagram(parsed, options, today, theme, layout_engine)

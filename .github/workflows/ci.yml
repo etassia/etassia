@@ -276,7 +276,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      ETASSIA_RS_REF: 9c9aa5f0307476807a29b312b2e7654b170a8b39
+      ETASSIA_RS_REF: a2a3821005e0f10dd5b96a86e02cb4d93210ec08
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
