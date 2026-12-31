@@ -28,6 +28,17 @@ module Etassia
           "dark" => "dark",
           "light" => "light",
           "high_contrast" => "high_contrast",
+          "neo" => "default",
+          "neo-dark" => "dark",
+          "classic" => "default",
+          "classic-dark" => "dark",
+          "neutral" => "default",
+          "forest" => "light",
+          "redux" => "default",
+          "redux-dark" => "dark",
+          "redux-neutral" => "light",
+          "redux-color" => "default",
+          "auto" => "default",
         }.freeze
         private_constant :INIT, :THEMES
 

@@ -21,6 +21,11 @@ RSpec.describe Etassia::Notation::Mermaid::ThemeConfig do
     expect(described_class.theme([base])).to eq("default")
   end
 
+  it "maps Mermaid 13 theme aliases" do
+    expect(described_class.theme(["%%{init: {'theme': 'neo-dark'}}%%"]))
+      .to eq("dark")
+  end
+
   it "applies a built-in theme from an init directive" do
     expect(Etassia::Engine.new.render(source)).to include("#2d2d30")
   end
