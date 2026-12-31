@@ -17,7 +17,9 @@ module Etassia
       #
       # @return [void]
       def run
+        require_relative "../version_triple"
         puts "etassia version #{Etassia::VERSION}"
+        puts "version triple #{Etassia::VersionTriple.json}"
       end
     end
   end
