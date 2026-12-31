@@ -1,0 +1,154 @@
+name: fuzz
+
+# Scheduled fuzz cadence. Two legs:
+#   * differential — the scripts/*_fuzz.rb harnesses compare the Ruby
+#     reference against mermaid-js. Their fixed known-divergence cases
+#     (case ids starting `known-`) are the expected baseline; any other
+#     divergence fails the job and is reported with its minimal source.
+#   * native-parity — scripts/native_parity_fuzz.rb drives the same seeded
+#     generators and compares the Rust runtime against the Ruby reference
+#     byte for byte.
+# Not a pull-request gate: bounded seed/iteration budgets, run weekly and
+# on demand through workflow_dispatch.
+
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: 'Seed for every harness (empty: a fresh seed, printed in the log)'
+        required: false
+        type: string
+      count:
+        description: 'Random cases per diagram type'
+        required: false
+        default: '200'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FUZZ_SEED: ${{ inputs.seed }}
+  FUZZ_COUNT: ${{ inputs.count || '200' }}
+
+jobs:
+  differential:
+    name: fuzz (Ruby reference vs mermaid-js)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: 22.23.1
+          cache: npm
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: npm ci
+      - name: Resolve the Chrome binary
+        run: |
+          chrome=$(node -e "console.log(require('puppeteer').executablePath())")
+          test -x "$chrome"
+          echo "PUPPETEER_EXECUTABLE_PATH=$chrome" >> "$GITHUB_ENV"
+      - name: Run the differential fuzzers and judge the divergences
+        shell: bash
+        run: |
+          seed_args=()
+          if [ -n "$FUZZ_SEED" ]; then seed_args=(--seed "$FUZZ_SEED"); fi
+          set +e
+          bundle exec ruby scripts/diagram_fuzz_report.rb "${seed_args[@]}" --count "$FUZZ_COUNT" > fuzz-differential.log 2>&1
+          table_rc=$?
+          bundle exec ruby scripts/sequence_fuzz.rb "${seed_args[@]}" --count "$FUZZ_COUNT" >> fuzz-differential.log 2>&1
+          sequence_rc=$?
+          set -e
+          cat fuzz-differential.log
+
+          # The fixed known-divergence corpus (`known-…` case ids) is the
+          # baseline: it is expected to disagree with mermaid-js and proves
+          # the checker can detect a divergence. New divergences are lines
+          # whose case id is not `known-`.
+          new_divergences=$(grep -E '^\[[a-z_]+\] ' fuzz-differential.log | grep -vE '^\[[a-z_]+\] known-' || true)
+
+          {
+            echo '## Fuzz divergences'
+            echo
+            echo "seed: \`${FUZZ_SEED:-fresh}\`, cases per type: ${FUZZ_COUNT}"
+            if [ -n "$new_divergences" ]; then
+              echo '### New divergences (Ruby reference vs mermaid-js)'
+              echo '```'
+              printf '%s\n' "$new_divergences"
+              echo '```'
+            fi
+            if [ "$table_rc" -eq 2 ]; then
+              echo '### diagram_fuzz_report reported a harness as unproven (exit 2)'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$table_rc" -eq 2 ]; then
+            echo "::error::a differential fuzz harness is unproven (exit 2); see the log"
+            exit 1
+          fi
+          if [ -n "$new_divergences" ]; then
+            echo "::error::new fuzz divergences found; see the job summary"
+            exit 1
+          fi
+          if [ "$table_rc" -ne 0 ] && [ "$table_rc" -ne 1 ]; then
+            echo "::error::diagram_fuzz_report exited $table_rc"
+            exit 1
+          fi
+          if [ "$sequence_rc" -ne 0 ] && [ "$sequence_rc" -ne 1 ]; then
+            echo "::error::sequence_fuzz exited $sequence_rc"
+            exit 1
+          fi
+
+  native-parity:
+    name: fuzz (Ruby reference vs Rust runtime)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ETASSIA_RS_REF: ff56ff672287948cf72801b9bd916b3e22200d56
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          repository: etassia/etassia-rs
+          ref: ${{ env.ETASSIA_RS_REF }}
+          path: etassia-rs
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: cargo build --release -p etassia-ffi
+        working-directory: etassia-rs
+      - name: Run the native parity fuzzer
+        shell: bash
+        env:
+          ETASSIA_NATIVE_LIB: ${{ github.workspace }}/etassia-rs/target/release/libetassia_ffi.so
+          RUBYLIB: ${{ github.workspace }}/etassia-rs/bindings/ruby/lib
+        run: |
+          seed_args=()
+          if [ -n "$FUZZ_SEED" ]; then seed_args=(--seed "$FUZZ_SEED"); fi
+          set +e
+          bundle exec ruby scripts/native_parity_fuzz.rb "${seed_args[@]}" --count "$FUZZ_COUNT" > fuzz-native.log 2>&1
+          rc=$?
+          set -e
+          cat fuzz-native.log
+          if [ "$rc" -ne 0 ]; then
+            {
+              echo '## Native parity fuzz divergences'
+              echo
+              echo "seed: \`${FUZZ_SEED:-fresh}\`, cases per type: ${FUZZ_COUNT}"
+              echo '```'
+              grep -E '^(seed=|DIVERGENCE )' fuzz-native.log || tail -100 fuzz-native.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$rc"
