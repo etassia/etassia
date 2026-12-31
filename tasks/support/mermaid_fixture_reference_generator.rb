@@ -13,6 +13,9 @@ class MermaidReferenceGenerator
     git_graph: "gitgraph",
     sequence: "sequence",
     state_diagram: "state_diagram",
+    c4: "c4",
+    radar: "radar",
+    requirement: "requirement",
   }.freeze
   CASE_PATH = %r{\A[a-z0-9_]+/[A-Za-z0-9_.-]+\.mmd\z}
   UNKNOWN_UPSTREAM = "unknown: corpus metadata has no upstream commit SHA"
