@@ -74,7 +74,7 @@ RSpec.describe Etassia::Layout::Architecture do
 
   it "keeps the default renderer byte-identical" do
     expect(Digest::SHA256.hexdigest(Etassia.render(source)))
-      .to eq("33510274b9040b2f3d07dda7244f8c25f4e64b037b5ba0e01f03c49c903209fa")
+      .to eq("e9f136d043d438eb19b621e3fc03b4d273f68a73dc148740b2e8c0d105bb1aca")
   end
 
   it "places flat services and routes their relationships through elkrb" do

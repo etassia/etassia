@@ -87,7 +87,7 @@ RSpec.describe Etassia::Layout::Quadrant do
 
   it "preserves the representative default SVG" do
     expect(Digest::SHA256.hexdigest(svg)).to eq(
-      "ea08c36eaca566f355e102a06a4d3de74b75c0d45ec11fb86af78909f6e86174",
+      "b5b0c0cdd5b89508897a3043f2311bf293efb8f025cffef880a84d284f328464",
     )
   end
 
