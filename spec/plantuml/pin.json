@@ -8,15 +8,15 @@
   "tree_sha_src_test_java": "d2d2379092f2755ef60f562c51cd79c630012c0b"
  },
  "toolchain": {
-  "plantuml_version": "1.2026.6",
-  "plantuml_jar_url": "https://github.com/plantuml/plantuml/releases/download/v1.2026.6/plantuml-1.2026.6.jar",
-  "plantuml_jar_sha256": "89948f14c93756c7a3fb7b69078ff37e8489fd79dd430c582b931e2f65358690",
+  "plantuml_version": "1.2026.10",
+  "plantuml_jar_url": "https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar",
+  "plantuml_jar_sha256": "e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686",
   "java_major": "21"
  },
  "toolchain_observed": {
-  "note": "Pinned for the oracle refresh on 2026-10-09. PlantUML 1.2026.6 is older than the upstream fixtures (1.2026.9beta4); those fixtures remain in the corpus and oracle rejections stay outside the denominator.",
-  "plantuml": "1.2026.6 (6287b33, 2026-06-08)",
-  "plantuml_jar_sha256": "89948f14c93756c7a3fb7b69078ff37e8489fd79dd430c582b931e2f65358690",
+  "note": "Pinned for the oracle refresh on 2027-01-01: PlantUML 1.2026.10 is the current release; upstream fixtures remain as extracted.",
+  "plantuml": "1.2026.10 (a00edda, 2026-11-11)",
+  "plantuml_jar_sha256": "e9bc9e6b2eb715e8c0c929f3dcb5fc1923be13f37599b09c293c66d354e88686",
   "java_used_by_plantuml_wrapper": "openjdk 26.0.2 2026-07-21 (/opt/homebrew/opt/openjdk/bin/java)",
   "graphviz": "dot 15.1.1 (20260805.0921)"
  },
@@ -26,7 +26,7 @@
   "contract": 1,
   "verdicts_file": "oracle-verdicts.yml",
   "toolchain": {
-   "plantuml": "1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]",
+   "plantuml": "1.2026.10 / a00edda [2026-11-11 11:04:35 UTC]",
    "java": "26.0.2",
    "graphviz": "15.1.1"
   },

@@ -13,10 +13,10 @@
     "notation": "plantuml",
     "type": "class",
     "cases": 39,
-    "oracle_valid": 37,
+    "oracle_valid": 39,
     "passing": 37,
-    "pass_rate": 1.0,
-    "status": "37/37 oracle-valid cases pass; 2/39 cases are rejected by the pinned oracle",
+    "pass_rate": 0.9487,
+    "status": "37/39 oracle-valid cases pass; 0/39 cases are rejected by the pinned oracle",
     "provenance": "upstream-fixture"
   },
   {
@@ -103,10 +103,10 @@
     "notation": "plantuml",
     "type": "sequence",
     "cases": 95,
-    "oracle_valid": 93,
-    "passing": 93,
+    "oracle_valid": 95,
+    "passing": 95,
     "pass_rate": 1.0,
-    "status": "93/93 oracle-valid cases pass; 2/95 cases are rejected by the pinned oracle",
+    "status": "95/95 oracle-valid cases pass; 0/95 cases are rejected by the pinned oracle",
     "provenance": "upstream-fixture"
   },
   {

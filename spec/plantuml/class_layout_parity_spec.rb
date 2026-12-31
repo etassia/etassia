@@ -164,7 +164,7 @@ RSpec.describe Plantuml::ClassLayoutParity do
   before { Etassia::Notation.register(Etassia::Notation::PlantUML) }
 
   it "has pinned provenance for every oracle-valid class case" do
-    expect([case_ids.size, evidence_failures]).to eq([37, []])
+    expect([case_ids.size, evidence_failures]).to eq([39, []])
   end
 
   it "records exactly the oracle-valid class cases in the ledger" do

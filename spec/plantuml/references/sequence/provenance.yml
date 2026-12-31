@@ -1,16 +1,63 @@
----
 toolchain:
-  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  plantuml: 1.2026.10 / a00edda [2026-11-11 11:04:35 UTC]
   java: 26.0.2
   graphviz: 15.1.1 (20260805.0921)
-  command: plantuml --svg --pipe --charset UTF-8
+  command: plantuml -charset UTF-8 -tsvg -pipe
 cases:
+  etassia.constructs.arrow-colour:
+    source_sha256: cb8ecde757469e42fc1bc52e94d0b818f5f08890c6a17eae73d24880abbcbedc
+    reference_sha256: 8465745b731eefdcaaf52a0077fd05b15070b784da649db24df077049107f3d9
+  etassia.constructs.arrow-extras:
+    source_sha256: 3203b5c9b854c0c1c45d469ddb5578d25896a637cecec49ae5ee568161244bec
+    reference_sha256: 89d94631867ded948d02fa70d18cd8cadd07b4c80cf50b4f9f104c2f5ec98b52
+  etassia.constructs.autonumber:
+    source_sha256: 6fd9e270af30bb5e20c54b55e7e84fce9c8d0a582eeb3dd177114e5cfe563f89
+    reference_sha256: a2a42226a6e5a48f35a421ef1d5cee1225343f05ede248ec37917acf45626469
+  etassia.constructs.autonumber-format:
+    source_sha256: 9d57bb56715846573b2f66c9ceeffe44c5a796182b2dc69622cf4880bfe8e92f
+    reference_sha256: 43ef0ee25acfdb7b563e6be69a910cdced5bef39858d7aa2dc3f999394bce31f
+  etassia.constructs.box-colour:
+    source_sha256: c42f355cad81a85b4cba33829782d48517f43fd66a802d83edb2fa4464c33b00
+    reference_sha256: b59306d87df8c1f63b1656e56cda18ff71bdab9d9b307a5f337b0c2d502585c5
+  etassia.constructs.order:
+    source_sha256: 554ef7be16646956a9dff3694fc2c8c4bf537fc1434a682cee71c809f9393ed5
+    reference_sha256: 86f270d0adfdeb6062b4e1e7b852be442d890c6453c45a1adca89e5ec373343d
+  etassia.constructs.participant-colour:
+    source_sha256: 3b456ae662a18d6777cce81e5a4026d8d3d12cc99cb951fa44da845167a0d817
+    reference_sha256: 916ca5d54716e832684cb130877913b2b03fc4ab6f69d41ae6cd3f615f952d39
+  etassia.constructs.spacing:
+    source_sha256: fa6e40ab69ddc7e7ede0d73a02f7f638d0bc1c3934674f8a512f3b902bdcb8f2
+    reference_sha256: fbcd339761aa0a98f795d8af193399423e7b06777a709af2bd9f8f65f80739fe
+  etassia.constructs.unlabelled:
+    source_sha256: 92e53b0ec4893ef35800f1d5afa4da7ae0944fa2959076185e4a9495ef099b12
+    reference_sha256: 43428f55bb98f5d56cc4c7f6f449b5c25848b04ff396ca1472dae972b8460615
+  etassia.create.basic:
+    source_sha256: 596fe04d0173c5f8f942f3a2cb97ccd7127261795d5a69720cee9233cb43f0dc
+    reference_sha256: 4f192d90c5ec120137bb9b34664fafeed664e4c32c9f927d06f035293467d81e
+  etassia.create.leftward:
+    source_sha256: 903f70d79c50e1d9503a30c6fffec4c41bb2594adec333665f51b1a22eb5c8d5
+    reference_sha256: 224ac50568363584ffcca8ae0bda247c00a89ac9e20f3762aec900850d078b37
+  etassia.create.participant:
+    source_sha256: b6cbfde5e9b99d9764a8b57b686610d8d0b55d960f735ec4b665ebf9b1f24a10
+    reference_sha256: 560f7437424ee53bb421928c86e440e09e7e25924450f139058ee6f3c8482eed
+  etassia.self.label:
+    source_sha256: c1635bafe67d588c8f105dffaa4b9db47b524ded35c5f0f90f8e6e9953ffa443
+    reference_sha256: b9f796411cdddcecedd02e3c0e3e4fc217b483a7622a1cf31c7097a92a1d154d
+  etassia.self.wide:
+    source_sha256: a18a0ff70948a4e1e78c278e68f6bb79ec879057d2f0eb587363b1b19530459e
+    reference_sha256: 1a430472590fee36f5d2923025353cc073d5918330e3bbb039113b01def518e3
+  etassia.skinparam.paint:
+    source_sha256: a8cadcb152392532ca9012c04822d23a4b75824f86bef84ce3b813a7f3690352
+    reference_sha256: 6c9853b8caea266e9688dc9479f650ede633edcb422bc30a30f4bce63b95d02e
+  etassia.tail.group:
+    source_sha256: 23eddd0e2a3386eee54d4d56e546e3fff6181e08c35010b56f5d578895c645b3
+    reference_sha256: 73d03b4bb578717d370fd2c61006aa71751997cc1bfe38efdd42f2bb8a466de9
   java.nonreg.simple.SequenceArrows_0001_Test--d918f796209f:
     source_sha256: 04316b084207d725e93dadf2a6717739a75d2c3da2848f0749ac0cc85a9fc9d8
     reference_sha256: 8051805254504dbef4d011948038d310f719fca913241e8647d87298ee6cf980
   java.nonreg.simple.SequenceArrows_0002_Test--ae1299794d0b:
     source_sha256: c5e0a9cc20eb1417a3f55345f194725a43b94600348027469826942c464333f1
-    reference_sha256: '068d85b36116bac8f5d9607e8aec44f1bdc6eb96e950a66933fc1c467c029661'
+    reference_sha256: 068d85b36116bac8f5d9607e8aec44f1bdc6eb96e950a66933fc1c467c029661
   java.nonreg.simple.TeozTimelineIssues_0002_Test--c35d69988621:
     source_sha256: 8330698237fd154b4f7e0e760b8aa9b655a6568ef1ed1cbdc7d18306f869f95b
     reference_sha256: 2d2f9d6d6bb82b693e04c0ea486af73f541a5bdaf47b411e83dfb395ab1f53f5
@@ -90,7 +137,7 @@ cases:
     source_sha256: 0a7b92dfb390061d5070dfbb3d192fcb677583e204dc99303bd59e6bc47dd9da
     reference_sha256: 4587832c457a13aac5ee04ebe14bf35ec62ff89bc08f1ac94d8a79503339206f
   resources.vega.nonreg.group20505.min_width_skinparam--577feb6055fb:
-    source_sha256: '098b106cce1bef2eab1abb7cf44968438fe8de2a9a1517cf4d0571652f525337'
+    source_sha256: 098b106cce1bef2eab1abb7cf44968438fe8de2a9a1517cf4d0571652f525337
     reference_sha256: 2f4e7111802d775decfe1b4b15a40d3b7184eafbbda6360759779b714e1993d1
   resources.vega.nonreg.group2679.group_header_legacy_flat--5bcc726e80b1:
     source_sha256: 54887664816860e3d5b8191a0caa1536436c6e464dac338e8507d3a123acca01
@@ -104,9 +151,15 @@ cases:
   resources.vega.nonreg.group2679.reference_header_nested--a4a8af9cba7c:
     source_sha256: f9b0d1b406a25e52dbf7127a759da3cf32a42dea66943c505099c8876bcdb9b3
     reference_sha256: 2f653d008b31e8b691fb9aaea64fd3a2f3cd204f86f3dfb0a1af4d080ef7042f
+  resources.vega.nonreg.group2729.bare_activate_after_divider--80894b73726a:
+    source_sha256: 3516a1c59547fb833ef17f85f3e0387f81112dad7a5f5912ad076e737cc10306
+    reference_sha256: 175a19502ee3b7b67928b59877119175b386f598fc2a24d7fa91624c2819d6db
   resources.vega.nonreg.group2729.bare_activate_before_any_message--920d4bcaa3e9:
     source_sha256: 1ba2a32447b46106be5eba607248daa992f41f5bd924f6245cf8a9ff1e9de8f8
     reference_sha256: 994e5311a39832a2507cb5efc35af54c115e1b10824b59364a16ffce74106f66
+  resources.vega.nonreg.group2729.bare_activate_two_participants_after_divider--54dfdd51ac5d:
+    source_sha256: c16d1b6335c487c8f95600bf122e933bad9764e4b2d3cffa22a40a3cf3b2ccf7
+    reference_sha256: b6542a751273012a98b15e5dd942c007a303269edf8509446782fd5aad3ff06a
   resources.vega.nonreg.group2729.destroy_after_divider--559333843e38:
     source_sha256: df6ee145c17316cde30819b762b7eb47b149bf6038b64224fb42e99661d34c83
     reference_sha256: 31a9369a37413a64c86f881a789c94efdabac393aa42d5b16c6e1cb3b345638d
@@ -231,56 +284,8 @@ cases:
     source_sha256: b03212c3151a8a51aec5d92351b6ed132eec56134ceb24197fab0551df1b882b
     reference_sha256: 17cda577f49f4c7416e5741d645a97360a425f17cdc72ae525257e1358c9d156
   resources.vega.svg.id.sequence_02--671c16bf124d:
-    source_sha256: '0098453b2aa159710970b123cff600ee4ffdefbc8712d00b09ded6c15e3c1304'
+    source_sha256: 0098453b2aa159710970b123cff600ee4ffdefbc8712d00b09ded6c15e3c1304
     reference_sha256: d6409c75e2b99020eec995920e3078b8681aa541c7727c78c42d35d7d713f760
   resources.vega.tikz.tikz-scale-nested-scale--2539f518bd84:
     source_sha256: 4c569a8f83ef8a0a10e891568e9bda04941ec674f72ea8233bdc46bf40266efe
     reference_sha256: e58286564695afaa39f0c5a962ff0844155509c296a004ad0226a966493c43b6
-  etassia.constructs.spacing:
-    source_sha256: fa6e40ab69ddc7e7ede0d73a02f7f638d0bc1c3934674f8a512f3b902bdcb8f2
-    reference_sha256: fbcd339761aa0a98f795d8af193399423e7b06777a709af2bd9f8f65f80739fe
-  etassia.constructs.participant-colour:
-    source_sha256: 3b456ae662a18d6777cce81e5a4026d8d3d12cc99cb951fa44da845167a0d817
-    reference_sha256: 916ca5d54716e832684cb130877913b2b03fc4ab6f69d41ae6cd3f615f952d39
-  etassia.constructs.order:
-    source_sha256: 554ef7be16646956a9dff3694fc2c8c4bf537fc1434a682cee71c809f9393ed5
-    reference_sha256: 86f270d0adfdeb6062b4e1e7b852be442d890c6453c45a1adca89e5ec373343d
-  etassia.constructs.autonumber:
-    source_sha256: 6fd9e270af30bb5e20c54b55e7e84fce9c8d0a582eeb3dd177114e5cfe563f89
-    reference_sha256: a2a42226a6e5a48f35a421ef1d5cee1225343f05ede248ec37917acf45626469
-  etassia.constructs.autonumber-format:
-    source_sha256: 9d57bb56715846573b2f66c9ceeffe44c5a796182b2dc69622cf4880bfe8e92f
-    reference_sha256: 43ef0ee25acfdb7b563e6be69a910cdced5bef39858d7aa2dc3f999394bce31f
-  etassia.constructs.arrow-colour:
-    source_sha256: cb8ecde757469e42fc1bc52e94d0b818f5f08890c6a17eae73d24880abbcbedc
-    reference_sha256: 8465745b731eefdcaaf52a0077fd05b15070b784da649db24df077049107f3d9
-  etassia.constructs.box-colour:
-    source_sha256: c42f355cad81a85b4cba33829782d48517f43fd66a802d83edb2fa4464c33b00
-    reference_sha256: b59306d87df8c1f63b1656e56cda18ff71bdab9d9b307a5f337b0c2d502585c5
-  etassia.create.basic:
-    source_sha256: 596fe04d0173c5f8f942f3a2cb97ccd7127261795d5a69720cee9233cb43f0dc
-    reference_sha256: 4f192d90c5ec120137bb9b34664fafeed664e4c32c9f927d06f035293467d81e
-  etassia.create.participant:
-    source_sha256: b6cbfde5e9b99d9764a8b57b686610d8d0b55d960f735ec4b665ebf9b1f24a10
-    reference_sha256: 560f7437424ee53bb421928c86e440e09e7e25924450f139058ee6f3c8482eed
-  etassia.create.leftward:
-    source_sha256: 903f70d79c50e1d9503a30c6fffec4c41bb2594adec333665f51b1a22eb5c8d5
-    reference_sha256: 224ac50568363584ffcca8ae0bda247c00a89ac9e20f3762aec900850d078b37
-  etassia.constructs.unlabelled:
-    source_sha256: 92e53b0ec4893ef35800f1d5afa4da7ae0944fa2959076185e4a9495ef099b12
-    reference_sha256: 43428f55bb98f5d56cc4c7f6f449b5c25848b04ff396ca1472dae972b8460615
-  etassia.constructs.arrow-extras:
-    source_sha256: 3203b5c9b854c0c1c45d469ddb5578d25896a637cecec49ae5ee568161244bec
-    reference_sha256: 89d94631867ded948d02fa70d18cd8cadd07b4c80cf50b4f9f104c2f5ec98b52
-  etassia.skinparam.paint:
-    source_sha256: a8cadcb152392532ca9012c04822d23a4b75824f86bef84ce3b813a7f3690352
-    reference_sha256: 6c9853b8caea266e9688dc9479f650ede633edcb422bc30a30f4bce63b95d02e
-  etassia.self.label:
-    source_sha256: c1635bafe67d588c8f105dffaa4b9db47b524ded35c5f0f90f8e6e9953ffa443
-    reference_sha256: b9f796411cdddcecedd02e3c0e3e4fc217b483a7622a1cf31c7097a92a1d154d
-  etassia.self.wide:
-    source_sha256: a18a0ff70948a4e1e78c278e68f6bb79ec879057d2f0eb587363b1b19530459e
-    reference_sha256: 1a430472590fee36f5d2923025353cc073d5918330e3bbb039113b01def518e3
-  etassia.tail.group:
-    source_sha256: 23eddd0e2a3386eee54d4d56e546e3fff6181e08c35010b56f5d578895c645b3
-    reference_sha256: 73d03b4bb578717d370fd2c61006aa71751997cc1bfe38efdd42f2bb8a466de9

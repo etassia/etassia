@@ -1,5 +1,5 @@
 toolchain:
-  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  plantuml: 1.2026.10 / a00edda [2026-11-11 11:04:35 UTC]
   java: 26.0.2
   graphviz: 15.1.1 (20260805.0921)
   command: plantuml -charset UTF-8 -tsvg -pipe
@@ -36,7 +36,7 @@ cases:
     reference_sha256: 0b6501e70cab154263016c7658a423962e51d69360a1a5277532a2d54a139e53
   resources.vega.nonreg.group2814.field_and_method_note--dad15be25c38:
     source_sha256: f96c58725e79e4a75ee99d76b7ac1570e5686130df292c9581d4f9b31da64488
-    reference_sha256: '0371860b9e26d28ad6c4df285f891ff42963585bf4d035b9737bc0c06716b3a8'
+    reference_sha256: 0371860b9e26d28ad6c4df285f891ff42963585bf4d035b9737bc0c06716b3a8
   resources.vega.nonreg.group2814.reported_case--cab9ac83dbb5:
     source_sha256: a6dc990bb52d1995dc7451a846a1712a22a492c844a12274e39cdfa1564bb16b
     reference_sha256: 0d22c96df6a7cd1b349e73c940ed2a9eb7e69bb572e9f0367268d548ab5fa552
@@ -49,6 +49,9 @@ cases:
   resources.vega.nonreg.group2814.three_members--15d11a71125a:
     source_sha256: fa31d1c4fdd8d9975856ff88e824d89ae877a77f6dcdd2eed009c5de8b7a07f2
     reference_sha256: efbd1ae2ac8a9e7e3cada6e150d6919ffb6648402988d8f5e84b5360c7d3e565
+  resources.vega.nonreg.group2846.bug--3c78f8407a42:
+    source_sha256: ece6bcd48bec3197c5b3eb885d7bda9419d7931887bd93f195af0fd4e95c441e
+    reference_sha256: b4ca38eb61eb5d354bbc593d042392183505aa1e19cf03e2cce65bdaa7363f5d
   resources.vega.nonreg.group2846.correct_code--c4f1bf12e099:
     source_sha256: d5c766395d0f45b6389fb587751723898b173ae107a7a245c2e317ff2f18cb97
     reference_sha256: 0a6e78964befaadcf84577b761900ec2fdcbd6b1eff2441dbbe73d9df52eb17a
@@ -94,8 +97,11 @@ cases:
   resources.vega.nonreg.simple.A0005--f83e486078d0:
     source_sha256: 2afbdced150d6bb59071ced159f83351708fa10a1acf4ec8b935c78867b49cdb
     reference_sha256: 19f98f32505f9c5b1ea320a9348905de3828dbbfca16df9d91e71e754a9c2459
+  resources.vega.nonreg.simple.NamespaceSeparatorColon001--c4bc36daba29:
+    source_sha256: d8815942b6670cf7d6aeac1fffbb8b2b0aa106ecc9b009afa21173f62b8bc2c0
+    reference_sha256: 05742910257fde25d1307efb7b465cd687c62816c835ee451c30b52e371c713c
   resources.vega.nonreg.simple.QualifiedAssoc001--8c3b78057dc3:
-    source_sha256: '0936dc109c9f0c93f0251a34958d8eccd227deccaa19cebbf613b34cc50569d0'
+    source_sha256: 0936dc109c9f0c93f0251a34958d8eccd227deccaa19cebbf613b34cc50569d0
     reference_sha256: ff99a759f28bc2e2f6894e98cbb6c7bdabd31771818512281e51eacb723b8f60
   resources.vega.nonreg.simple.QualifiedAssoc002--d57fb49a9920:
     source_sha256: 46d6eda829d6f17d5d3428b4fb9be96f53da7ec38e190734c40bf80f05408ab5
