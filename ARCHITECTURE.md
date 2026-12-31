@@ -275,9 +275,26 @@ Layout::Base#call result
 renderer unchanged. This branch is the migration boundary: converted types
 keep intermediate Hashes inside their layout when they need them, while
 unconverted types retain the legacy Hash contract until they move to a
-Scene. elkrb is called only for flowcharts, and only with
-`layout_engine: :elk`; any other diagram type raises `Layout::LayoutError`
-for that option.
+Scene. elkrb is called only with `layout_engine: :elk` for the layouts
+that implement `placement=` (`flowchart`, `class_diagram`, `state_diagram`,
+`er_diagram`, `architecture`, `requirement`, `user_journey`, `c4`); any
+other diagram type raises `Layout::LayoutError` for that option. Grid
+remains the default for every type (see the ELK default decision below).
+
+### 3.4 ELK default placement decision
+
+`layout_engine` defaults to `:grid` for every diagram type. The
+`mermaid-cli` reference corpus (`spec/fixtures_mermaid`) and the golden
+byte-parity corpus are recorded against the default pipeline, and no type
+has recorded evidence that switching its default to ELK improves layout
+parity; changing a default would also change rendered bytes and therefore
+every golden. ELK placement stays opt-in via `layout_engine: :elk` for the
+types whose layouts implement `placement=` (`flowchart`, `class_diagram`,
+`state_diagram`, `er_diagram`, `architecture`, `requirement`,
+`user_journey`, `c4`). Types without that hook raise `Layout::LayoutError`
+when `:elk` is requested. Frontmatter `config.layout: elk` selects ELK only
+where the type supports `source_placement=`; an explicit
+`layout_engine: :grid` option overrides the frontmatter.
 
 ### 4. Rendering Phase
 
@@ -601,8 +618,9 @@ sequenceDiagram
      geometry
    - A Legacy result is unwrapped and its Hash is positioned by
      `Layout::Grid`
-   - With `layout_engine: :elk`, a flowchart is placed by
-     `Layout::ElkPlacement` (`Elkrb.layout`) instead of `Layout::Grid`
+   - With `layout_engine: :elk`, a supported type is placed by its
+     `Layout::ElkPlacement` (`Elkrb.layout`) adapter instead of the default
+     grid or type-specific placement
 
 5. **Renderer generates SVG**
    - Creates Svg::Document root

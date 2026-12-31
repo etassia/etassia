@@ -315,8 +315,11 @@ under `lib/etassia/parser/builders/` subclass `Parslet::Transform`, the rest are
 plain classes or helpers, and User Journey builds its
 model directly in the parser.
 
-Layout uses a built-in fallback grid (`Layout::Grid`) by default. Flowcharts
-can be placed by the elkrb gem instead with `layout_engine: :elk`. Etassia is a pure Ruby
+Layout uses a built-in fallback grid (`Layout::Grid`) by default for every
+type. Flowcharts, class, state, ER, architecture, requirement, user journey
+and C4 diagrams can be placed by the elkrb gem instead with
+`layout_engine: :elk` (see `ARCHITECTURE.md` for the default decision).
+Etassia is a pure Ruby
 implementation with no JavaScript dependencies, generating standards-compliant
 SVG 1.2 output suitable for direct integration with Metanorma documentation
 frameworks.
