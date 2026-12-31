@@ -1868,6 +1868,18 @@
     "status": "conformant"
   },
   {
+    "case": "er_diagram/can_have_an_alias-1b20f3ad.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/can_have_an_alias_even_if_the_relationship_is_de-174fe763.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/can_have_an_alias_even_if_the_relationship_is_de-cadf88cc.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/can_start_with_an_underscore-cf87bd6b.mmd",
     "status": "conformant"
   },
@@ -1900,6 +1912,14 @@
     "status": "conformant"
   },
   {
+    "case": "er_diagram/erdiagram_spec-067ddc36.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-0b0f62a5.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/erdiagram_spec-0e528ed9.mmd",
     "status": "conformant"
   },
@@ -1920,6 +1940,10 @@
     "status": "conformant"
   },
   {
+    "case": "er_diagram/erdiagram_spec-15eb058f.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/erdiagram_spec-15f4d4f0.mmd",
     "status": "conformant"
   },
@@ -1933,6 +1957,14 @@
   },
   {
     "case": "er_diagram/erdiagram_spec-16fbb123.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-1b43e890.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-1c5729ab.mmd",
     "status": "conformant"
   },
   {
@@ -2020,6 +2052,10 @@
     "status": "conformant"
   },
   {
+    "case": "er_diagram/erdiagram_spec-677888ef.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/erdiagram_spec-71888748.mmd",
     "status": "conformant"
   },
@@ -2056,6 +2092,10 @@
     "status": "conformant"
   },
   {
+    "case": "er_diagram/erdiagram_spec-8bd35b3d.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/erdiagram_spec-8cb87484.mmd",
     "status": "conformant"
   },
@@ -2069,6 +2109,14 @@
   },
   {
     "case": "er_diagram/erdiagram_spec-8f33e689.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-9016f43e.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-972f998a.mmd",
     "status": "conformant"
   },
   {
@@ -2132,6 +2180,14 @@
     "status": "conformant"
   },
   {
+    "case": "er_diagram/erdiagram_spec-c24a3e99.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-c7a4a4a3.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/erdiagram_spec-cb9b20d1.mmd",
     "status": "conformant"
   },
@@ -2184,11 +2240,27 @@
     "status": "conformant"
   },
   {
+    "case": "er_diagram/erdiagram_spec-ebf76e86.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/erdiagram_spec-f06cacb7.mmd",
     "status": "conformant"
   },
   {
+    "case": "er_diagram/erdiagram_spec-f7724545.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-f9d92a86.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/erdiagram_spec-fc2612f5.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-fe04133b.mmd",
     "status": "conformant"
   },
   {
@@ -2225,6 +2297,10 @@
   },
   {
     "case": "er_diagram/mermaidapi_spec-28c33f18.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/parses_a_multi_line_description_accdescr-c5daca2b.mmd",
     "status": "conformant"
   },
   {
@@ -2324,6 +2400,10 @@
     "status": "conformant"
   },
   {
+    "case": "er_diagram/should_allow_recursive_relationships-19be24b1.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/should_allow_stand_alone_entities_with_no_relati-07af9b29.mmd",
     "status": "conformant"
   },
@@ -2333,6 +2413,18 @@
   },
   {
     "case": "er_diagram/should_associate_two_entities_correctly-086e79cb.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_apply_multiple_separately-d7b74f0d.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_apply_multiple_styles_to_a-0b961ca0.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_assign_a_class_to_an_entit-0e7057a7.mmd",
     "status": "conformant"
   },
   {
@@ -2352,7 +2444,19 @@
     "status": "conformant"
   },
   {
+    "case": "er_diagram/should_be_possible_to_assign_classes_using_the_s-989000e1.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_assign_multiple_classes_to-150f2be6.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "er_diagram/should_be_possible_to_assign_multiple_classes_us-4452dbfe.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_assign_multiple_separately-78058bfd.mmd",
     "status": "conformant"
   },
   {
@@ -2377,6 +2481,10 @@
   },
   {
     "case": "er_diagram/should_handle_complex_diagram_with_special_entit-af26ddf3.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "er_diagram/should_limit_the_number_of_relationships_between-94f1532d.mmd",
     "status": "conformant"
   },
   {
@@ -6665,6 +6773,10 @@
   },
   {
     "case": "unknown/yari-ba2f13c4.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "unknown/yari-ea799bdc.mmd",
     "status": "conformant"
   },
   {

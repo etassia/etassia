@@ -42,8 +42,8 @@
       "carried": true,
       "corpus_cases": 160,
       "scoreable_cases": 148,
-      "corpus_passing": 121,
-      "status": "121/148 scoreable passing; 12 damaged or rejected"
+      "corpus_passing": 148,
+      "status": "148/148 scoreable passing; 12 damaged or rejected"
     },
     {
       "type": "user_journey",
