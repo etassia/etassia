@@ -140,6 +140,19 @@ module Etassia
         raise MalformedFrontmatter, "Frontmatter is nested too deeply."
       end
 
+      # The Mermaid `config.theme` setting named in frontmatter.
+      #
+      # @return [String, nil]
+      def config_theme
+        load_document
+        return nil unless @config_node
+
+        value = mapping_value(@config_node, "theme", value_budget)
+        value if value.is_a?(String)
+      rescue SystemStackError
+        raise MalformedFrontmatter, "Frontmatter is nested too deeply."
+      end
+
       private
 
       def load_document

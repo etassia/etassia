@@ -26,6 +26,18 @@ RSpec.describe Etassia::Notation::Mermaid::ThemeConfig do
       .to eq("dark")
   end
 
+  it "reads config.theme from frontmatter" do
+    frontmatter = Etassia::Source::Frontmatter.new("config:\n  theme: dark\n")
+
+    expect(described_class.named(frontmatter.config_theme)).to eq("dark")
+  end
+
+  it "applies frontmatter theme to flowchart output" do
+    src = "---\nconfig:\n  theme: dark\n---\nflowchart TD\n  A --> B\n"
+
+    expect(Etassia::Engine.new.render(src)).to include("#2d2d30")
+  end
+
   it "applies a built-in theme from an init directive" do
     expect(Etassia::Engine.new.render(source)).to include("#2d2d30")
   end
