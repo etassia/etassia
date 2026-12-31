@@ -30992,6 +30992,147 @@
     }
   },
   {
+    "case": "er_diagram/can_have_an_alias-1b20f3ad.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/can_have_an_alias-1b20f3ad.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/can_have_an_alias-1b20f3ad.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/can_have_an_alias-1b20f3ad.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/can_have_an_alias_even_if_the_relationship_is_de-174fe763.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/can_have_an_alias_even_if_the_relationship_is_de-174fe763.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/can_have_an_alias_even_if_the_relationship_is_de-174fe763.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/can_have_an_alias_even_if_the_relationship_is_de-174fe763.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/can_have_an_alias_even_if_the_relationship_is_de-cadf88cc.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/can_have_an_alias_even_if_the_relationship_is_de-cadf88cc.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/can_have_an_alias_even_if_the_relationship_is_de-cadf88cc.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/can_have_an_alias_even_if_the_relationship_is_de-cadf88cc.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/can_start_with_an_underscore-cf87bd6b.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -31430,6 +31571,100 @@
     }
   },
   {
+    "case": "er_diagram/erdiagram_spec-067ddc36.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-067ddc36.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-067ddc36.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-067ddc36.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-0b0f62a5.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-0b0f62a5.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-0b0f62a5.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-0b0f62a5.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/erdiagram_spec-0e528ed9.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -31691,6 +31926,53 @@
     }
   },
   {
+    "case": "er_diagram/erdiagram_spec-15eb058f.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-15eb058f.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-15eb058f.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-15eb058f.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/erdiagram_spec-15f4d4f0.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -31818,6 +32100,100 @@
       }
     ],
     "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-16fbb123.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-1b43e890.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-1b43e890.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-1b43e890.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-1b43e890.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-1c5729ab.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-1c5729ab.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-1c5729ab.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-1c5729ab.svg",
     "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
     "type": "er_diagram",
     "summary": {
@@ -32929,6 +33305,53 @@
     }
   },
   {
+    "case": "er_diagram/erdiagram_spec-677888ef.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-677888ef.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-677888ef.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-677888ef.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/erdiagram_spec-71888748.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -33305,6 +33728,53 @@
     }
   },
   {
+    "case": "er_diagram/erdiagram_spec-8bd35b3d.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-8bd35b3d.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-8bd35b3d.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-8bd35b3d.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/erdiagram_spec-8cb87484.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -33479,6 +33949,100 @@
       }
     ],
     "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-8f33e689.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-9016f43e.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-9016f43e.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-9016f43e.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-9016f43e.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-972f998a.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-972f998a.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-972f998a.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-972f998a.svg",
     "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
     "type": "er_diagram",
     "summary": {
@@ -34224,6 +34788,100 @@
     }
   },
   {
+    "case": "er_diagram/erdiagram_spec-c24a3e99.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-c24a3e99.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-c24a3e99.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-c24a3e99.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-c7a4a4a3.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-c7a4a4a3.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-c7a4a4a3.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-c7a4a4a3.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/erdiagram_spec-cb9b20d1.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -34899,6 +35557,53 @@
     }
   },
   {
+    "case": "er_diagram/erdiagram_spec-ebf76e86.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-ebf76e86.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-ebf76e86.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-ebf76e86.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/erdiagram_spec-f06cacb7.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -34946,6 +35651,100 @@
     }
   },
   {
+    "case": "er_diagram/erdiagram_spec-f7724545.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-f7724545.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-f7724545.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-f7724545.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-f9d92a86.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-f9d92a86.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-f9d92a86.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-f9d92a86.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/erdiagram_spec-fc2612f5.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -34979,6 +35778,53 @@
       }
     ],
     "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-fc2612f5.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/erdiagram_spec-fe04133b.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-fe04133b.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/erdiagram_spec-fe04133b.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/erdiagram_spec-fe04133b.svg",
     "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
     "type": "er_diagram",
     "summary": {
@@ -35141,6 +35987,53 @@
     "type": "er_diagram",
     "summary": {
       "hard_failure": false,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/parses_a_multi_line_description_accdescr-c5daca2b.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/parses_a_multi_line_description_accdescr-c5daca2b.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/parses_a_multi_line_description_accdescr-c5daca2b.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/parses_a_multi_line_description_accdescr-c5daca2b.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
       "metrics": {
         "worst_e_c": null,
         "worst_e_w": null,
@@ -36279,6 +37172,53 @@
     }
   },
   {
+    "case": "er_diagram/should_allow_recursive_relationships-19be24b1.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/should_allow_recursive_relationships-19be24b1.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/should_allow_recursive_relationships-19be24b1.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/should_allow_recursive_relationships-19be24b1.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/should_allow_stand_alone_entities_with_no_relati-07af9b29.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -36406,6 +37346,147 @@
       }
     ],
     "reference": "spec/fixtures_mermaid/er_diagram/should_associate_two_entities_correctly-086e79cb.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_apply_multiple_separately-d7b74f0d.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_apply_multiple_separately-d7b74f0d.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/should_be_possible_to_apply_multiple_separately-d7b74f0d.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_apply_multiple_separately-d7b74f0d.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_apply_multiple_styles_to_a-0b961ca0.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_apply_multiple_styles_to_a-0b961ca0.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/should_be_possible_to_apply_multiple_styles_to_a-0b961ca0.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_apply_multiple_styles_to_a-0b961ca0.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_assign_a_class_to_an_entit-0e7057a7.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_assign_a_class_to_an_entit-0e7057a7.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/should_be_possible_to_assign_a_class_to_an_entit-0e7057a7.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_assign_a_class_to_an_entit-0e7057a7.svg",
     "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
     "type": "er_diagram",
     "summary": {
@@ -36608,6 +37689,100 @@
     }
   },
   {
+    "case": "er_diagram/should_be_possible_to_assign_classes_using_the_s-989000e1.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_assign_classes_using_the_s-989000e1.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/should_be_possible_to_assign_classes_using_the_s-989000e1.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_assign_classes_using_the_s-989000e1.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_assign_multiple_classes_to-150f2be6.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_assign_multiple_classes_to-150f2be6.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/should_be_possible_to_assign_multiple_classes_to-150f2be6.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_assign_multiple_classes_to-150f2be6.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "er_diagram/should_be_possible_to_assign_multiple_classes_us-4452dbfe.mmd",
     "etassia_status": "rendered",
     "geometry": {
@@ -36641,6 +37816,53 @@
       }
     ],
     "reference": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_assign_multiple_classes_us-4452dbfe.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/should_be_possible_to_assign_multiple_separately-78058bfd.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_assign_multiple_separately-78058bfd.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/should_be_possible_to_assign_multiple_separately-78058bfd.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/should_be_possible_to_assign_multiple_separately-78058bfd.svg",
     "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
     "type": "er_diagram",
     "summary": {
@@ -37060,6 +38282,53 @@
         "worst_e_w": 0.120122,
         "worst_e_h": 0.0,
         "worst_e_a": 0.120122,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "er_diagram/should_limit_the_number_of_relationships_between-94f1532d.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/er_diagram/should_limit_the_number_of_relationships_between-94f1532d.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "er_diagram/should_limit_the_number_of_relationships_between-94f1532d.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/er_diagram/should_limit_the_number_of_relationships_between-94f1532d.svg",
+    "reproduce": "bundle exec rake 'corpus[er_diagram,valid]'",
+    "type": "er_diagram",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
         "worst_analog": null
       }
     }

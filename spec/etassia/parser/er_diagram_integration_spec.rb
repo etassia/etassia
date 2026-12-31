@@ -337,6 +337,42 @@ RSpec.describe Etassia::Parser::ErDiagram, :aggregate_failures do
     end
   end
 
+  describe "inline style and class statements end to end" do
+    let(:doc) { REXML::Document.new(Etassia::Engine.new.render(source)) }
+
+    context "with an inline style statement" do
+      let(:source) do
+        "erDiagram\nCUSTOMER\nstyle CUSTOMER color:red,stroke:blue,fill:#f9f"
+      end
+      let(:customer) { doc.get_elements("//*[@id='entity-CUSTOMER']").first }
+      let(:rect) { customer.get_elements(".//rect").first }
+
+      it "applies fill, stroke and text colour from the style chunks" do
+        expect([rect.attributes["fill"], rect.attributes["stroke"],
+                customer.get_elements(".//text").first.attributes["fill"]])
+          .to eq(["#f9f", "blue", "red"])
+      end
+    end
+
+    context "with a class statement and a classDef" do
+      let(:source) do
+        <<~MERMAID
+          erDiagram
+          CUSTOMER
+          class CUSTOMER myClass
+          classDef myClass fill:#f9f
+        MERMAID
+      end
+      let(:rect) do
+        doc.get_elements("//*[@id='entity-CUSTOMER']//rect").first
+      end
+
+      it "applies the assigned class's fill to the entity box" do
+        expect(rect.attributes["fill"]).to eq("#f9f")
+      end
+    end
+  end
+
   describe "DiagramRegistry integration" do
     it "has er_diagram registered" do
       expect(Etassia::DiagramRegistry.registered?(:er_diagram)).to be true

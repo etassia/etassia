@@ -53,12 +53,14 @@ module Etassia
             node = IR::Node.new(id: id, label: entity.name, role: "entity")
             values = [["original_identifier", entity.id],
                       ["sequence_index", index]]
-            semantics = semantic_nodes(id, values, occupied)
-            classes = semantic_values(
-              id, "style_reference", entity.classes, occupied
-            )
-            attributes = attribute_nodes(entity.attributes, id, occupied)
-            [node, *semantics, *classes, *attributes]
+            [node, *semantic_nodes(id, values, occupied),
+             *entity_style_nodes(id, entity, occupied),
+             *attribute_nodes(entity.attributes, id, occupied)]
+          end
+
+          def entity_style_nodes(id, entity, occupied)
+            semantic_values(id, "style_reference", entity.classes, occupied) +
+              semantic_values(id, "inline_style", entity.css_styles, occupied)
           end
 
           def attribute_nodes(attributes, parent_id, occupied)
@@ -205,7 +207,8 @@ module Etassia
           private_class_method :graph_contents, :class_definitions,
                                :entity_identities,
                                :entity_nodes,
-                               :entity_record, :attribute_nodes,
+                               :entity_record, :entity_style_nodes,
+                               :attribute_nodes,
                                :attribute_record, :relationship_records,
                                :relationship_record, :relationship_details,
                                :relationship_edge, :relationship_properties,

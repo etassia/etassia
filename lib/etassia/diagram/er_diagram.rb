@@ -66,6 +66,10 @@ module Etassia
       # Display name for the entity
       attribute :name, :string
 
+      # Optional alias from `BOOK["batman"]`; mermaid stores it on the
+      # entity without changing the displayed label.
+      attribute :alias, :string
+
       # Collection of entity attributes
       attribute :attributes, ErAttribute, collection: true,
                                           default: -> { [] }
@@ -73,6 +77,11 @@ module Etassia
       # Names of the style classes assigned to this entity via `:::`
       attribute :classes, :string, collection: true,
                                    default: -> { [] }
+
+      # Inline CSS chunks assigned via `style NAME key:value,...`, kept in
+      # source order and applied after classDef styles.
+      attribute :css_styles, :string, collection: true,
+                                      default: -> { [] }
 
       # Validates the entity has required fields.
       #

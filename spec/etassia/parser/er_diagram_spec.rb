@@ -1213,4 +1213,154 @@ RSpec.describe Etassia::Parser::ErDiagram do
         end
       end
   end
+
+  describe "aliases, classes, styles and accessibility statements" do
+    it "keeps the bracketed name as the entity alias" do
+      diagram = parser.parse("erDiagram\nBOOK[\"batman\"]")
+
+      expect(diagram.find_entity("BOOK").alias).to eq("batman")
+    end
+
+    it "keeps a quoted alias containing spaces" do
+      diagram = parser.parse("erDiagram\nBOOK[\"bat man\"]")
+
+      expect(diagram.find_entity("BOOK").alias).to eq("bat man")
+    end
+
+    it "reads adjacent statements on one line as separate entities" do
+      source =
+        "erDiagram\nbuzz ENTITY1[\"batman\"]\nENTITY1 ||--o| ENTITY2 : rel"
+      diagram = parser.parse(source)
+
+      expect(diagram.entities.map(&:id)).to eq(%w[buzz ENTITY1 ENTITY2])
+    end
+
+    it "keeps the alias from an adjacent statement" do
+      source =
+        "erDiagram\nbuzz ENTITY1[\"batman\"]\nENTITY1 ||--o| ENTITY2 : rel"
+      diagram = parser.parse(source)
+
+      expect(diagram.find_entity("ENTITY1").alias).to eq("batman")
+    end
+
+    it "keeps alias, classes and attributes together" do
+      source = "erDiagram\nCAR[\"Batmobile\"]:::x {\nstring make\n}"
+      entity = parser.parse(source).find_entity("CAR")
+
+      expect([entity.alias, entity.classes, entity.attributes.map(&:name)])
+        .to eq(["Batmobile", %w[x], %w[make]])
+    end
+
+    it "keeps the first alias on repeated declarations" do
+      diagram = parser.parse("erDiagram\nA[\"first\"]\nA[\"second\"]")
+
+      expect(diagram.find_entity("A").alias).to eq("first")
+    end
+
+    it "assigns classes with the class statement" do
+      diagram = parser.parse("erDiagram\nCUSTOMER\nclass CUSTOMER myClass")
+
+      expect(diagram.find_entity("CUSTOMER").classes).to eq(%w[myClass])
+    end
+
+    it "appends classes from several class statements" do
+      source = "erDiagram\nCUSTOMER\nclass CUSTOMER a, b\nclass CUSTOMER c"
+      diagram = parser.parse(source)
+
+      expect(diagram.find_entity("CUSTOMER").classes).to eq(%w[a b c])
+    end
+
+    it "ignores class statements for undeclared entities" do
+      diagram = parser.parse("erDiagram\nclass MISSING myClass")
+
+      expect(diagram.entities).to be_empty
+    end
+
+    it "carries inline style chunks in source order" do
+      source = "erDiagram\nCUSTOMER\n" \
+               "style CUSTOMER color:red,stroke:blue,fill:#f9f"
+      diagram = parser.parse(source)
+
+      expect(diagram.find_entity("CUSTOMER").css_styles)
+        .to eq(%w[color:red stroke:blue fill:#f9f])
+    end
+
+    it "accumulates inline styles from several style statements" do
+      source = "erDiagram\nCUSTOMER\nstyle CUSTOMER color:red\n" \
+               "style CUSTOMER fill:#f9f"
+      diagram = parser.parse(source)
+
+      expect(diagram.find_entity("CUSTOMER").css_styles)
+        .to eq(%w[color:red fill:#f9f])
+    end
+
+    it "removes blanks inside an inline style and accepts a semicolon" do
+      source = "erDiagram\nCUSTOMER\nstyle CUSTOMER color : red , fill : #f9f;"
+      diagram = parser.parse(source)
+
+      expect(diagram.find_entity("CUSTOMER").css_styles)
+        .to eq(%w[color:red fill:#f9f])
+    end
+
+    it "stops applying an inline style at the first undeclared entity" do
+      source = "erDiagram\nA\nstyle B, A fill:red\nstyle A, B stroke:blue"
+      diagram = parser.parse(source)
+
+      expect(diagram.find_entity("A").css_styles).to eq(%w[stroke:blue])
+    end
+
+    it "accepts single-line accTitle and accDescr" do
+      source = "erDiagram\naccTitle: graph title\n" \
+               "accDescr: this graph is about stuff\n" \
+               "CAR ||--o{ PERSON : insured"
+      diagram = parser.parse(source)
+
+      expect(diagram.entities.map(&:id)).to eq(%w[CAR PERSON])
+    end
+
+    it "accepts a multiline accDescr block" do
+      source = "erDiagram\naccDescr { this graph is\nabout\nstuff\n}\n" \
+               "CAR ||--o{ PERSON : x"
+      diagram = parser.parse(source)
+
+      expect(diagram.relationships.first.from_id).to eq("CAR")
+    end
+
+    it "reads u as the MD_PARENT source cardinality" do
+      source = "erDiagram\nPROJECT u--o{ TEAM_MEMBER : \"parent\""
+      diagram = parser.parse(source)
+      rel = diagram.relationships.first
+
+      expect([rel.cardinality_from, rel.cardinality_to])
+        .to eq(%w[md_parent zero_or_more])
+    end
+
+    it "reads -. and .- as non-identifying operators" do
+      source = "erDiagram\nA u-.o{ B : x\nC }|.-|{ D : y"
+      diagram = parser.parse(source)
+
+      expect(diagram.relationships.map(&:relationship_type))
+        .to eq(%w[non-identifying non-identifying])
+    end
+
+    it "rejects a class statement without its class list" do
+      expect { parser.parse("erDiagram\nclass CUSTOMER") }
+        .to raise_error(Etassia::Parser::ParseError)
+    end
+
+    it "rejects a style statement without styles" do
+      expect { parser.parse("erDiagram\nCUSTOMER\nstyle CUSTOMER") }
+        .to raise_error(Etassia::Parser::ParseError)
+    end
+
+    it "rejects an alias used as a relationship end" do
+      expect { parser.parse("erDiagram\nA ||--o{ B[\"x\"] : r") }
+        .to raise_error(Etassia::Parser::ParseError)
+    end
+
+    it "rejects u in the target cardinality slot" do
+      expect { parser.parse("erDiagram\nA ||--u B : r") }
+        .to raise_error(Etassia::Parser::ParseError)
+    end
+  end
 end
