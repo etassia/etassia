@@ -77,8 +77,8 @@ link:../../competitive-audit/[Competitive Audit].
 |Built-in
 
 |**Interactive**
-|Static SVG; accessible name/description metadata (`role="img"`, ARIA);
-no click links yet
+|Static SVG with `<a href>` links for Mermaid flowchart `click` and class
+`link`/`click` URLs; accessible name/description metadata (`role="img"`, ARIA)
 |Yes (browser)
 |Static SVG with links
 |Static SVG with URL attributes
@@ -149,7 +149,8 @@ Mermaid `accTitle`/`accDescr`
 
 **Limitations:**
 
-* No clickable links yet (`click` is parsed but no `<a href>` is emitted)
+* Click callbacks are not executed and PlantUML `[[...]]` links are not yet
+  emitted
 * Static SVG only; no PNG or PDF output
 * Text measurement uses static metric tables rather than real font shaping
 * Layout geometry parity still has gaps (#515); directives/themeVariables and
@@ -266,7 +267,7 @@ guarantee or a comparison with PlantUML or Graphviz.
 . Replace `npm install mermaid` with `gem install etassia`
 . Change rendering calls from JavaScript to Ruby
 . Adapt themes from CSS to YAML
-. Remove click event handlers (not supported)
+. Remove click callbacks (URL actions render `<a href>` links; callbacks do not run)
 . Test batch rendering against your own workload (the single published run
   does not substitute for this)
 

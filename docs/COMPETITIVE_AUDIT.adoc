@@ -81,9 +81,10 @@ and `<desc id="chart-desc">`. 72 accessible golden sources updated; golden
 corpus and golden manifest hashes regenerated; Ruby and Rust output match.
 
 |Clickable links
-|Gap
-|Mermaid `click` links and PlantUML links are parsed or ignored but no
-`<a href>` is emitted. Tracked by #517 (metadata half addressed above).
+|Partial
+|Mermaid flowchart `click` URL actions and class `link` / `click href` now
+emit `<a href>` anchors around the target node. Callback actions are not run,
+and PlantUML `[[...]]` link constructs are not yet emitted (#517).
 
 |Typography
 |Gap
@@ -161,7 +162,7 @@ DIM 0.1 documents are rendered natively and via Ruby.
 |PNG/SVG/PDF via exporters
 
 |Interactive click links
-|Not yet (#517)
+|Mermaid flowchart/class URL anchors; callbacks and PlantUML links pending (#517)
 |Yes (click/link/callback)
 |Yes (URL links)
 |Yes (URL attributes)

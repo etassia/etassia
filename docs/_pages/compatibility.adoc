@@ -260,8 +260,10 @@ graph TD
     click A callback "Tooltip"
 ----
 
-**Etassia:** `click` lines are parsed and validated, but no link or callback
-is emitted (static SVG output); link emission is tracked by issue #517.
+**Etassia:** Flowchart `click` URL actions and class `link` / `click href`
+statements emit `<a href>` anchors around the target node (with tooltip,
+target and `rel` handling). Callback actions are not executed, and PlantUML
+`[[...]]` link constructs are not yet emitted.
 
 ===== Accessibility Metadata
 
