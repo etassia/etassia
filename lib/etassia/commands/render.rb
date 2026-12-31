@@ -38,7 +38,8 @@ module Etassia
 
       def render_source(source)
         engine = Engine.new(verbose: options[:verbose], theme: options[:theme])
-        engine.render(source, path: path_hint, notation: options[:notation])
+        engine.render(source, path: path_hint, notation: options[:notation],
+                              metadata: options[:metadata])
       end
 
       # The extension is a notation hint, so only a real file offers one.
