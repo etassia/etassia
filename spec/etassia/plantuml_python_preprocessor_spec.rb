@@ -27,5 +27,10 @@ RSpec.describe "PlantUML Python preprocessor" do
     expect { Etassia.render(src, notation: :plantuml) }
       .to raise_error(Etassia::Engine::PipelineError, /Python preprocessor/)
   end
+
+  it "leaves ordinary PlantUML sources renderable" do
+    src = "@startuml\nAlice -> Bob : hi\n@enduml\n"
+    expect(Etassia.render(src, notation: :plantuml)).to include("<svg")
+  end
 end
 # rubocop:enable RSpec/DescribeClass

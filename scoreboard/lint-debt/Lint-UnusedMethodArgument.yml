@@ -1,4 +1,3 @@
----
 cop: Lint/UnusedMethodArgument
 rows:
 - file: lib/etassia/notation/plantuml/ditaa.rb

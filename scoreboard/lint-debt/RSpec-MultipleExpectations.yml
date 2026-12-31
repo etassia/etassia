@@ -3,4 +3,8 @@ rows:
 - file: spec/etassia/github_action_render_spec.rb
   count: 1
 - file: spec/etassia/mcp_server_spec.rb
+  count: 3
+- file: spec/etassia/notation/dot_spec.rb
   count: 1
+- file: spec/etassia/notation/mermaid/theme_config_spec.rb
+  count: 6
