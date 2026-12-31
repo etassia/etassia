@@ -107,8 +107,8 @@ artifacts and cases mmdc rejects are excluded from the denominator.
 
 |ER Diagram
 |`erDiagram`
-|121/148
-|81.8%
+|148/148
+|100.0%
 
 |Error Diagram
 |`error`
@@ -162,8 +162,8 @@ artifacts and cases mmdc rejects are excluded from the denominator.
 
 |Radar Chart
 |`radar`
-|14/22
-|63.6%
+|22/22
+|100.0%
 
 |Requirement Diagram
 |`requirementDiagram`

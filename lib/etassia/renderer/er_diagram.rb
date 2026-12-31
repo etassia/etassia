@@ -169,12 +169,14 @@ module Etassia
       def entity_styles(node, class_defs)
         classes = [DEFAULT_CLASS, *node.classes]
 
-        classes.each_with_object({}) do |class_name, styles|
+        styles = classes.each_with_object({}) do |class_name, resolved|
           declaration = class_defs.find { |item| item.name == class_name }
           next unless declaration
 
-          apply_chunks(class_chunks(declaration.declaration), styles)
+          apply_chunks(class_chunks(declaration.declaration), resolved)
         end
+        apply_chunks(Array(node.css_styles), styles)
+        styles
       end
 
       # Splits a `classDef` style run ("fill:#f96,stroke:#333") into its raw

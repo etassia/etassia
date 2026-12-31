@@ -24,16 +24,27 @@ module Etassia
           "o|" => "zero_or_one",
           "|o" => "zero_or_one",
           "}|" => "one_or_more",
+          "u" => "md_parent",
         }.freeze
 
         KEY_TYPES = %w[PK FK UK].freeze
 
         STATEMENT_HANDLERS = {
           classdef: :process_class_def,
+          class_assignment: :process_class_assignment,
+          style: :process_style,
           entity: :process_entity_definition,
           relationship: :process_relationship,
         }.freeze
         private_constant :STATEMENT_HANDLERS
+
+        SIMPLE_STATEMENT_KEYS = {
+          classdef: :classdef_names,
+          class_assignment: :class_entities,
+          style: :style_entities,
+          entity: :entity_id,
+        }.freeze
+        private_constant :SIMPLE_STATEMENT_KEYS
 
         # Transform parse tree into ER diagram.
         #
@@ -75,8 +86,8 @@ module Etassia
         end
 
         def statement_kind(stmt)
-          return :classdef if stmt[:classdef_names]
-          return :entity if stmt[:entity_id]
+          kind, = SIMPLE_STATEMENT_KEYS.find { |_name, key| stmt[key] }
+          return kind if kind
 
           :relationship if stmt[:from_id] && stmt[:to_id] && stmt[:pattern]
         end
@@ -88,6 +99,39 @@ module Etassia
           end
         end
 
+        # Mermaid's setClass appends each class to every named entity that
+        # exists at this point in the source; names not declared yet are
+        # skipped rather than created.
+        def process_class_assignment(diagram, stmt)
+          class_names = split_class_names(stmt[:class_names])
+          split_class_names(stmt[:class_entities]).each do |entity_id|
+            entity = diagram.find_entity(entity_id)
+            next unless entity
+
+            entity.classes.concat(class_names)
+          end
+        end
+
+        # Mermaid's addCssStyles walks the entity ids in order and stops
+        # at the first id that does not exist (its `return` is inside the
+        # loop), appending every style chunk to each entity it reaches.
+        def process_style(diagram, stmt)
+          chunks = style_chunks(stmt[:style_declarations])
+          split_class_names(stmt[:style_entities]).each do |entity_id|
+            entity = diagram.find_entity(entity_id)
+            break unless entity
+
+            entity.css_styles.concat(chunks)
+          end
+        end
+
+        # Style chunks are comma-separated `key:value` runs; mermaid's
+        # style lexer state skips blanks instead of keeping them, so the
+        # blanks are removed here.
+        def style_chunks(slice)
+          extract_text(slice).split(",").map { |chunk| chunk.delete(" \t") }
+        end
+
         # Handles both `CAR { ... }` and a bare `CAR`. An empty block yields
         # a nil `:attributes`, so routing on `:entity_id` alone is what keeps
         # `CAR:::x {}` from losing its classes. A5 pins that.
@@ -95,8 +139,18 @@ module Etassia
           entity_id = unquote(stmt[:entity_id])
           entity = find_or_create_entity(diagram, entity_id)
 
+          apply_entity_alias(entity, stmt[:entity_alias])
           add_entity_classes(entity, stmt[:entity_classes])
           add_attributes(entity, stmt[:attributes])
+        end
+
+        # Mermaid's addEntity keeps the first alias an entity receives and
+        # never clears it on later declarations.
+        def apply_entity_alias(entity, slice)
+          return if slice.nil?
+
+          alias_text = unquote(slice)
+          entity.alias = alias_text if entity.alias.nil? || entity.alias.empty?
         end
 
         def add_attributes(entity, captures)

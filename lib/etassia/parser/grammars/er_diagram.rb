@@ -41,6 +41,10 @@ module Etassia
 
         rule(:statement) do
           class_def_statement |
+            acc_title_statement |
+            acc_descr_statement |
+            class_statement |
+            style_statement |
             entity_definition |
             relationship |
             entity_declaration
@@ -49,12 +53,23 @@ module Etassia
         # Entity with attribute block
         rule(:entity_definition) do
           entity_name.as(:entity_id) >>
+            entity_alias.maybe >>
             (str(":::") >> class_name_list.as(:entity_classes)).maybe >>
             space? >>
             lbrace >> ws? >>
             attributes.maybe.as(:attributes) >>
             ws? >> rbrace >>
-            line_end
+            statement_end
+        end
+
+        # Entity alias, as in `BOOK["batman"]`. Mermaid keeps the leading
+        # name as the entity id and stores the bracketed name as the
+        # entity's alias; whitespace inside the brackets is skipped by its
+        # lexer. A quoted alias is unquoted by the builder.
+        rule(:entity_alias) do
+          space? >> lbracket >> space? >>
+            entity_name.as(:entity_alias) >>
+            space? >> rbracket
         end
 
         # An entity name as mermaid's lexer reads it: a double-quoted run
@@ -62,11 +77,38 @@ module Etassia
         # that may contain `-`, so `ORDER-ITEM` is one entity. Digit-led
         # words such as `2abc` are not names in a relationship; mermaid
         # rejects them there, and so does this rule.
+        #
+        # Words mermaid's lexer turns into statement keywords (`classDef`,
+        # `class`, `style`) are not entity names: excluding them keeps a
+        # bare `classDef x` (no style text) rejected instead of splitting
+        # into two entities.
         rule(:entity_name) do
           (str('"') >> GreedyRun.new('[^"]', min: 1) >> str('"')) |
             (match["0-9"].repeat(1) >> str(".") >> match["0-9"].repeat(1)) |
             match["0-9"].repeat(1) |
-            (match["a-zA-Z_"] >> match["a-zA-Z0-9_\\-"].repeat)
+            (reserved_entity_keyword.absent? >>
+              match["a-zA-Z_"] >> match["a-zA-Z0-9_\\-"].repeat)
+        end
+
+        rule(:reserved_entity_keyword) do
+          (str("classDef") | str("class") | str("style")) >>
+            match["a-zA-Z0-9_\\-"].absent?
+        end
+
+        # A statement ends at a line break or `;`, or — as mermaid's
+        # grammar allows — before another statement on the same line, as
+        # in `buzz ENTITY1["batman"]`, which mermaid parses as the entity
+        # `buzz` followed by the aliased entity `ENTITY1`. The soft form
+        # consumes the blank run and only commits when a statement can
+        # start there.
+        rule(:statement_end) do
+          line_end |
+            (space.repeat(1) >> statement_start.present?)
+        end
+
+        rule(:statement_start) do
+          entity_name | str("classDef") | str("class") | str("style") |
+            str("accTitle") | str("accDescr")
         end
 
         # Relationship between entities
@@ -90,8 +132,9 @@ module Etassia
         # Stand-alone entity (no body, no relationship)
         rule(:entity_declaration) do
           entity_name.as(:entity_id) >>
+            entity_alias.maybe >>
             (str(":::") >> class_name_list.as(:entity_classes)).maybe >>
-            line_end
+            statement_end
         end
 
         # Style class declaration: `classDef name[,name] <styles>`
@@ -105,6 +148,69 @@ module Etassia
             class_name_list.as(:classdef_names) >> space.repeat(1) >>
             (line_end.absent? >> any).repeat(1).as(:classdef_styles) >>
             line_end
+        end
+
+        # Class assignment: `class CUSTOMER myClass` or
+        # `class CUSTOMER firstClass, secondClass`. Mermaid appends the
+        # classes to each named entity that already exists and ignores
+        # names not yet declared.
+        rule(:class_statement) do
+          str("class") >> space.repeat(1) >>
+            class_name_list.as(:class_entities) >> space.repeat(1) >>
+            class_name_list.as(:class_names) >>
+            statement_end
+        end
+
+        # Inline styles: `style CUSTOMER color:red,stroke:blue,fill:#f9f`.
+        # Each comma-separated chunk is a raw `key:value` declaration
+        # appended to the named entities' own cssStyles, after any
+        # classDef-resolved styles.
+        rule(:style_statement) do
+          str("style") >> space.repeat(1) >>
+            class_name_list.as(:style_entities) >> space.repeat(1) >>
+            style_declarations >>
+            line_end
+        end
+
+        # Characters mermaid's style lexer state accepts: word characters,
+        # `:`, `#`, `-`, `*`, and non-ASCII text, with blanks skipped.
+        # Blanks are captured here and removed by the builder, matching the
+        # lexer skipping `\s+` instead of including it in the chunk.
+        STYLE_CHUNK_CLASS = '(?:[\w:#*\- \t]|[^\x00-\x7F])'
+        private_constant :STYLE_CHUNK_CLASS
+
+        rule(:style_declarations) do
+          (style_chunk >> (comma >> space? >> style_chunk).repeat)
+            .as(:style_declarations)
+        end
+
+        rule(:style_chunk) do
+          GreedyRun.new(STYLE_CHUNK_CLASS, min: 1)
+        end
+
+        # Accessibility title: `accTitle: text` to the end of the line.
+        rule(:acc_title_statement) do
+          str("accTitle") >> space? >> colon >> space? >>
+            acc_line_value.as(:acc_title) >>
+            line_end
+        end
+
+        # Accessibility description: single line after `:`, or a
+        # brace-delimited block spanning lines.
+        rule(:acc_descr_statement) do
+          str("accDescr") >> space? >>
+            ((colon >> space? >> acc_line_value.as(:acc_descr)) |
+              (space? >> lbrace >> space? >>
+                acc_block_value.as(:acc_descr) >> rbrace)) >>
+            line_end
+        end
+
+        rule(:acc_line_value) do
+          (newline.absent? >> any).repeat
+        end
+
+        rule(:acc_block_value) do
+          (rbrace.absent? >> any).repeat
         end
 
         # One or more class names. Names are the inherited `identifier`;
@@ -204,16 +310,20 @@ module Etassia
             cardinality.as(:card_to)
         end
 
-        # Cardinality symbols (2 characters)
+        # Cardinality symbols (2 characters), plus mermaid's `u`
+        # (MD_PARENT) token, which its lexer only reads when immediately
+        # followed by an operator character.
         rule(:cardinality) do
           str("||") | str("o{") | str("|{") | str("}o") | str("}|") |
             str("o|") | str("|o") |
-            str("{o") | str("{|") | str("}{") | str("{}")
+            str("{o") | str("{|") | str("}{") | str("{}") |
+            (str("u") >> match["\\-\\.\\|"].present?)
         end
 
-        # Relationship operators (2 characters)
+        # Relationship operators: `==` and `--` identifying, `..`, `-.` and
+        # `.-` non-identifying.
         rule(:operator) do
-          str("==") | str("--") | str("..")
+          str("==") | str("--") | str("..") | str("-.") | str(".-")
         end
 
         # Relationship label (after colon)

@@ -51,7 +51,7 @@ module Etassia
         :name, :attribute_type, :key_type, :note, keyword_init: true
       )
       SemanticEntity = Struct.new(
-        :id, :name, :attributes, :classes, keyword_init: true
+        :id, :name, :attributes, :classes, :css_styles, keyword_init: true
       )
       SemanticRelationship = Struct.new(
         :from_id, :to_id, :relationship_type, :cardinality_from,
@@ -125,6 +125,7 @@ module Etassia
         attribute :children, Node, collection: true, default: -> { [] }
         attribute :name, :string
         attribute :classes, :string, collection: true, default: -> { [] }
+        attribute :css_styles, :string, collection: true, default: -> { [] }
         attribute :attributes, AttributeRow,
                   collection: true, default: -> { [] }
         attribute :separator, Line
@@ -429,11 +430,15 @@ module Etassia
         child_nodes = children[node.id] || []
         SemanticEntity.new(
           id: source_identifier(node, children), name: node.label,
-          classes: child_nodes
-            .select { |child| child.role == "style_reference" }.map(&:label),
+          classes: child_labels(child_nodes, "style_reference"),
+          css_styles: child_labels(child_nodes, "inline_style"),
           attributes: child_nodes.select { |child| child.role == "attribute" }
             .map { |attribute| semantic_attribute(attribute, children) }
         )
+      end
+
+      def child_labels(child_nodes, role)
+        child_nodes.select { |child| child.role == role }.map(&:label)
       end
 
       def semantic_attribute(node, children)
@@ -526,12 +531,17 @@ module Etassia
         separator = node_separator(label, geometry)
         {
           id: node[:id], **geometry, labels: [label], shape: "rect",
-          name: label.text, classes: metadata[:classes] || [],
+          name: label.text, **typed_node_style_values(metadata),
           attributes: typed_attributes(
             metadata[:attributes] || [], geometry[:x], separator.y1
           ),
           separator: separator
         }
+      end
+
+      def typed_node_style_values(metadata)
+        { classes: metadata[:classes] || [],
+          css_styles: metadata[:css_styles] || [] }
       end
 
       def node_label(node, metadata, geometry)
@@ -729,6 +739,7 @@ module Etassia
         {
           name: entity.name,
           classes: entity.classes,
+          css_styles: entity.css_styles,
           attributes: entity.attributes.map { |item| attribute_to_hash(item) },
         }
       end

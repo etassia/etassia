@@ -17,8 +17,9 @@ module Etassia
         # structural grammar [Relation Type][Link][Relation Type]
         # (https://mermaid.js.org/syntax/classDiagram#two-way-relations).
         # `<|`/`|>` must sort before `<`/`>` below (MIXED_OPERATOR_STRINGS)
-        # so the two-char glyph wins over its one-char prefix.
-        TWO_WAY_MARKERS = ["<|", "|>", "*", "o", "<", ">"].freeze
+        # so the two-char glyph wins over its one-char prefix. `()` is the
+        # lollipop interface marker.
+        TWO_WAY_MARKERS = ["<|", "|>", "()", "*", "o", "<", ">"].freeze
 
         # The two link styles a two-way relation can use.
         TWO_WAY_LINKS = ["--", ".."].freeze
@@ -522,6 +523,7 @@ module Etassia
         # two ends carry different structural markers, e.g. `o--|>`)
         rule(:relationship_operator) do
           mixed_operator |
+            lollipop_operator |
             inheritance_operator |
             composition_operator |
             aggregation_operator |
@@ -544,6 +546,12 @@ module Etassia
         rule(:mixed_operator) do
           (MIXED_OPERATOR_STRINGS.map { |operator| str(operator) }.reduce(:|) |
             str("o..")).as(:arrow)
+        end
+
+        # Lollipop interfaces (`bar ()-- foo`, `foo --() bar`) put the
+        # marker on one side only, like `o..`.
+        rule(:lollipop_operator) do
+          (str("()--") | str("--()") | str("()..") | str("..()")).as(:arrow)
         end
 
         rule(:inheritance_operator) do

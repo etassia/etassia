@@ -51,6 +51,18 @@ module Etassia
           "o.." => {
             start_marker: "aggregation", end_marker: nil, dashed: true
           },
+          "()--" => {
+            start_marker: "lollipop", end_marker: nil, dashed: false
+          },
+          "--()" => {
+            start_marker: nil, end_marker: "lollipop", dashed: false
+          },
+          "().." => {
+            start_marker: "lollipop", end_marker: nil, dashed: true
+          },
+          "..()" => {
+            start_marker: nil, end_marker: "lollipop", dashed: true
+          },
         }.freeze
 
         # Marker glyph -> the marker type it draws, verified against
@@ -60,6 +72,7 @@ module Etassia
         MARKER_TYPES = {
           "<|" => "inheritance",
           "|>" => "inheritance",
+          "()" => "lollipop",
           "*" => "composition",
           "o" => "aggregation",
           "<" => "dependency",

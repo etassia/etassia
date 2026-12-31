@@ -84,6 +84,24 @@ RSpec.describe Etassia::Parser::ClassDiagram do
       )
     end
 
+    it "parses a single-sided lollipop relationship" do
+      expect(relationship("bar ()-- foo")).to have_attributes(
+        start_marker: "lollipop", end_marker: nil, dashed: false,
+      )
+    end
+
+    it "parses a target-side lollipop relationship" do
+      expect(relationship("foo --() bar")).to have_attributes(
+        start_marker: nil, end_marker: "lollipop", dashed: false,
+      )
+    end
+
+    it "parses a two-sided lollipop relationship" do
+      expect(relationship("NewClass ()--() Class04")).to have_attributes(
+        start_marker: "lollipop", end_marker: "lollipop", dashed: false,
+      )
+    end
+
     it "parses a double-sided composition relationship (corpus 122/095)" do
       expect(relationship("Class1 *--* Class02")).to have_attributes(
         start_marker: "composition", end_marker: "composition", dashed: false,

@@ -62,6 +62,8 @@ RSpec.describe Etassia::Parser::Native, ".parse parity (class_diagram)" do
     "classDiagram\n  class A {",
     "classDiagram\n  namespace N {",
     "classDiagram\n  A : +x\n  A : -y(\n",
+    "classDiagram\n  bar ()-- foo\n  foo --() baz\n  A ()--() B",
+    "classDiagram\n  A ()--|> B\n  C o--() D",
     "classDiagram\n  A\n  A~T~\n  A~U~ --> B",
     "",
     "   ",
