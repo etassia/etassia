@@ -1,0 +1,63 @@
+# frozen_string_literal: true
+
+# rubocop:disable Layout/LineLength, Metrics, RSpec/DescribeClass, RSpec/ExampleLength, RSpec/MultipleExpectations
+
+require "spec_helper"
+
+RSpec.describe "Branch coverage closures for engine, runtime and frontmatter" do
+  let(:plain) { "flowchart TD\n  A[Start] --> B[End]\n" }
+
+  it "covers engine option, notation and layout branches" do
+    engine = Etassia::Engine.new
+    expect(engine.render(plain, base_dir: "/tmp")).to include("<svg")
+    expect(Etassia::Engine.new(notation: :mermaid).render(plain)).to include("<svg")
+    expect(Etassia::Engine.new(notation: "mermaid").render(plain)).to include("<svg")
+    expect(engine.render(plain, layout_engine: :grid)).to include("<svg")
+    expect { engine.render(plain, layout_engine: :bogus) }
+      .to raise_error(Etassia::Engine::PipelineError)
+  end
+
+  it "covers accessibility assignment branches" do
+    src = "flowchart TD\n  accTitle: My title\n  accDescr: My descr\n  A --> B\n"
+    expect(Etassia::Engine.new.render(src)).to include("My title", "My descr")
+  end
+
+  it "covers runtime mode and option branches" do
+    old = ENV.fetch("ETASSIA_RUNTIME", nil)
+    ENV["ETASSIA_RUNTIME"] = "auto"
+    expect(Etassia::Runtime.mode).to eq("auto")
+    ENV["ETASSIA_RUNTIME"] = "bogus"
+    expect { Etassia::Runtime.mode }.to raise_error(ArgumentError)
+    ENV["ETASSIA_RUNTIME"] = "ruby"
+    expect(Etassia::Runtime.render(plain, {})).to be_nil
+    ENV["ETASSIA_RUNTIME"] = "auto"
+    expect(Etassia::Runtime.render(nil, {})).to be_nil
+    expect(Etassia::Runtime.render(plain, { foo: 1 })).to be_nil
+    expect(Etassia::Runtime.render(plain, { theme: "dark" })).to be_nil
+    expect(Etassia::Runtime.render(plain, { theme: "bogus" })).to be_nil
+    expect(Etassia::Runtime.render(plain, { theme: nil })).to be_nil
+    expect(Etassia::Runtime.render(plain, { layout_engine: :grid })).to be_nil
+    expect(Etassia::Runtime.render(plain, { layout_engine: :elk })).to be_nil
+    expect(Etassia::Runtime.render(plain, { today: Date.new(2027, 1, 1) })).to be_nil
+    expect(Etassia::Runtime.render(plain, { today: "x" })).to be_nil
+    expect(Etassia::Runtime.render(plain, { verbose: true })).to be_nil
+    expect(Etassia::Runtime.render(plain, { verbose: "x" })).to be_nil
+    expect(Etassia::Runtime.render(plain, { notation: :mermaid })).to be_nil
+  ensure
+    ENV["ETASSIA_RUNTIME"] = old
+  end
+
+  it "covers frontmatter config_layout branches" do
+    fm = Etassia::Source::Frontmatter
+    expect(fm.new("title: x\n").config_layout).to be_nil
+    expect(fm.new("config:\n  layout: elk\n").config_layout).to eq("elk")
+    expect(fm.new("config:\n  layout: 3\n").config_layout).to be_nil
+  end
+
+  it "covers DOT graph rankdir invalid values" do
+    dot = "digraph G { graph [rankdir=XX]; A -> B; }"
+    expect(Etassia::Notation::Dot::Translator.new(dot).translate)
+      .to include("flowchart TD")
+  end
+end
+# rubocop:enable Layout/LineLength, Metrics, RSpec/DescribeClass, RSpec/ExampleLength, RSpec/MultipleExpectations
