@@ -35,7 +35,7 @@ ruby scripts/audit_singleton_captures.rb --check
 
 **Result:** 1 executable `Array(...)` hit
 
-- `lib/etassia/parser/builders/class_diagram.rb:201` — `Array(stmt[:namespace_body]).each { |s| process_statement(s) }`
+- `lib/etassia/parser/builders/class_diagram.rb:223` — `Array(stmt[:namespace_body]).each { |s| process_statement(s) }`
 
 ## 07b — sequence
 
