@@ -165,11 +165,22 @@ module Etassia
     end
 
     def theme_for(options, parsed)
-      return load_theme(options[:theme]) if options[:theme]
-      return @theme if @explicit_theme
-      return load_theme(parsed.theme) if parsed&.theme
+      theme = @theme
+      theme = load_theme(options[:theme]) if options[:theme]
+      if !options[:theme] && !@explicit_theme && parsed&.theme
+        theme = load_theme(parsed.theme)
+      end
+      apply_font_family(theme, parsed&.font_family)
+    end
 
-      @theme
+    def apply_font_family(theme, family)
+      return theme if family.nil? || family.empty? || theme.typography.nil?
+
+      copy = theme.dup
+      typography = theme.typography.dup
+      typography.font_family = family
+      copy.typography = typography
+      copy
     end
 
     def resolve_notation(source, options)

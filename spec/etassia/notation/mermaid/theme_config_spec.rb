@@ -32,4 +32,16 @@ RSpec.describe Etassia::Notation::Mermaid::ThemeConfig do
 
     expect(Etassia::Engine.new.render(base)).to eq(Etassia::Engine.new.render(plain))
   end
+
+  it "reads a fontFamily init directive" do
+    directive = "%%{init: {\"fontFamily\": \"Courier\"}}%%"
+
+    expect(described_class.font_family([directive])).to eq("Courier")
+  end
+
+  it "applies fontFamily to the flowchart output" do
+    src = "%%{init: {\"fontFamily\": \"Courier\"}}%%\nflowchart TD\n  A --> B\n"
+
+    expect(Etassia::Engine.new.render(src)).to include('font-family="Courier"')
+  end
 end
