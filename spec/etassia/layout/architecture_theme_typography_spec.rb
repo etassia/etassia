@@ -7,8 +7,8 @@ require "spec_helper"
 module ArchitectureThemeTypographySpecHelpers
   ATTRIBUTES = %w[font-size font-family font-weight text-anchor].freeze
   DEFAULT_DIGEST =
-    "ce20efa613666c81c2714ae8f343a02a" \
-    "283c8c3ee2bb82c34d923cc1c62fa1ba"
+    "3780062844bbe270bcfc238ff4dd0d54" \
+    "d2ea7c78f420e40e27ac1a95eb08b862"
   SOURCE = <<~MERMAID
     architecture-beta
       group api(cloud)[API]

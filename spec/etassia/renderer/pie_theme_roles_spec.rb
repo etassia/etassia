@@ -32,7 +32,7 @@ RSpec.describe Etassia::Renderer::Pie do
 
     it "preserves the SVG and categorical palette" do
       expect(rendering).to eq(
-        ["244e072b16e946dde4cfa7f00a1806610f32f5a646e0f0d4a95e62fa50f403af",
+        ["46309d61a47a32553e162ee6ec5cddb40e7db6faf0db5d8c4706a979c352288a",
          palette],
       )
     end

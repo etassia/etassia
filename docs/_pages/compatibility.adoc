@@ -13,7 +13,7 @@ This page focuses specifically on **Mermaid.js syntax compatibility** - what wor
 
 === Overview
 
-Etassia reads Mermaid.js syntax in a pure Ruby implementation. This page documents measured compatibility and known differences between Etassia and Mermaid.js.
+Etassia's reference parser and renderer read Mermaid.js syntax in Ruby; an optional Rust runtime renders the ported types byte-identically, and Python/TypeScript bindings expose that engine. This page documents measured compatibility of the reference output with Mermaid.js.
 
 === Feature Comparison Matrix
 
@@ -28,13 +28,13 @@ Etassia reads Mermaid.js syntax in a pure Ruby implementation. This page documen
 
 |**Rendering**
 |Browser-based
-|Pure Ruby
-|No browser or Node.js dependency
+|Ruby reference + optional Rust
+|No browser or Node.js dependency; Rust output is byte-identical
 
 |**Themes**
 |CSS-based
 |YAML-based
-|Etassia themes are YAML files or a Hash
+|Etassia themes are YAML files or a Hash; directives are partial
 
 |**Batch Mode**
 |Manual scripting
@@ -43,8 +43,8 @@ Etassia reads Mermaid.js syntax in a pure Ruby implementation. This page documen
 
 |**Dependencies**
 |Node + Puppeteer
-|Ruby only
-|Simpler deployment
+|Ruby only by default
+|Optional native engine; no Node.js or Java required
 
 |**File Size**
 |~3.4 MB (mermaid.min.js in mermaid-cli 11.12.0)
@@ -63,8 +63,8 @@ Etassia reads Mermaid.js syntax in a pure Ruby implementation. This page documen
 
 |**Interactive Features**
 |Supported
-|Not supported
 |Static SVG only
+|Accessible metadata (`role="img"`, ARIA, title/desc); click links not yet emitted
 |===
 
 === Diagram Type Support
@@ -242,8 +242,9 @@ graph TD
     style A fill:#f9f,stroke:#333,stroke-width:4px
 ----
 
-**Etassia:**
-Inline `style` lines are accepted by the parser but have no effect on the output (measured: the node keeps the theme fill and stroke). Apply a theme globally instead:
+**Etassia:** Flowchart and ER inline `style` declarations apply `fill` and
+`stroke`; other properties such as `stroke-width` are parsed but not applied
+to the shape. Use a theme globally for consistent styling:
 [source,bash]
 ----
 etassia render diagram.mmd --theme dark
@@ -259,7 +260,18 @@ graph TD
     click A callback "Tooltip"
 ----
 
-**Etassia:** `click` lines are accepted and ignored; no link or callback is emitted (static SVG output)
+**Etassia:** `click` lines are parsed and validated, but no link or callback
+is emitted (static SVG output); link emission is tracked by issue #517.
+
+===== Accessibility Metadata
+
+**Mermaid.js:** `accTitle` and `accDescr` statements become the SVG
+accessible name and description.
+
+**Etassia:** `accTitle` and `accDescr` produce `<title>` and `<desc>` elements
+with `aria-labelledby` / `aria-describedby`, and every SVG root carries
+`role="img"`. Mermaid's title trimming and multi-line description
+indentation normalisation are followed.
 
 ===== Custom CSS Classes
 
@@ -268,10 +280,13 @@ graph TD
 ----
 graph TD
     A[Node]
-    class A myClass
+    classDef red fill:#f9f,stroke:#333
+    class A red
 ----
 
-**Etassia:** `class` and `classDef` lines are accepted and ignored; use the theme system for styling
+**Etassia:** `classDef` and `class` lines are parsed and validated. ER diagram
+class styles are applied; flowchart and most other types do not yet apply
+class styles to output. Use the theme system for consistent styling.
 
 === Performance Comparison
 

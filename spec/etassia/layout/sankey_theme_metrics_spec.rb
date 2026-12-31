@@ -57,7 +57,7 @@ RSpec.describe Etassia::Layout::Sankey do
 
   it "preserves the representative registered-default SVG exactly" do
     expect(Digest::SHA256.hexdigest(Etassia.render(source))).to eq(
-      "0df7e2b4e53e22019e9a6b87e9cd65dc920c32a6e8f4eeda99312e44da54a8e6",
+      "7374ef1c5fc3ec45eba6c0c689da98e8fb0361ba7aba44ebed70b1d0b6f1a926",
     )
   end
 

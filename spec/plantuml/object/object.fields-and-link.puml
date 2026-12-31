@@ -1,0 +1,10 @@
+@startuml
+object Alice {
+  name = "Alice"
+  age = 42
+}
+object Bob {
+  name = "Bob"
+}
+Alice --> Bob : knows
+@enduml

@@ -102,7 +102,7 @@ RSpec.describe Etassia::Renderer::ClassDiagram do
     digest = Digest::SHA256.hexdigest(Etassia.render(source))
 
     expect(digest)
-      .to eq("b9263601cde08adaa3e5ed9d1a48f51868495ed9220b10388085ef1fb6d9c813")
+      .to eq("82db5c3856eefaef1ebb0bdad72fa41e2ee7e0c1d3abcaed528195625619404f")
   end
 
   it "applies dark theme roles while retaining the note palette" do

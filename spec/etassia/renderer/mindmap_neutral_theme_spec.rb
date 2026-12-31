@@ -27,7 +27,7 @@ RSpec.describe Etassia::Renderer::Mindmap do
 
   it "preserves the exact default render" do
     expect(Digest::SHA256.hexdigest(xml))
-      .to eq("4fb371d18b73ed2d5a268983cc5d807c10461251d241882c00866e72ded80a40")
+      .to eq("214742ca334c0711115ad9f16d954c1b406115f2bd62b1294774d41ed065dd02")
   end
 
   %i[default light dark high_contrast].each do |theme_name|

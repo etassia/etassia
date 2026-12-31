@@ -102,7 +102,7 @@ RSpec.describe Etassia::Notation::PlantUML::Renderer do
     svg = Etassia.render(class_source, notation: :plantuml, theme: theme)
 
     expect(Digest::SHA256.hexdigest(svg)).to eq(
-      "87de78707eeade587518bb5daee0a1923aaff0620a4cc67f8e6e1a83de315879",
+      "40909754a956dbab2eb60a6d2e65dc91ebf3f7c117c0d82e5682fed47498d2e8",
     )
   end
 

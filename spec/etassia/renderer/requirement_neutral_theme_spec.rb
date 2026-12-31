@@ -105,7 +105,7 @@ RSpec.describe Etassia::Renderer::Requirement do
 
   it "preserves the exact default render" do
     expect(Digest::SHA256.hexdigest(xml))
-      .to eq("3892c1ce3227f2a82e207717d39830681e9ee2900083bb54eb6c68787530f833")
+      .to eq("149dbcbaa6c3817c09215a8a5437a6e00223aa2844c46af9941902facf34fe16")
   end
 
   %i[default light dark high_contrast].each do |theme_name|

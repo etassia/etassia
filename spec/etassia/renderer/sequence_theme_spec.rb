@@ -27,8 +27,8 @@ RSpec.describe Etassia::Renderer::Sequence do
   end
   let(:default_digests) do
     %w[
-      476c3544eec4e062740aceb28b6a53a93439ca072474f4662035d4bf033ce6fa
-      c765fca366762aa4da6e92fea0ef33fc5925b984f0734435d6eacec20b4cd934
+      0adef37c17bc24b710e7f342aebbb79ea313df742627288b54397859c6b5c4b7
+      d99cc481af8717fee6dab874c19d656d8d55c960b8b21e5665851a82f6801363
     ]
   end
 
