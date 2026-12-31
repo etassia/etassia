@@ -3,6 +3,198 @@
 # hard-failure = missing/extra element or invariant broken;
 # comparison-error = Etassia SVG the extractor cannot read.
 rows:
+- case: etassia.constructs.arrow-colour
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.013002
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 4
+  status: pass
+  span_delta: 0.0
+- case: etassia.constructs.arrow-extras
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.012994
+      worst_e_w: 0.072026
+      worst_e_h: 0.0
+      worst_e_a: 0.072026
+      worst_analog:
+  matched: 5
+  status: pass
+  span_delta: 0.0
+- case: etassia.constructs.autonumber
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.006133
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 6
+  status: pass
+  span_delta: 0.0
+- case: etassia.constructs.autonumber-format
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.006487
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 8
+  status: pass
+  span_delta: -0.0
+- case: etassia.constructs.box-colour
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.010928
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 3
+  status: pass
+  span_delta: 0.0
+- case: etassia.constructs.order
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.013796
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 6
+  status: pass
+  span_delta: 0.0
+- case: etassia.constructs.participant-colour
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.027146
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 3
+  status: pass
+  span_delta: 0.0
+- case: etassia.constructs.spacing
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.009147
+      worst_e_w: 0.072026
+      worst_e_h: 0.0
+      worst_e_a: 0.072026
+      worst_analog:
+  matched: 5
+  status: pass
+  span_delta: 0.0
+- case: etassia.constructs.unlabelled
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.017485
+      worst_e_w: 0.088635
+      worst_e_h: 0.0
+      worst_e_a: 0.088635
+      worst_analog:
+  matched: 3
+  status: pass
+  span_delta: 0.0
+- case: etassia.create.basic
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.012873
+      worst_e_w: 0.071219
+      worst_e_h: 0.0
+      worst_e_a: 0.071219
+      worst_analog:
+  matched: 6
+  status: pass
+  span_delta: 0.0
+- case: etassia.create.leftward
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.017292
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 4
+  status: pass
+  span_delta: 0.0
+- case: etassia.create.participant
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.010409
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 6
+  status: pass
+  span_delta: 0.0
+- case: etassia.self.label
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.018319
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 7
+  status: pass
+  span_delta: 0.0
+- case: etassia.self.wide
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.027303
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 5
+  status: pass
+  span_delta: 0.0
+- case: etassia.skinparam.paint
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.011194
+      worst_e_w: 0.070367
+      worst_e_h: 0.0
+      worst_e_a: 0.070367
+      worst_analog:
+  matched: 4
+  status: pass
+  span_delta: 11.31
+- case: etassia.tail.group
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.008337
+      worst_e_w: 0.088635
+      worst_e_h: 0.0
+      worst_e_a: 0.088635
+      worst_analog:
+  matched: 4
+  status: pass
+  span_delta: 0.0
 - case: java.nonreg.simple.SequenceArrows_0001_Test--d918f796209f
   summary:
     hard_failure: false
@@ -399,6 +591,18 @@ rows:
   matched: 3
   status: pass
   span_delta: 0.0
+- case: resources.vega.nonreg.group2729.bare_activate_after_divider--80894b73726a
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.014861
+      worst_e_w: 0.031954
+      worst_e_h: 1.0e-05
+      worst_e_a: 0.031954
+      worst_analog:
+  matched: 3
+  status: pass
+  span_delta: 43.31
 - case: resources.vega.nonreg.group2729.bare_activate_before_any_message--920d4bcaa3e9
   summary:
     hard_failure: false
@@ -411,6 +615,18 @@ rows:
   matched: 3
   status: pass
   span_delta: -18.69
+- case: resources.vega.nonreg.group2729.bare_activate_two_participants_after_divider--54dfdd51ac5d
+  summary:
+    hard_failure: false
+    metrics:
+      worst_e_c: 0.026424
+      worst_e_w: 0.031954
+      worst_e_h: 1.0e-05
+      worst_e_a: 0.031954
+      worst_analog:
+  matched: 4
+  status: pass
+  span_delta: 43.31
 - case: resources.vega.nonreg.group2729.destroy_after_divider--559333843e38
   summary:
     hard_failure: false
@@ -927,195 +1143,3 @@ rows:
   matched: 4
   status: pass
   span_delta: 59.35
-- case: etassia.constructs.arrow-colour
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.013002
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 4
-  status: pass
-  span_delta: 0.0
-- case: etassia.constructs.arrow-extras
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.012994
-      worst_e_w: 0.072026
-      worst_e_h: 0.0
-      worst_e_a: 0.072026
-      worst_analog:
-  matched: 5
-  status: pass
-  span_delta: 0.0
-- case: etassia.constructs.autonumber
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.006133
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 6
-  status: pass
-  span_delta: 0.0
-- case: etassia.constructs.autonumber-format
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.006487
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 8
-  status: pass
-  span_delta: -0.0
-- case: etassia.constructs.box-colour
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.010928
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 3
-  status: pass
-  span_delta: 0.0
-- case: etassia.constructs.order
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.013796
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 6
-  status: pass
-  span_delta: 0.0
-- case: etassia.constructs.participant-colour
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.027146
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 3
-  status: pass
-  span_delta: 0.0
-- case: etassia.constructs.spacing
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.009147
-      worst_e_w: 0.072026
-      worst_e_h: 0.0
-      worst_e_a: 0.072026
-      worst_analog:
-  matched: 5
-  status: pass
-  span_delta: 0.0
-- case: etassia.constructs.unlabelled
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.017485
-      worst_e_w: 0.088635
-      worst_e_h: 0.0
-      worst_e_a: 0.088635
-      worst_analog:
-  matched: 3
-  status: pass
-  span_delta: 0.0
-- case: etassia.create.basic
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.012873
-      worst_e_w: 0.071219
-      worst_e_h: 0.0
-      worst_e_a: 0.071219
-      worst_analog:
-  matched: 6
-  status: pass
-  span_delta: 0.0
-- case: etassia.create.leftward
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.017292
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 4
-  status: pass
-  span_delta: 0.0
-- case: etassia.create.participant
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.010409
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 6
-  status: pass
-  span_delta: 0.0
-- case: etassia.self.label
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.018319
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 7
-  status: pass
-  span_delta: 0.0
-- case: etassia.self.wide
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.027303
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 5
-  status: pass
-  span_delta: 0.0
-- case: etassia.skinparam.paint
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.011194
-      worst_e_w: 0.070367
-      worst_e_h: 0.0
-      worst_e_a: 0.070367
-      worst_analog:
-  matched: 4
-  status: pass
-  span_delta: 11.31
-- case: etassia.tail.group
-  summary:
-    hard_failure: false
-    metrics:
-      worst_e_c: 0.008337
-      worst_e_w: 0.088635
-      worst_e_h: 0.0
-      worst_e_a: 0.088635
-      worst_analog:
-  matched: 4
-  status: pass
-  span_delta: 0.0

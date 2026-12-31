@@ -167,6 +167,17 @@ rows:
       worst_analog:
   matched: 2
   status: pass
+- case: resources.vega.nonreg.group2846.bug--3c78f8407a42
+  summary:
+    hard_failure: true
+    metrics:
+      worst_e_c:
+      worst_e_w:
+      worst_e_h:
+      worst_e_a:
+      worst_analog:
+  matched: 0
+  status: hard-failure
 - case: resources.vega.nonreg.group2846.correct_code--c4f1bf12e099
   summary:
     hard_failure: false
@@ -332,6 +343,17 @@ rows:
       worst_analog:
   matched: 5
   status: pass
+- case: resources.vega.nonreg.simple.NamespaceSeparatorColon001--c4bc36daba29
+  summary:
+    hard_failure: true
+    metrics:
+      worst_e_c:
+      worst_e_w:
+      worst_e_h:
+      worst_e_a:
+      worst_analog:
+  matched: 0
+  status: hard-failure
 - case: resources.vega.nonreg.simple.QualifiedAssoc001--8c3b78057dc3
   summary:
     hard_failure: false

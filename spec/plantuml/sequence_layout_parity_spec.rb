@@ -229,7 +229,7 @@ RSpec.describe Plantuml::SequenceLayoutParity do
   before { Etassia::Notation.register(Etassia::Notation::PlantUML) }
 
   it "has pinned provenance for every oracle-valid sequence case" do
-    expect([case_ids.size, evidence_failures]).to eq([93, []])
+    expect([case_ids.size, evidence_failures]).to eq([95, []])
   end
 
   it "records exactly the oracle-valid sequence cases in the ledger" do
