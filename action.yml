@@ -1,0 +1,30 @@
+name: Etassia render
+description: Render Mermaid, PlantUML and DOT diagram sources to SVG and verify byte identity with an Etassia manifest.
+inputs:
+  files:
+    description: Glob pattern or comma-separated glob patterns of diagram sources
+    required: false
+    default: "**/*.mmd"
+  check:
+    description: Fail when generated SVG differs from the committed file
+    required: false
+    default: "false"
+  manifest:
+    description: Path of the JSON manifest to write
+    required: false
+    default: "etassia-manifest.json"
+runs:
+  using: composite
+  steps:
+    - uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: "3.4"
+        bundler-cache: false
+    - shell: bash
+      run: gem install etassia --no-document
+    - shell: bash
+      env:
+        ETASSIA_ACTION_FILES: ${{ inputs.files }}
+        ETASSIA_ACTION_CHECK: ${{ inputs.check }}
+        ETASSIA_ACTION_MANIFEST: ${{ inputs.manifest }}
+      run: ruby "$GITHUB_ACTION_PATH/scripts/github_action_render.rb"
