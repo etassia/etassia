@@ -68,8 +68,8 @@ RSpec.describe Etassia::Renderer::Sequence do
   end
 
   it "renders registered-default family ownership" do
-    expected = "5ef1d427f974b2fc33e0cb4cb231e72e" \
-               "9d8077d2faa9ea04e4906a6fc2acedc0"
+    expected = "a52fb3e911cea2486d497cb8578146cb" \
+               "667bcaea208d4a73320d601231b2aa58"
 
     expect(default_render_evidence).to eq([expected, 8])
   end

@@ -1,0 +1,5 @@
+@startuml
+object Person
+object Company
+Person --> Company : works at
+@enduml

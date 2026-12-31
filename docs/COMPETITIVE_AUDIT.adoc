@@ -1,0 +1,324 @@
+---
+layout: default
+title: Competitive Audit
+nav_order: 9
+description: "Measured parity, runtime capabilities and remaining gaps against diagram tools"
+permalink: /competitive-audit/
+---
+
+= Competitive Audit
+
+:toc:
+:toclevels: 3
+
+== Scope and date
+
+Audit date: 2026-12-31. This page compares Etassia with Mermaid.js, PlantUML,
+Graphviz, D2 and Structurizr using the repository's own measurements rather
+than marketing estimates. Numbers come from `scoreboard/corpus.json`,
+`scoreboard/layout-parity.json`, `scoreboard/plantuml.json`,
+`scoreboard/conformance.json`, the Rust golden corpus and the open parity
+issues. Where a fix is still on an open pull request, the PR number is named
+explicitly.
+
+== Executive summary
+
+Etassia's strongest position is deterministic, server-side rendering of
+Mermaid syntax across a Ruby reference implementation and a byte-identical
+Rust engine, with Python and TypeScript bindings, and an opt-in PlantUML
+notation. Its weakest positions are permissive acceptance where Mermaid
+rejects input, layout geometry parity on reference renders, real font
+metrics, diagram directives/theming, and clickable links.
+
+[cols="3,2,5"]
+|===
+|Area |Status |Evidence
+
+|Mermaid valid corpus
+|97.7% on main; 100% with PRs #531 + #529
+|`scoreboard/corpus.json` on `main`: 1554/1590 valid cases render. PR #531
+fixes 27 ER and 1 unknown case (1582/1590); PR #529 fixes the remaining 8
+radar cases. Combined: 1590/1590.
+
+|Mermaid invalid input fidelity
+|Gap
+|Of 350 oracle-invalid cases, 133 still render instead of failing; 2 of 56
+extraction-artifact cases also render. Rejecting the other 217 invalid cases
+agrees with the oracle.
+
+|PlantUML families
+|275/275 oracle-valid on main; 283/283 with PR #530
+|`scoreboard/plantuml.json`: 15 families (activity, class, component, ditaa,
+ebnf, entity, gantt, git, mindmap, network, object, sequence, state, timing,
+usecase). PR #530 adds corpus evidence for entity, network, object and ebnf
+and refreshes the generated docs table.
+
+|Layout parity
+|Gap
+|`scoreboard/layout-parity.json` on `main`: 396 hard failures across 1554
+rendered valid cases. With PRs #531 + #529 (1590 rendered cases): 432 hard
+failures = 421 missing Mermaid reference SVGs + 11 element/geometry failures
+(9 flowchart, 1 gantt, 1 mindmap). Missing references: state_diagram 167,
+er_diagram 132, flowchart 51, class_diagram 16, git_graph 16, sequence 15,
+c4 14, radar 8, gantt 1, requirement 1.
+
+|SVG conformance
+|Gate green
+|`scoreboard/conformance.json` on `main`: 1689/1689 conformant. PR #531's
+newly rendered cases give 1717/1717.
+
+|Rust byte parity
+|Gate green
+|`etassia-rs` golden corpus: 1923/1923 byte-identical cases against the Ruby
+oracle; all required types match on CI, with per-OS golden generation so the
+platform `libm` matches.
+
+|Accessibility metadata
+|Implemented in PR #532 / etassia-rs #79 (open)
+|Every SVG document gets `role="img"`; Mermaid `accTitle` / `accDescr`
+produce `aria-labelledby` / `aria-describedby` plus `<title id="chart-title">`
+and `<desc id="chart-desc">`. 72 accessible golden sources updated; golden
+corpus and golden manifest hashes regenerated; Ruby and Rust output match.
+
+|Clickable links
+|Gap
+|Mermaid `click` links and PlantUML links are parsed or ignored but no
+`<a href>` is emitted. Tracked by #517 (metadata half addressed above).
+
+|Typography
+|Gap
+|Text measurement uses generated Arial/Trebuchet/DejaVu advance tables and
+fixed fallbacks, not real font shaping/kerning. Tracked by #518.
+
+|Directives and theme configuration
+|Gap
+|Only a few init directives are honoured (`fontFamily` on class diagrams,
+`mainBranchName` on gitGraph, sequence wrap, title/layout engine); no general
+`themeVariables`, `look`, or per-diagram theme. Tracked by #519.
+
+|Layout engine default
+|Gap
+|Default placement remains the deterministic grid/reference pipeline; ELK
+placement is opt-in (`layout_engine: :elk`) for supported types. The Rust
+`elkr` crate ports all 15 elkrb algorithms. Tracked by #520.
+
+|Native runtime options
+|Gap
+|Ruby routes only default Mermaid renders (`options.empty?`) to the native
+engine; options and non-Mermaid notations fall back to Ruby. FFI carries a
+reserved options slot. Tracked by #524.
+
+|Other input notations
+|Gap
+|No Graphviz DOT parser/renderer (#497) and no D2 or Structurizr DSL input.
+DIM 0.1 documents are rendered natively and via Ruby.
+|===
+
+== Feature matrix across tools
+
+[cols="2,3,2,2,2,2,2"]
+|===
+|Capability |Etassia |Mermaid.js |PlantUML |Graphviz |D2 |Structurizr
+
+|Primary input
+|Mermaid syntax (24 registered types), PlantUML (15 families, opt-in), DIM 0.1
+|Mermaid syntax (broad type set)
+|PlantUML DSL (broad UML and non-UML families)
+|DOT language
+|D2 declarative diagram language
+|C4 model DSL / JSON
+
+|Rendering stack
+|Ruby reference; optional Rust engine via FFI/wasm; Python/TypeScript bindings
+|JavaScript in browser or Node via mermaid-cli
+|Java (JVM), optional server
+|C/C++ CLI/library
+|Go CLI / CLI+WASM
+|Java CLI/Lite/cloud exporters
+
+|Deterministic byte output
+|Yes: golden corpus pins Ruby/Rust bytes per OS; 1923 cases
+|Not a documented contract; browser/HTML text layout
+|Not a documented byte contract; font/JVM dependent
+|Graph layout/version dependent
+|Not a documented byte contract
+|Exporter dependent
+
+|SVG output
+|Yes (static SVG)
+|Yes
+|Yes
+|Yes
+|Yes
+|Yes (via exporters)
+
+|Other output formats
+|No (SVG only)
+|PNG via mermaid-cli
+|SVG, PNG, PDF, EPS and more
+|SVG, PNG, PDF, PostScript and more
+|SVG, PNG, PDF
+|PNG/SVG/PDF via exporters
+
+|Interactive click links
+|Not yet (#517)
+|Yes (click/link/callback)
+|Yes (URL links)
+|Yes (URL attributes)
+|Yes (links)
+|Via exported diagram links
+
+|Accessible name/description
+|Yes with #532/#79: `role="img"`, ARIA, title/desc
+|Yes (`accTitle`/`accDescr`, roles/ARIA)
+|Partial / renderer dependent
+|Title/label attributes only
+|Labels and title attributes
+|Diagram metadata only
+
+|Inline styling
+|Partial: flowchart/ER inline `style` fill/stroke and ER class styles;
+`classDef`/`class` largely not applied
+|Full CSS/styling and classDef
+|Skinparam and inline styles
+|DOT attributes
+|Themes and style declarations
+|Element styles/themes
+
+|Theme model
+|4 built-in YAML themes + custom YAML
+|CSS themes + themeVariables + directives
+|Skinparam themes
+|DOT attributes/defaults
+|Built-in themes + overrides
+|Workspace styles
+
+|Custom fonts and shaping
+|Static metric tables (real fonts pending #518)
+|Browser font stack
+|Java font stack
+|Pango/fontconfig
+|Font stack via web/CLI
+|Exporter dependent
+
+|No browser/Java dependency by default
+|Yes (Ruby only)
+|Requires Node/Chromium for CLI/server
+|Requires Java runtime
+|Native binary
+|Native binary
+|Requires Java/exporter
+
+|C4 support
+|C4 syntax subset through Mermaid C4 (25/25 valid corpus)
+|Mermaid C4 syntax
+|C4 support (PlantUML stdlib)
+|No dedicated C4
+|No dedicated C4
+|Native C4 model
+
+|Scope / niche
+|Server-side deterministic Mermaid + PlantUML rendering for Ruby/docs pipelines
+|Broad interactive browser diagrams
+|Broad UML and architecture documentation
+|General graph layout and scientific graphs
+|Modern declarative text diagrams
+|C4 architecture model as code
+|===
+
+== Audit findings
+
+=== 1. Valid-input parity is effectively complete on pending fixes
+
+On `main`, the only valid-verdict failures are 27 ER cases, 8 radar cases and
+1 unknown case. PRs #531 (ER/unknown) and #529 (radar) together bring valid
+coverage to 1590/1590. The conformance gate passes for every renderable case
+(1689/1689 on main, 1717/1717 on #531).
+
+=== 2. Permissive acceptance is the largest correctness gap
+
+The corpus marks 350 cases invalid (rejected by the oracle) and 56 as
+extraction artifacts. Etassia renders 133 invalid cases and 2 artifact cases
+instead of rejecting them. This is not visible in the valid-only pass rate
+but matters for users who expect Mermaid's error behaviour. Recommended
+follow-up: a rejection-parity workstream with per-type cases, starting with
+`class_diagram` (92 false accepts), `flowchart` (13), `er_diagram` (11) and
+`state_diagram` (9).
+
+=== 3. Layout geometry is the largest visual parity gap
+
+The layout-parity scoreboard distinguishes missing oracle references from
+actual geometry failures. Of the 432 hard failures on the combined fixes,
+421 are missing reference SVGs (mostly `state_diagram` and `er_diagram`) and
+11 are element/geometry mismatches. Generating references is slow but
+mechanical; the 11 real mismatches are concentrated in flowchart edge
+arrowheads/edges plus one gantt and one mindmap case. Issue #515 tracks the
+whole set.
+
+=== 4. Accessibility metadata is now part of the output contract
+
+PR #532 (Ruby) and etassia-rs #79 (Rust) add `role="img"` to every SVG root
+and expose `accTitle`/`accDescr` as ARIA-labelled `<title>` and `<desc>`
+elements, normalised the way Mermaid.js writes them. The conformance profile
+accepts the new ARIA attributes, and all 1923 golden cases match byte for
+byte. Remaining accessibility/interaction work is hyperlinks (#517).
+
+=== 5. Theming, typography and layout defaults lag the competition
+
+Mermaid.js supports `%%{init: ...}%%` theme variables, font families and
+looks, and PlantUML supports skinparam and font selection. Etassia currently
+ships four built-in YAML themes, a small set of honoured init directives, and
+generated glyph-advance tables. Issues #518 (real font metrics via
+fontist/fontisan), #519 (directives/themeVariables) and #520 (ELK default
+placement) are the gap-closing items.
+
+=== 6. Runtime surface is wide; native options are narrow
+
+The deterministic contract is shared by Ruby, Rust, Python and TypeScript,
+but Ruby's native runtime only intercepts default Mermaid renders. Options
+and non-Mermaid notations run in Ruby unless called through FFI directly;
+#524 tracks routing those through the native runtime. Python/TS package
+versions move with an exact etassia-rs pin under the workspace pin-and-ride
+ritual.
+
+=== 7. Notation breadth
+
+Etassia covers 24 Mermaid types and 15 PlantUML families, but has no Graphviz
+DOT input (#497), no D2 or Structurizr DSL input, and does not carry
+PlantUML bpmn/salt/data families in the scoreboard (#430 tracks C2/coverage
+decisions, including bpmn). DIM 0.1 is a first-class input for model tools.
+
+== Remaining work map
+
+[cols="2,5"]
+|===
+|Issue |Gap
+
+|#517 |Click links (`<a href>`) for Mermaid click and PlantUML link constructs
+(metadata done in #532/#79)
+|#518 |Real font metrics/shaping via fontist/fontisan
+|#519 |Mermaid init directives, `themeVariables`, `fontFamily`, `look`
+|#520 |Make ELK placement the default where it improves parity
+|#515 |Layout parity and missing reference generation
+|#524 |Native runtime options/notation routing and FFI options
+|#497 |Graphviz DOT notation
+|#430 |PlantUML/Mermaid C2 coverage and bpmn decision
+|docs#4 |DIM emitters from model tools
+|===
+
+== Reproduction
+
+[source,bash]
+----
+cd etassia
+bundle exec rake corpus:check
+bundle exec rake layout_parity:check
+bundle exec rake conformance:check
+bundle exec rake claims_manifest:check
+cd ../etassia-rs
+cargo test --workspace
+----
+
+The generated per-type compatibility table is on the
+link:../pages/compatibility/[Compatibility] page and the shorter tool comparison is
+on the link:../pages/comparison/[Tool Comparison] page.

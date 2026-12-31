@@ -39,8 +39,8 @@ RSpec.describe Etassia::Notation::PlantUML::Sequence::Layout do
   end
   let(:expected_digests) do
     %w[
-      c2981513036be77456f0fb9e763c62ff261ce39e30441960348855fe1968aab4
-      2e1568bceb26ff39f7160be3fbb0d8d2b981efa7d1af543fee35284239d90632
+      41ec1a3719687c5b8b396a5a46b25e9428bffe01b1c755aaff138c80f7e71960
+      1f3d6fb8dc907c3be1d435df1ed2f72d6aa2dcddd489a15b3a9ac188e3d1e6a8
     ]
   end
 

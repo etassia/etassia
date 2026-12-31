@@ -6,7 +6,7 @@ module Etassia
   module Svg
     # Reading and writing the numbers that end up in SVG attributes.
     #
-    # `read` copes with more than Float(): lutaml-model leaves an unset
+    # `read` copes with more than Float(): lutaml leaves an unset
     # attribute holding a sentinel object rather than nil, renderers
     # assign opacities as strings, and a font size may carry a unit
     # (14px). Anything it can't parse comes back nil -- treat that as

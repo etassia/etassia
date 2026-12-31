@@ -354,6 +354,14 @@ class PerformanceBenchmarker
 
   def report_header(system)
     <<~ADOC
+      ---
+      layout: default
+      title: Performance Benchmark
+      nav_order: 7
+      description: "Reproduce Etassia's dated Mermaid CLI comparison run"
+      permalink: /performance-benchmark/
+      ---
+
       = Etassia Performance Benchmark Report
       :toc:
       :toclevels: 2

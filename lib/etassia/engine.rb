@@ -4,9 +4,11 @@ require "logger"
 
 require_relative "error/diagram_type_error"
 require_relative "error/pipeline_error"
+require_relative "accessibility"
 require_relative "notation"
 require_relative "notation/mermaid"
 require_relative "theme/completion"
+require_relative "svg/document"
 
 module Etassia
   # Orchestrates the complete diagram rendering pipeline.
@@ -117,13 +119,28 @@ module Etassia
       @verbose = options[:verbose] if options.key?(:verbose)
       theme, today, layout_engine = render_settings(options)
       log "Starting render pipeline..."
-      notation = resolve_notation(source, options)
-      parsed = parse_source(notation, source, options)
-      layout_result = transform_diagram(
+      parsed = parse_source(resolve_notation(source, options), source, options)
+      layout_result = layout_diagram(
+        parsed, options, today, theme, layout_engine
+      )
+      document = render_svg(layout_result, parsed.renderer, theme)
+      apply_accessibility(document, source)
+      serialize(document)
+    end
+
+    def layout_diagram(parsed, options, today, theme, layout_engine)
+      transform_diagram(
         parsed.diagram, parsed.transform, today, theme,
         **placement_options(parsed, options, layout_engine)
       )
-      serialize(render_svg(layout_result, parsed.renderer, theme))
+    end
+
+    def apply_accessibility(document, source)
+      return unless document.is_a?(Svg::Document)
+
+      title, description = Accessibility.extract(source)
+      document.accessibility_title = title if title
+      document.accessibility_description = description if description
     end
 
     def placement_options(parsed, options, layout_engine)

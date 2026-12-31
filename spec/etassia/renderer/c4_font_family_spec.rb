@@ -24,7 +24,7 @@ RSpec.describe Etassia::Renderer::C4 do
 
   it "preserves the exact registered-default SVG" do
     expect(Digest::SHA256.hexdigest(Etassia.render(source)))
-      .to eq("ae42d7be69d02d8fa8133d587e3cd59d1f477dd64b680234518056be1611fdf3")
+      .to eq("52831d7827e0e6afbbdec39aa6cd1043cceddef0cf22d811b5e014ded2312b9e")
   end
 
   it "renders non-default built-in and custom theme families" do

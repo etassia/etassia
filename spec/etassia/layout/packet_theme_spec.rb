@@ -61,7 +61,7 @@ RSpec.describe Etassia::Layout::Packet do
 
   it "preserves the representative default SVG" do
     expect(Digest::SHA256.hexdigest(svg)).to eq(
-      "d99488be64d40b2bdc28634feb54907d2db263085c77e284b3e18a17641f292b",
+      "a888c6bb72461e7d1957298059aff7cdcffba2d1af0d1035ee3c003681a1533a",
     )
   end
 

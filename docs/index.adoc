@@ -2,20 +2,20 @@
 layout: default
 title: Home
 nav_order: 1
-description: "Etassia: Pure Ruby Mermaid diagram renderer with 24 diagram types"
+description: "Etassia: deterministic Mermaid and PlantUML diagram renderer for Ruby"
 permalink: /
 ---
 
 == Etassia Documentation
 
-Welcome to Etassia, a pure Ruby Mermaid diagram rendering library that converts Mermaid syntax into SVG diagrams. Built for server-side rendering, Etassia provides native integration with Ruby applications without requiring Node.js or browser dependencies.
+Welcome to Etassia, a deterministic diagram rendering library that converts Mermaid syntax, selected PlantUML families and DIM 0.1 documents into SVG diagrams. Its reference pipeline is written in Ruby, with an optional byte-identical Rust engine, and it requires no Node.js or browser dependencies.
 
 == Why Etassia?
 
-=== Pure Ruby Implementation
+=== Deterministic Ruby Reference and Optional Rust Engine
 * No Node.js dependencies
 * No Puppeteer/Chrome requirements
-* Simpler deployment in Ruby environments
+* Byte-identical output across Ruby and Rust runtimes
 * Callable directly from Rails, Jekyll, and any Ruby application (no
   dedicated integration layer built yet)
 
@@ -27,10 +27,11 @@ Welcome to Etassia, a pure Ruby Mermaid diagram rendering library that converts 
   measured, and the report does not generalize one machine's timings
 
 === Diagram Support
-* 24 diagram types registered (compatibility varies by type; see the compatibility page)
-* Mermaid.js syntax as input (parity varies by type; see the compatibility page)
+* 24 Mermaid diagram types registered (compatibility varies by type; see the compatibility page)
+* 15 PlantUML families through the opt-in PlantUML notation
+* Mermaid.js syntax and DIM 0.1 documents as input
 * YAML theming with 4 built-in themes
-* Self-contained SVG output
+* Self-contained SVG output with accessible metadata (`role="img"`, ARIA, title/desc)
 
 == Quick Start
 
@@ -163,10 +164,11 @@ See the complete link:diagram_types/index/[Diagram Types Reference] for detailed
 
 == Compatibility & Comparison
 
-Etassia reads Mermaid.js syntax in a pure Ruby implementation; how much of each type's real-world input it handles is measured on the compatibility page.
+Etassia's reference implementation reads Mermaid.js syntax in Ruby; how much of each type's real-world input it handles is measured on the compatibility page.
 
 * link:pages/compatibility/[Mermaid.js Compatibility] - Detailed syntax compatibility matrix
-* link:pages/comparison/[Tool Comparison] - Compare Etassia with Mermaid.js, PlantUML, and Graphviz
+* link:pages/comparison/[Tool Comparison] - Compare Etassia with Mermaid.js, PlantUML, Graphviz and other tools
+* link:competitive-audit/[Competitive Audit] - Measured parity snapshot and remaining gap map
 
 == Getting Help
 

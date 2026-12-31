@@ -64,8 +64,8 @@ RSpec.describe Etassia::Layout::ClassDiagram do
 
   it "keeps default Class Diagram rendering byte-identical" do
     digest = Digest::SHA256.hexdigest(Etassia.render(source))
-    expected = "5b386c75b89ea54d1acd3a10ca62efde" \
-               "77dda9729d207799525a08b7f299a985"
+    expected = "5847370475d115fb23d868db7b74dbb5" \
+               "a7994df362a8d110cfb44fad2b6393bc"
     expect(digest).to eq(expected)
   end
 

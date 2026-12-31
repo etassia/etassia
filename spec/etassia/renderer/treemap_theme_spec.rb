@@ -32,7 +32,7 @@ RSpec.describe Etassia::Renderer::Treemap do
 
   it "preserves the default SVG bytes" do
     expect(Digest::SHA256.hexdigest(document.to_xml))
-      .to eq("a44d882ad575d7059b52a2aa7f8a27848ef9a7b256229b889835210ee94193a6")
+      .to eq("6325bd290ae4e8c919c1ce27e5fdb81bb1b6aaed6ca4071a3d56ad7402e42f91")
   end
 
   context "with a scalar-empty partial theme" do

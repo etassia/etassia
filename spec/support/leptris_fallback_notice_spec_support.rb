@@ -19,7 +19,7 @@ module LeptrisFallbackNoticeSpecSupport
   )
   private_constant :NATIVE_FALLBACK_NOTICE
 
-  # lutaml-model prints this once per process when yeptris is in the bundle
+  # lutaml prints this once per process when yeptris is in the bundle
   # but LUTAML_YAML=yeptris is not set. It has no silencing switch: the only
   # env var opts in to the native engine, which would change what the child
   # processes exercise. It is stripped on its own line, wherever it falls.

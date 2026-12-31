@@ -34,7 +34,7 @@ module Etassia
             "queue" => %w[path path text],
           }.freeze
           ORDINARY_SHA256 =
-            "df71860ed9b11718d30e4ed6986fd8304f96b0ca32a9396a2fba7418936e9092"
+            "b74f3af01c1e406fb638305160711d77612d94a6a71f52f2acacacdcbbaac222"
           FIELDS = {
             rectangles: %i[x y width height],
             ellipses: %i[cx cy rx ry],

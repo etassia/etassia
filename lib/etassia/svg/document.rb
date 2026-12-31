@@ -2,6 +2,7 @@
 
 require "lutaml/model"
 require_relative "element"
+require_relative "escaping"
 
 module Etassia
   module Svg
@@ -23,6 +24,11 @@ module Etassia
       attribute :base_profile, :string
       attribute :xmlns, :string
       attribute :overflow, :string
+      # Root accessibility: every diagram is an image, and accTitle/accDescr
+      # text becomes the document's title and description.
+      attribute :role, :string
+      attribute :accessibility_title, :string
+      attribute :accessibility_description, :string
       attribute :children, Element, collection: true
 
       # Initialize document with calculated viewBox if not provided
@@ -44,6 +50,7 @@ module Etassia
         self.base_profile = SVG_BASE_PROFILE
         self.xmlns = SVG_NAMESPACE
         self.overflow = overflow
+        self.role ||= "img"
         self.children = []
       end
 
@@ -83,17 +90,43 @@ module Etassia
       end
 
       def document_attribute_pairs
-        [
+        pairs = [
           ["width", width], ["height", height], ["viewBox", view_box],
           ["version", version], ["baseProfile", base_profile],
-          ["xmlns", xmlns], ["overflow", overflow]
+          ["xmlns", xmlns], ["overflow", overflow], ["role", role]
         ]
+        if accessible?(accessibility_title)
+          pairs << ["aria-labelledby", "chart-title"]
+        end
+        if accessible?(accessibility_description)
+          pairs << ["aria-describedby", "chart-desc"]
+        end
+        pairs
       end
 
       def append_xml_children(parts)
+        append_accessibility_children(parts)
         children.each do |child|
           parts << child.to_xml if child.respond_to?(:to_xml)
         end
+      end
+
+      def append_accessibility_children(parts)
+        { "title" => accessibility_title, "desc" => accessibility_description }
+          .each do |tag, value|
+            next unless accessible?(value)
+
+            parts << accessibility_element(tag, "chart-#{tag}", value)
+          end
+      end
+
+      def accessibility_element(tag, id, value)
+        escaped = Escaping.escape_text(value)
+        %(<#{tag} id="#{id}">#{escaped}</#{tag}>)
+      end
+
+      def accessible?(value)
+        !value.to_s.empty?
       end
 
       def calculate_view_box(width, height)

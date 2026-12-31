@@ -55,8 +55,8 @@ RSpec.describe Etassia::Layout::Flowchart do
   end
 
   it "preserves the exact default SVG bytes" do
-    digest = "a9dfe17a70c654244cc6120e3401d2fc" \
-             "5bbaaf734e5c9c7451ae1ed1796ff634"
+    digest = "497098e0da9448da661f42435b2e4c7b" \
+             "a5c79fb552d8edb1dda76568b84e1094"
 
     expect(Digest::SHA256.hexdigest(rendered_xml(scene))).to eq(digest)
   end

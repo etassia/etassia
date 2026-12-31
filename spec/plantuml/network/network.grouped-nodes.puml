@@ -1,0 +1,10 @@
+@startnwdiag
+nwdiag {
+ network n {
+  group g {
+   web01
+   web02
+  }
+ }
+}
+@endnwdiag
