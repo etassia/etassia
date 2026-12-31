@@ -99,9 +99,12 @@ fixed fallbacks, not real font shaping/kerning. Tracked by #518.
 
 |Layout engine default
 |Gap
-|Default placement remains the deterministic grid/reference pipeline; ELK
-placement is opt-in (`layout_engine: :elk`) for supported types. The Rust
-`elkr` crate ports all 15 elkrb algorithms. Tracked by #520.
+Default placement remains the deterministic grid/reference pipeline for
+every type; ELK placement is opt-in (`layout_engine: :elk`) for the layouts
+implementing `placement=` (`flowchart`, `class_diagram`, `state_diagram`,
+`er_diagram`, `architecture`, `requirement`, `user_journey`, `c4`). The
+Rust `elkr` crate ports all 15 elkrb algorithms. Decision recorded in
+`ARCHITECTURE.md` (#520).
 
 |Native runtime options
 |Gap

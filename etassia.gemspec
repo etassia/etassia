@@ -38,8 +38,8 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  # Not yet called. TODO.foundation/14 tracks wiring it into
-  # Engine#layout_graph.
+  # Optional ELK placement (layout_engine: :elk) for layouts implementing
+  # placement=/source_placement=; grid remains the default for every type.
   spec.add_dependency "elkrb", "~> 2.0", ">= 2.0.1"
   spec.add_dependency "kramdown", "~> 2.5"
   # From 0.8.32, a `collection: true` attribute reads back as an Array even

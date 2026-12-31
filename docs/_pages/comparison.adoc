@@ -153,8 +153,9 @@ Mermaid `accTitle`/`accDescr`
   emitted
 * Static SVG only; no PNG or PDF output
 * Text measurement uses static metric tables rather than real font shaping
-* Layout geometry parity still has gaps (#515); directives/themeVariables and
-  ELK-by-default layout are pending (#519, #520)
+* Layout geometry parity still has gaps (#515); directives/themeVariables are
+  pending (#519). ELK placement is opt-in for supported types and grid
+  remains the default (`ARCHITECTURE.md`, decision for #520)
 * Smaller community than Mermaid.js
 * Some advanced Mermaid.js features may lag behind
 
