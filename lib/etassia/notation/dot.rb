@@ -62,7 +62,9 @@ module Etassia
           fail!("missing closing brace") unless close && close > open
           fail!("trailing text after graph body") unless cleaned[(close + 1)..].to_s.strip.empty?
 
-          split_statements(cleaned[(open + 1)...close]).each do |stmt|
+          body = cleaned[(open + 1)...close]
+            .gsub(/\{\s*rank\s*=\s*same\s*;?([^{}]*)\}/m, '\1')
+          split_statements(body).each do |stmt|
             parse_statement(stmt, directed)
           end
           render
