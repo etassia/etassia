@@ -2,7 +2,7 @@
 
 require "spec_helper"
 
-RSpec.describe Etassia::PlantUmlLinks do
+RSpec.describe Etassia::LinkAnchors do
   let(:svg) do
     '<svg><text fill="#000">[[https://example.com]]</text>' \
       "<text>[[[https://www.plantuml.com]]]</text></svg>"
