@@ -1,0 +1,6 @@
+@startebnf
+(* comment *)
+sign = "+" | "-" ;
+number = [sign], digit, { digit } ;
+digit = ( "0" | "1" ), ? special ? ;
+@endebnf

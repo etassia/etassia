@@ -1,5 +1,5 @@
 ---
-generated_at: '2026-11-19T03:01:34Z'
+generated_at: '2026-12-30T17:04:05Z'
 toolchain:
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
@@ -529,7 +529,7 @@ verdicts:
   verdict: rejected
   reason: 'Syntax Error? (Assumed diagram type: sequence)'
   source_sha256: ece6bcd48bec3197c5b3eb885d7bda9419d7931887bd93f195af0fd4e95c441e
-  svg_sha256: 65020a317918cfe8947f1dec416d9862201f906209f7cb6a5a18af7e67824d89
+  svg_sha256: 03d6a56bb3ddd0537e498165aac27232cceb7e13d30344cc1bb3ee1967950c1c
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -689,7 +689,7 @@ verdicts:
   verdict: rejected
   reason: 'Syntax Error? (Assumed diagram type: sequence)'
   source_sha256: d8815942b6670cf7d6aeac1fffbb8b2b0aa106ecc9b009afa21173f62b8bc2c0
-  svg_sha256: 6899872cdec01be99212c08e139736d4c16f02f18f55beb54ba6288ca0daf8fe
+  svg_sha256: 70138e160f72973f33a93fe92fb060420bb4dd166e243d7cca1ca42878dd3c4a
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -1075,6 +1075,46 @@ verdicts:
   graphviz: 15.1.1
   command: plantuml --svg --pipe --charset UTF-8
   contract: 2
+- id: ebnf/ebnf.expression
+  verdict: valid
+  reason: rendered EBNF
+  source_sha256: f67eb45db6721b0169c8942a0cda1dad176db3e1e821c9dc51ec0aa20d2869da
+  svg_sha256: 3a4302cb9e6d5a387b70bd019a4e2fd063eb198ddff91b841887584c4cfc4f92
+  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  java: 26.0.2
+  graphviz: 15.1.1
+  command: plantuml --svg --pipe --charset UTF-8
+  contract: 2
+- id: ebnf/ebnf.grammar
+  verdict: valid
+  reason: rendered EBNF
+  source_sha256: 022faf3e40ab3a1b806ffbfdfc1af7a08f6c4fb94ebf2cf5ea5e3bb028e77c1c
+  svg_sha256: 9f7c4504052e576f89ff0363e0d03bb550d8b016feab0948beb24d6944bf4b90
+  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  java: 26.0.2
+  graphviz: 15.1.1
+  command: plantuml --svg --pipe --charset UTF-8
+  contract: 2
+- id: entity/entity.block-and-relation
+  verdict: valid
+  reason: rendered CLASS
+  source_sha256: 0c18490a3bed1e22a9b39e42a8659fabbd3d90f6fb4c8bf80f7e68066d04134e
+  svg_sha256: 2a14452d97d69658d91a77ff82370b7e4b047f8e7825f5cf84f926dd9fbcc73f
+  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  java: 26.0.2
+  graphviz: 15.1.1
+  command: plantuml --svg --pipe --charset UTF-8
+  contract: 2
+- id: entity/entity.cardinality-links
+  verdict: valid
+  reason: rendered CLASS
+  source_sha256: 45c4c19c7112c0262b3504b71e2c3cb6d0b0e24ea5daf18a4f28d8c4d7037ef2
+  svg_sha256: 3d5353338ea2d63af949c2fc1f12691df5a3d2965c926d71d265c330a89d9bbe
+  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  java: 26.0.2
+  graphviz: 15.1.1
+  command: plantuml --svg --pipe --charset UTF-8
+  contract: 2
 - id: gantt/resources.vega.nonreg.warnings.gantt_labels--dd411cf687b9
   verdict: valid
   reason: rendered GANTT
@@ -1129,7 +1169,7 @@ verdicts:
   verdict: rejected
   reason: 'No matching verb phrase (Assumed diagram type: gantt)'
   source_sha256: eb07207cf61e6091c03c09571b5d4ca9f6d68364f847ff8532681b2e0407d795
-  svg_sha256: 0cfc1ccb3a95b185323d60300405de675e5a4a384237ff158a62c1cd5259f22f
+  svg_sha256: bb41939d6488fd1f542da8848ec08b4bc72037c5d24ae6a03cc8f9005f44c12a
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -1380,6 +1420,46 @@ verdicts:
   reason: rendered MINDMAP
   source_sha256: d920917f97f0271845ba4cd682177b28e67283a8a14afd1e9722c05e9061faae
   svg_sha256: 2b8fd83c44d5a16e97ef6995aced498c7bbbd64410163fdf550c38cfc5553a5a
+  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  java: 26.0.2
+  graphviz: 15.1.1
+  command: plantuml --svg --pipe --charset UTF-8
+  contract: 2
+- id: network/network.grouped-nodes
+  verdict: valid
+  reason: rendered NWDIAG
+  source_sha256: 4c32c4ecb8b43c63f2905bd69690410649bd2fafbd1a405ecc4462c7d300fcb3
+  svg_sha256: 3b05717e023a4cf0baa0b252a55ba98b5eec9eb349c41b74d8e182c95b74947e
+  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  java: 26.0.2
+  graphviz: 15.1.1
+  command: plantuml --svg --pipe --charset UTF-8
+  contract: 2
+- id: network/network.two-subnets
+  verdict: valid
+  reason: rendered NWDIAG
+  source_sha256: 8024dd444d3b1fe2b292982b6ee009a03ba7deb2c9d5790094626c6b19bb2f57
+  svg_sha256: 7f61c9ef281b3cca5fbf4db56f53aa4110c4ec862b7506507c7d4fc80caface9
+  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  java: 26.0.2
+  graphviz: 15.1.1
+  command: plantuml --svg --pipe --charset UTF-8
+  contract: 2
+- id: object/object.fields-and-link
+  verdict: valid
+  reason: rendered CLASS
+  source_sha256: 1915edcd6e0c7905e120128d89cab3dfbc49316296f79fd6454e5982d1ebd5cb
+  svg_sha256: cece5498fd016ea0be393c444df24a214b249864ab5a58409c711cca203b0254
+  plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
+  java: 26.0.2
+  graphviz: 15.1.1
+  command: plantuml --svg --pipe --charset UTF-8
+  contract: 2
+- id: object/object.link-only
+  verdict: valid
+  reason: rendered CLASS
+  source_sha256: 350e620a65f2eae8db3deb009ce7d9401ad6c5ec3085ee69cfe2a47d81fdbf86
+  svg_sha256: f0afd9345cf6722b1258c80ca103161fa9ed6edc48b5e921f85c064d8abf0f65
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -1879,7 +1959,7 @@ verdicts:
   verdict: rejected
   reason: 'Activate/Deactivate already done on OEM (Assumed diagram type: sequence)'
   source_sha256: 3516a1c59547fb833ef17f85f3e0387f81112dad7a5f5912ad076e737cc10306
-  svg_sha256: f3e8e11318bd95727c8b37d8a128be9af1b5aa8828b0665eabff5faae9e78ad0
+  svg_sha256: e460db8c7fa327d96573d89b3efe0db3b5bcd06508a2bade8abc99274da79a2a
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -1899,7 +1979,7 @@ verdicts:
   verdict: rejected
   reason: 'Activate/Deactivate already done on OEM (Assumed diagram type: sequence)'
   source_sha256: c16d1b6335c487c8f95600bf122e933bad9764e4b2d3cffa22a40a3cf3b2ccf7
-  svg_sha256: 5e4584a3599bcfbcdb74c92db1f887d194423d51044a20190e80f42e5867c8c6
+  svg_sha256: 8ae1407f7bf1810138633a1a756438af54ac56e9a1b2d2782e85a2ef5e454ac7
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -2639,7 +2719,7 @@ verdicts:
   verdict: valid
   reason: rendered STATE
   source_sha256: 2d51a08413ec0a943d0c4a75a725a0d06400085a0847f485e11ac2d272131918
-  svg_sha256: 51e7d99ceebed79215e43347fcd47b2421f3a215eb1c5ca5c85a4e4c43b05c57
+  svg_sha256: 6cf6e2972f267373a25b50a11568a3b1aa931f3d31a611f187b2286fc08ff362
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -2649,7 +2729,7 @@ verdicts:
   verdict: valid
   reason: rendered STATE
   source_sha256: 5c2401271cf3e3f010d3514200e71ae76fd547a8dcd555fd2e7dff4aae0a8f1d
-  svg_sha256: 5b7aa2a740111d993bcdc7d682ad722c17a4938c100c152e350e59338558e276
+  svg_sha256: d8d5a7b32f19988e71e574b8a3a6cbc92cf4d755fc42cc5d05253aa1692899e7
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -2659,7 +2739,7 @@ verdicts:
   verdict: valid
   reason: rendered STATE
   source_sha256: fca17bf33817844d6ec010de4ae7598770172f14261a3399d5508aff3d3d6f1a
-  svg_sha256: 5b470f2fefbaaff3accf9e833e98b90c5c03b4a2cf562b761207501011f546d7
+  svg_sha256: c41c0e53dec88c65dbacd381a936ccdcac33ac72db80aaf703d17c37153881c3
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -2669,7 +2749,7 @@ verdicts:
   verdict: valid
   reason: rendered STATE
   source_sha256: d4b819ede6e6bf17f71dd7733018a7f90ce996b15665099ee9335f5b29d04069
-  svg_sha256: 268d6bad9676421595b4ca4a3162582717cedd25cf2d5bc3166d63b3ab39bb70
+  svg_sha256: cec748c511f3189edb8aeb75377fc0436df0991b1caef2bcdf72dca5d747ea5a
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -2679,7 +2759,7 @@ verdicts:
   verdict: valid
   reason: rendered STATE
   source_sha256: a7b4ef95b257e6fccb07f38d67f97e85d6d3ac44cdae90fd2cbb682fd1329d99
-  svg_sha256: 9a6bc4ce4b8ec00701caa3ee1a54e10a6726177f8268fb6dd60e6ad6c0796be5
+  svg_sha256: c5a703b6a68db83c48e35135f585e9afa264a49532f0ea280f5d660647467eed
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1
@@ -2689,7 +2769,7 @@ verdicts:
   verdict: valid
   reason: rendered STATE
   source_sha256: ad6d3050447fa771f9cd2d5edc948c2300178deb79184d87f3f187562d3f421e
-  svg_sha256: 4e013339a5b5236aa440662028eca6cab0a5d5af932f201c3bb256b694dc101f
+  svg_sha256: 55ec72c093effa0e691267c82c38592d080835d357d88cb6918e1fa9fbce1443
   plantuml: 1.2026.6 / 6287b33 [2026-06-08 16:02:56 UTC]
   java: 26.0.2
   graphviz: 15.1.1

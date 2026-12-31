@@ -1,0 +1,14 @@
+@startuml
+entity "User" as u {
+  *id : number <<generated>>
+  --
+  *name : text
+  note : text
+}
+entity "Order" as o {
+  *order_id : number
+  --
+  placed_at : timestamp
+}
+u ||--o{ o : places
+@enduml
