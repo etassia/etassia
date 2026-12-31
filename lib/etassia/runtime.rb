@@ -28,7 +28,8 @@ module Etassia
   module Runtime
     ENV_KEY = "ETASSIA_RUNTIME"
     MODES = %w[auto ruby rust].freeze
-    NATIVE_OPTION_KEYS = %i[verbose theme today layout_engine notation].freeze
+    NATIVE_OPTION_KEYS = %i[verbose theme today layout_engine notation
+                            metadata].freeze
     BUILTIN_THEMES = %w[default light dark high_contrast].freeze
     NATIVE_NOTATIONS = %i[mermaid plantuml dot].freeze
     private_constant :ENV_KEY, :MODES, :NATIVE_OPTION_KEYS, :BUILTIN_THEMES,
@@ -153,10 +154,14 @@ module Etassia
 
       def native_options_for(options)
         native = {}
-        return unless add_theme_option?(options, native)
-        return unless add_layout_option?(options, native)
-        return unless add_today_option?(options, native)
-        return unless add_verbose_option?(options, native)
+        checks = [
+          add_theme_option?(options, native),
+          add_layout_option?(options, native),
+          add_today_option?(options, native),
+          add_verbose_option?(options, native),
+          add_metadata_option?(options, native),
+        ]
+        return unless checks.all?
 
         notation = options[:notation]
         native[:notation] = notation.to_s if notation
@@ -200,6 +205,15 @@ module Etassia
         return false unless [true, false, nil].include?(verbose)
 
         native[:verbose] = verbose unless verbose.nil?
+        true
+      end
+
+      def add_metadata_option?(options, native)
+        return true unless options.key?(:metadata)
+
+        return false unless [true, false, nil].include?(options[:metadata])
+
+        native[:metadata] = options[:metadata] unless options[:metadata].nil?
         true
       end
 

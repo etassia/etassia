@@ -63,6 +63,10 @@ module Etassia
                   type: :boolean,
                   default: false,
                   desc: "Emit the parsed diagram as canonical DIM 0.1 JSON"
+    method_option :metadata,
+                  type: :boolean,
+                  default: false,
+                  desc: "Embed version triple and SVG SHA-256 data attributes"
     def render(file = "-")
       require_relative "commands/render"
       Commands::RenderCommand.new(file, options).run

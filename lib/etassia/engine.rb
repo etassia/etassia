@@ -126,8 +126,13 @@ module Etassia
         parsed, options, today, theme, layout_engine
       )
       document = render_svg(layout_result, parsed.renderer, theme)
+      finalize_svg(document, source, options)
+    end
+
+    def finalize_svg(document, source, options)
       apply_accessibility(document, source)
-      LinkAnchors.rewrite(serialize(document), source)
+      svg = LinkAnchors.rewrite(serialize(document), source)
+      options[:metadata] ? Metadata.inject(svg) : svg
     end
 
     def layout_diagram(parsed, options, today, theme, layout_engine)

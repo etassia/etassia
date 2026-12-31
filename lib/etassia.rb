@@ -27,6 +27,7 @@ module Etassia
   def self.render(source, options = {}) = Runtime.or_ruby(source, options)
   autoload :Dim, "etassia/dim"
   autoload :DimExport, "etassia/dim_export"
+  autoload :Metadata, "etassia/metadata"
   autoload :VersionTriple, "etassia/version_triple"
 
   # The DIM SPEC §4 version triple for the Ruby reference runtime.
