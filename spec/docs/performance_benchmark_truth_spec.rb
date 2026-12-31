@@ -60,7 +60,7 @@ RSpec.describe PerformanceBenchmarkTruth do
   end
 
   it "dates the recorded benchmark run" do
-    expect(described_class.report).to include("*Benchmark Date:* 2026-09-24")
+    expect(described_class.report).to include("*Benchmark Date:* 2026-12-30")
   end
 
   it "documents both runnable benchmark tasks" do
