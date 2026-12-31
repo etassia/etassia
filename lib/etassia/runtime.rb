@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "date"
 require_relative "error"
 require_relative "error/pipeline_error"
 
@@ -26,7 +27,11 @@ module Etassia
   module Runtime
     ENV_KEY = "ETASSIA_RUNTIME"
     MODES = %w[auto ruby rust].freeze
-    private_constant :ENV_KEY, :MODES
+    NATIVE_OPTION_KEYS = %i[verbose theme today layout_engine notation].freeze
+    BUILTIN_THEMES = %w[default light dark high_contrast].freeze
+    NATIVE_NOTATIONS = %i[mermaid plantuml].freeze
+    private_constant :ENV_KEY, :MODES, :NATIVE_OPTION_KEYS, :BUILTIN_THEMES,
+                     :NATIVE_NOTATIONS
 
     class << self
       # @return [String] the validated mode
@@ -62,11 +67,11 @@ module Etassia
         if dim_source?(source, options)
           return dim_render(source)
         end
-        if native_eligible?(source, options)
-          return native_render(source, strict: strict)
+        if (native_options = native_options(source, options))
+          return native_render(source, native_options, strict: strict)
         end
 
-        decline("options or a non-Mermaid notation", strict: strict)
+        decline("options or a non-native notation", strict: strict)
       end
 
       # What {Etassia.render} returns: the native SVG when Rust answers,
@@ -84,17 +89,25 @@ module Etassia
 
       private
 
-      def native_render(source, strict:)
+      def native_render(source, options, strict:)
         lib = library
-        return lib.render(source) unless lib.nil?
+        if lib.nil?
+          return decline("etassia-native is not installed", strict: strict)
+        end
 
-        decline("etassia-native is not installed", strict: strict)
+        native_call(lib, source, options, strict)
+      end
+
+      def native_call(lib, source, options, strict)
+        lib.render(source, options)
       rescue ::Etassia::Native::Unported => e
         decline("#{e.message} is not ported", strict: strict)
       rescue ::Etassia::Native::RenderError => e
         decline("it failed: #{e.message}", strict: strict)
       rescue EncodingError
         nil
+      rescue ArgumentError
+        decline("etassia-native lacks render options", strict: strict)
       end
 
       # Nil sends the caller to Ruby; strict mode refuses instead.
@@ -105,11 +118,75 @@ module Etassia
               "ETASSIA_RUNTIME=rust cannot render: #{reason}"
       end
 
-      def native_eligible?(source, options)
-        return false unless options.empty? && source.is_a?(String)
+      def native_options(source, options)
+        return unless source.is_a?(String)
+        return unless (options.keys - NATIVE_OPTION_KEYS).empty?
 
-        notation = Notation.resolve(explicit: nil, path: nil, source: source)
-        notation.id == :mermaid
+        notation = Notation.resolve(explicit: options[:notation], path: nil,
+                                    source: source)
+        return unless NATIVE_NOTATIONS.include?(notation.id)
+
+        native_options_for(options)
+      end
+
+      def native_options_for(options)
+        native = {}
+        return unless add_theme_option?(options, native)
+        return unless add_layout_option?(options, native)
+        return unless add_today_option?(options, native)
+        return unless add_verbose_option?(options, native)
+
+        notation = options[:notation]
+        native[:notation] = notation.to_s if notation
+        native
+      end
+
+      def add_theme_option?(options, native)
+        return true unless options.key?(:theme)
+
+        raw = options[:theme]
+        return true if raw.nil?
+
+        name = native_theme_name(raw)
+        return false unless name
+
+        native[:theme] = name
+        true
+      end
+
+      def add_layout_option?(options, native)
+        return true unless options.key?(:layout_engine)
+        return false unless options[:layout_engine].to_s == "grid"
+
+        native[:layout_engine] = "grid"
+        true
+      end
+
+      def add_today_option?(options, native)
+        today = options[:today]
+        return true unless options.key?(:today) && !today.nil?
+        return false unless today.is_a?(Date)
+
+        native[:today] = today.iso8601
+        true
+      end
+
+      def add_verbose_option?(options, native)
+        return true unless options.key?(:verbose)
+
+        verbose = options[:verbose]
+        return false unless [true, false, nil].include?(verbose)
+
+        native[:verbose] = verbose unless verbose.nil?
+        true
+      end
+
+      def native_theme_name(theme)
+        return if theme.nil?
+        return unless theme.is_a?(String) || theme.is_a?(Symbol)
+
+        name = theme.to_s
+        name if BUILTIN_THEMES.include?(name)
       end
 
       def dim_source?(source, options)
