@@ -59,6 +59,14 @@ RSpec.describe Etassia::Notation::Mermaid::ThemeConfig do
     expect(described_class.font_family([directive])).to eq("Courier")
   end
 
+  it "maps additional themeVariables keys" do
+    variables = %({"nodeBorder": "#123456", "noteBkgColor": "#abcdef"})
+    directive = %(%%{init: {"themeVariables": #{variables}}}%%)
+
+    expect(described_class.theme_variables([directive]))
+      .to eq(node_stroke: "#123456", note_fill: "#abcdef")
+  end
+
   it "reads themeVariables color overrides" do
     directive = %(%%{init: {"themeVariables": {"primaryColor": "#ff0000"}}}%%)
 
