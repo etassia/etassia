@@ -39,8 +39,8 @@ RSpec.describe Etassia::Renderer::Timeline, "#render" do
 
     it "uses the default theme for edges and the title" do
       digest = Digest::SHA256.hexdigest(default_svg)
-      expected_digest = "1f5b8a7b31d6a87b030cdd081a308b6e" \
-                        "c6a710dd0e0754b76746610d0340997c"
+      expected_digest = "801202e575b715fd764b82142aa47a64" \
+                        "2b07de74e3308e3c6d32125bd91db77c"
       expected = [expected_digest, %w[#000000 #000000 #000000], "#000000"]
       expect([digest, edge_strokes, title_fill]).to eq(expected)
     end

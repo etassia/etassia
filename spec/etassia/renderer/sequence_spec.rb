@@ -354,7 +354,7 @@ RSpec.describe Etassia::Renderer::Sequence, :aggregate_failures do
       "sequenceDiagram\nparticipant A\nparticipant B\nA->>B: hello\n"
     end
     let(:decorated_digest) do
-      "2f614ff61f9c0147bd826fd1099c0a57b34ac54c2a20fc4b22b83e5bdc72330a"
+      "ca65047bc4970909fca5a63ca146745f1cd0033457759babce83e8df23f0b0b9"
     end
 
     it "emits the font sizes resolved by the injected theme" do

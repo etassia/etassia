@@ -14,53 +14,59 @@ This page compares Etassia with other popular diagram generation tools to help y
 
 === Overview
 
-Etassia is a pure Ruby renderer for Mermaid syntax, for server-side use. Compatibility with Mermaid.js varies by diagram type; see the compatibility page.
+Etassia is a deterministic diagram renderer for server-side use: a Ruby
+reference pipeline and an optional byte-identical Rust engine (exposed through
+Ruby, Python and TypeScript bindings). It reads Mermaid syntax (24 registered
+types), PlantUML (15 families through the opt-in PlantUML notation) and DIM
+0.1 documents. Compatibility with Mermaid.js and measured gaps against the
+field are tracked on the compatibility page and in the
+link:../../competitive-audit/[Competitive Audit].
 
 === Feature Comparison Matrix
 
-[cols="2,2,2,2,2"]
+[cols="2,3,2,2,2"]
 |===
 |Feature |Etassia |Mermaid.js |PlantUML |Graphviz
 
 |**Language**
-|Ruby
+|Ruby reference; Rust engine; Python/TypeScript bindings
 |JavaScript
 |Java
 |C/C++
 
 |**Diagram Types**
-|24
+|24 Mermaid types; 15 PlantUML families; DIM 0.1 input
 |20+
-|Not counted here
+|Broad UML and non-UML families
 |Graph-focused
 
 |**Rendering**
-|Server-side (Ruby)
+|Server-side (Ruby reference or optional native Rust)
 |Client/Server (JS)
 |Server-side (Java)
 |Command-line
 
 |**Dependencies**
-|Ruby only
+|Ruby only by default; optional native engine; no Node.js or Java
 |Node.js + Browser
 |Java JRE
 |C/C++ runtime
 
 |**Installation**
-|`gem install etassia`
+|`gem install etassia` (optional `etassia-native`)
 |`npm install mermaid`
 |JAR download
 |Binary install
 
 |**Output Format**
-|SVG
+|SVG (static)
 |SVG, PNG
 |SVG, PNG, PDF
 |SVG, PNG, PDF
 
 |**Theming**
-|YAML-based
-|CSS-based
+|YAML-based themes (4 built-in + custom); init directives partial
+|CSS-based + directives
 |Skinparam
 |DOT attributes
 
@@ -71,16 +77,24 @@ Etassia is a pure Ruby renderer for Mermaid syntax, for server-side use. Compati
 |Built-in
 
 |**Interactive**
-|No (static SVG)
+|Static SVG; accessible name/description metadata (`role="img"`, ARIA);
+no click links yet
 |Yes (browser)
-|No
-|No
+|Static SVG with links
+|Static SVG with URL attributes
 
 |**Syntax**
-|Mermaid syntax (partial parity)
+|Mermaid syntax (measured); PlantUML opt-in; DIM 0.1
 |Mermaid native
 |PlantUML DSL
 |DOT language
+
+|**Accessibility Metadata**
+|`role="img"`, `aria-labelledby`/`aria-describedby`, `<title>`/`<desc>` from
+Mermaid `accTitle`/`accDescr`
+|`accTitle`/`accDescr`, roles and ARIA
+|Renderer-dependent
+|Title/label attributes only
 
 |**Rails Integration**
 |None built-in; call `Etassia.render` from any Ruby code
@@ -119,27 +133,34 @@ Etassia is a pure Ruby renderer for Mermaid syntax, for server-side use. Compati
 
 **Strengths:**
 
-* Pure Ruby - no Node.js or Java dependencies
+* Ruby reference pipeline with no Node.js or Java dependencies; optional
+  byte-identical Rust engine, plus Python and TypeScript bindings
 * Callable directly from Rails, Jekyll, and other Ruby applications (no
   dedicated integration layer built yet)
 * A dated Apple M2 run against mermaid-cli is published with reproduction
   commands and scope limits (see Performance Benchmarks below)
-* YAML-based theme system
-* Reads Mermaid.js syntax (partial parity)
+* YAML-based theme system (4 built-in themes plus custom themes)
+* Measured Mermaid.js syntax coverage: 1590/1590 valid corpus cases with
+  PRs #531 and #529 (1554/1590 on main), plus 15 PlantUML families
+* Accessible static SVG: `role="img"`, ARIA references and `<title>`/`<desc>`
+  from `accTitle`/`accDescr`
 * Built-in batch processor
-* Runs in any Ruby CI job
+* Runs in any Ruby CI job; native runtime available where a shared library is
 
 **Limitations:**
 
-* No interactive diagrams (static SVG only)
-* No click events or callbacks
+* No clickable links yet (`click` is parsed but no `<a href>` is emitted)
+* Static SVG only; no PNG or PDF output
+* Text measurement uses static metric tables rather than real font shaping
+* Layout geometry parity still has gaps (#515); directives/themeVariables and
+  ELK-by-default layout are pending (#519, #520)
 * Smaller community than Mermaid.js
 * Some advanced Mermaid.js features may lag behind
 
 **Best For:**
 
 * Ruby/Rails applications
-* Server-side rendering
+* Deterministic server-side rendering
 * Static site generators (Jekyll)
 * CI/CD documentation generation
 * Batch processing many diagrams
@@ -254,13 +275,16 @@ A migration guide is planned.
 ==== From PlantUML to Etassia
 
 // BEGIN GENERATED: rake docs:compatibility plantuml
-**Syntax Compatibility:** Etassia renders PlantUML diagrams when started with `--require etassia/notation/plantuml` (`scoreboard/plantuml.json`: activity 37/37, class 37/37, component 16/16, ditaa 15/15, gantt 16/16, git 10/10, mindmap 4/4, sequence 93/93, state 42/42, timing 3/3, usecase 2/2 oracle-valid cases; the per-type pass rates track the remaining parity work).
+**Syntax Compatibility:** Etassia renders PlantUML diagrams when started with `--require etassia/notation/plantuml` (`scoreboard/plantuml.json`: activity 37/37, class 37/37, component 16/16, ditaa 15/15, ebnf 2/2, entity 2/2, gantt 16/16, git 10/10, mindmap 4/4, network 2/2, object 2/2, sequence 93/93, state 42/42, timing 3/3, usecase 2/2 oracle-valid cases; the per-type pass rates track the remaining parity work).
 // END GENERATED: rake docs:compatibility plantuml
 
 **Migration Strategy:**
 
 . Identify diagram types needed
-. Load the PlantUML notation for class and sequence diagrams; rewrite other PlantUML syntax to Mermaid syntax
+. Load `etassia/notation/plantuml` to use the 15 measured PlantUML families
+  (activity, class, component, ditaa, ebnf, entity, gantt, git, mindmap,
+  network, object, sequence, state, timing, usecase); rewrite unsupported
+  PlantUML syntax (for example bpmn or salt) to Mermaid syntax
 . Test rendering with Etassia
 . Adapt theming and styling
 . Update build scripts
@@ -288,8 +312,9 @@ A migration guide is planned.
 ✅ You need batch processing capabilities +
 ✅ Simpler deployment is priority (no Node.js/Java runtime) +
 ✅ CI/CD diagram generation needed +
+✅ Byte-identical output across Ruby and optional Rust runtimes is required +
 ✅ Mermaid syntax familiarity preferred +
-✅ Static SVG output is sufficient
+✅ Static SVG output with accessible metadata is sufficient
 
 ==== Choose Mermaid.js When:
 
@@ -386,6 +411,9 @@ Different tools for different diagram types:
 === Related Documentation
 
 * link:../compatibility/[Mermaid.js Compatibility] - Detailed syntax compatibility
+* link:../../competitive-audit/[Competitive Audit] - Measured parity, feature
+  matrix against Mermaid.js, PlantUML, Graphviz, D2 and Structurizr, and the
+  remaining gap map
 
 === External Resources
 
@@ -398,9 +426,10 @@ Different tools for different diagram types:
 
 Each tool has its strengths and ideal use cases:
 
-* **Etassia** renders Mermaid syntax server-side in Ruby
+* **Etassia** renders Mermaid and selected PlantUML diagrams server-side
+  with deterministic SVG output across Ruby and optional Rust runtimes
 * **Mermaid.js** renders interactive browser-based diagrams
-* **PlantUML** targets UML documentation
+* **PlantUML** targets broad UML documentation
 * **Graphviz** is a general graph layout tool
 
 Choose based on your tech stack, rendering requirements, and diagram complexity. For Ruby applications needing server-side Mermaid-compatible rendering without a Node.js or Java runtime, Etassia may fit; see "Performance Benchmarks" above for the scoped measurement and its limits.

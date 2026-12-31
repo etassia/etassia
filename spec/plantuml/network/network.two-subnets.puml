@@ -1,0 +1,11 @@
+@startnwdiag
+nwdiag {
+  network front {
+    address = "10.0.0.0/24"
+    web01 [address = ".1, .2", shape = "node"]
+  }
+  network back {
+    db01 [address = ".101", shape = database]
+  }
+}
+@endnwdiag

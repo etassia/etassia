@@ -4,7 +4,7 @@ require "spec_helper"
 
 RSpec.describe Etassia::Svg::Text do
   # `content` must stay readable through `Array(content)` regardless of
-  # lutaml-model version -- see `Svg::Text#body` (lib/etassia/svg/text.rb) for
+  # lutaml version -- see `Svg::Text#body` (lib/etassia/svg/text.rb) for
   # why. This property is independent of the deleted `xml do` mapping: it
   # holds for a renderer-constructed instance, which is the only way a Text
   # is built now that `from_xml` raises (see svg_no_xml_mapping_spec.rb).
@@ -16,7 +16,7 @@ RSpec.describe Etassia::Svg::Text do
   # broke lutaml-model 0.7 -> 0.8 (see the file's git history).
   describe "#content" do
     it "reads back a scalar assignment as something Array() flattens to " \
-       "that scalar, on any lutaml-model 0.8.x" do
+       "that scalar, on any lutaml 0.12.x" do
       text = described_class.new
       text.content = "plain string"
 

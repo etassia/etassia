@@ -28,7 +28,7 @@ RSpec.describe Etassia::Svg::Numbers do
       expect(described_class.read("inherit")).to be_nil
     end
 
-    # lutaml-model leaves an unset attribute holding a sentinel that answers
+    # lutaml leaves an unset attribute holding a sentinel that answers
     # to_s with itself, so a plain to_f would have turned it into 0.0 and
     # every unset attribute would have been emitted as zero.
     #

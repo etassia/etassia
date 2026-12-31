@@ -19,7 +19,7 @@ module MermaidDiffSpecSupport
       "flowchart LR\n  A --> B\n"
     end
 
-    # `yeptris` (lutaml-model's YAML backend as of 0.8.37) prints a one-time
+    # `yeptris` (lutaml's YAML backend as of 0.8.37) prints a one-time
     # namespace notice to stderr the first time any process requires
     # `yeptris/psych` -- unconditionally, regardless of PATH or env, so it
     # cannot be filtered by scrubbing the child's environment the way
@@ -207,13 +207,42 @@ module MermaidDiffSpecSupport
     # way puppeteer starts Chromium; without it, it stays in mmdc's group.
     def run_fake_mmdc(dir, pidfile, escape:)
       script = escape ? escaping_child(pidfile) : child_in_the_group(pidfile)
+      bin = fake_mmdc(dir, script)
+      install_watching_ps(bin, pidfile) if escape
 
-      prefix_path(fake_mmdc(dir, script)) do
+      prefix_path(bin) do
         Timeout.timeout(guard) do
           HardenedMmdc.run_mmdc(File.join(dir, "in.mmd"),
                                 File.join(dir, "out.svg"))
         end
       end
+    end
+
+    # The marker a watching `ps` writes once a snapshot has listed the
+    # escaped child; the fake mmdc waits for it before exiting.
+    def descendant_seen_marker(pidfile)
+      File.join(File.dirname(pidfile), "descendant-seen")
+    end
+
+    # A `ps` that records when a snapshot has listed the escaped child, so
+    # the fake mmdc can stay alive until the descendant sweep has seen it.
+    # Without that handshake the sweep has to win a race against the shell
+    # exiting: under load a slow `ps` snapshot misses the child, and the
+    # escaped process outlives the sweep that was meant to kill it.
+    def install_watching_ps(bin, pidfile)
+      marker = descendant_seen_marker(pidfile)
+      script = <<~SH
+        #!/bin/sh
+        out=$(/bin/ps "$@")
+        printf '%s\\n' "$out"
+        if [ -s '#{pidfile}' ] &&
+           printf '%s\\n' "$out" | /usr/bin/grep -Eq "^[[:space:]]*$(cat '#{pidfile}')[[:space:]]"; then
+          : > '#{marker}'
+        fi
+      SH
+      path = File.join(bin, "ps")
+      File.write(path, script)
+      File.chmod(0o755, path)
     end
 
     # Puts one shell script on PATH under the name mmdc and hands back the
@@ -317,15 +346,21 @@ module MermaidDiffSpecSupport
     # for that, so the escape has always happened by the time mmdc exits. It
     # used to race the group kill and usually lose, and the example passed
     # without ever testing an escaped child.
+    #
+    # mmdc also waits (bounded) until the watching `ps` has seen the child
+    # in a snapshot: the descendant sweep only kills what it saw while mmdc
+    # was alive, so a shell that exits before the first slow snapshot would
+    # leave the child alive.
     def escaping_child(pidfile)
       perl = %q(perl -e 'setpgrp(0,0); open(F, ">", $ARGV[0]) or die; ) +
         %q(print F $$; close F; exec("/bin/sleep", "20.29")')
-      # Keep mmdc alive long enough after the pidfile exists for a ps sweep
-      # under full-suite load to still see the child as its descendant; a
-      # 0.1s lifetime races the sweep and lets the child escape unkilled.
+      marker = descendant_seen_marker(pidfile)
+      wait_seen = "n=0; while [ ! -f '#{marker}' ] && [ $n -lt 300 ]; " \
+                  "do sleep 0.01; n=$((n+1)); done\n"
       "#!/bin/sh\n#{perl} '#{pidfile}' &\n" \
         "while [ ! -s '#{pidfile}' ]; do sleep 0.01; done\n" \
-        "sleep 0.4\n"
+        "#{wait_seen}" \
+        "sleep 0.1\n"
     end
 
     def child_in_the_group(pidfile)

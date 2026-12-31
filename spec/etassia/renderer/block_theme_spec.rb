@@ -36,7 +36,7 @@ RSpec.describe Etassia::Renderer::Block do
 
   it "preserves the default SVG bytes" do
     expect(Digest::SHA256.hexdigest(svg.to_xml))
-      .to eq("4c138f125944c660e4452f67bf71c77b131960cdbf3576bdf0da406af2dcd702")
+      .to eq("ee84cdc637b54188dddd74cc91485b2fadb6debb8a466bed29500a8515053b90")
   end
 
   context "with a scalar-empty partial theme" do

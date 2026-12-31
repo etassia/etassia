@@ -43,8 +43,8 @@ RSpec.describe Etassia::Layout::Requirement do
   it "keeps the default Requirement rendering byte-identical" do
     digest = Digest::SHA256.hexdigest(Etassia.render(source))
 
-    expected = "04cb369063307f97093955dd2d24860e" \
-               "6b00c9dcb346f710dc770539c55f3996"
+    expected = "5eaf6202154358f1fc75348fefe5475d" \
+               "ad7e0b8acab5f76cd6d19cad1dabc118"
     expect(digest).to eq(expected)
   end
 end

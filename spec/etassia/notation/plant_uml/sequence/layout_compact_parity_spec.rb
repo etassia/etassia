@@ -126,7 +126,7 @@ RSpec.describe Etassia::Notation::PlantUML::Sequence::Layout do
 
   it "pins the classic non-teoz SVG bytes" do
     expect(digest(noted_source))
-      .to eq("6672b472d696f6835a25a31915013a14f0ac363dbd0a3fc39548402cb26e46fa")
+      .to eq("3e98570105da5a5336b79865f4cfef97a9671568274b1dd56bc146c921db2f6a")
   end
 
   it "matches the pinned teoz participant-head dimensions" do

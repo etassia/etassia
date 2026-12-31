@@ -5,6 +5,7 @@
  version="1.2"
  baseProfile="tiny"
  xmlns="http://www.w3.org/2000/svg"
+ role="img"
 >
 <g id="rel-USER_to_POST">
   <line stroke="#000000" stroke-width="2" x1="667.0440000000001" y1="350.0" x2="667.0440000000001" y2="451.0" stroke-dasharray="5,5"/>

@@ -31,6 +31,6 @@ RSpec.describe Etassia::Renderer::C4 do
     digest = Digest::SHA256.hexdigest(renderer.render(scene).to_xml)
 
     expect(digest)
-      .to eq("81b4519c8101cdd6b5b75c361bff4ac6f8eb2c58d3d0a80519749eb0af38331c")
+      .to eq("e07102b01df5824b4c53ad10c4530c4f017d247d16adcee849963db221f9d98a")
   end
 end

@@ -5,6 +5,7 @@
  version="1.2"
  baseProfile="tiny"
  xmlns="http://www.w3.org/2000/svg"
+ role="img"
 >
 <g id="rel_0">
   <line stroke="#000000" stroke-width="2" x1="366.0" y1="243.95283018867926" x2="466.0" y2="243.78846153846155"/>

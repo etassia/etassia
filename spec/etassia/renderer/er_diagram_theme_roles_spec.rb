@@ -63,7 +63,7 @@ RSpec.describe Etassia::Renderer::ErDiagram do
     xml = Etassia::Engine.new.render(source)
 
     expect(Digest::SHA256.hexdigest(xml))
-      .to eq("1a6e4403d58174761c78f454f981d655ef32d5e02c6dd0f998dced2b24439d41")
+      .to eq("43bce811b3cbb214dca099e6e91449d75de3ce18c981503cba536d77866ef980")
   end
 
   it "uses dark theme roles for entities and relationships" do

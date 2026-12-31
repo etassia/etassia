@@ -229,7 +229,7 @@ RSpec.describe Etassia::Engine do
     # codebase, and it stopped being a pin the day the YAML backend grew its
     # own nesting-depth guard. A `name: [[[...x...]]]` YAML file 2000 deep
     # used to overflow Ruby's stack when Psych parsed it; the current
-    # backend (Yeptris, since lutaml-model 0.8.37) refuses it at ANY depth
+    # backend (Yeptris, since lutaml 0.8.37) refuses it at ANY depth
     # with its own `Yeptris::ParseError` (verified 2,000 through 100,000
     # deep, all refused the same way, never once reaching a real
     # `SystemStackError`) — a real fix upstream, but it means the file no
