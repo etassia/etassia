@@ -117,5 +117,17 @@ RSpec.describe "Branch coverage closures for engine, runtime and frontmatter" do
     out = Etassia::Engine.new(theme: Etassia::Theme.new).render(src)
     expect(out).to include("<svg")
   end
+
+  it "covers non-ASCII whitespace text measurement and single-category bars" do
+    expect(Etassia::TextMeasurement.measure("é\t", font_size: 10)[:width])
+      .to be > 0
+    src = "xychart-beta\n  x-axis [only]\n  y-axis 0 --> 10\n  bar [1]\n"
+    expect(Etassia.render(src)).to include("<svg")
+  end
+
+  it "covers wrapped mindmap wedge bearings" do
+    wedge = Etassia::Layout::MindmapCoseWedge.new(350, 10)
+    expect(wedge.bearing).to be_between(-360, 360)
+  end
 end
 # rubocop:enable Layout/LineLength, Metrics, RSpec/DescribeClass, RSpec/ExampleLength, RSpec/MultipleExpectations
