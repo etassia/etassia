@@ -22,8 +22,26 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-31
+
+### Added
+
+- SVG documents carry accessible metadata: every root has `role="img"`, and
+  Mermaid `accTitle` / `accDescr` statements emit `aria-labelledby` /
+  `aria-describedby` with `<title>` and `<desc>` children matched to
+  Mermaid's normalisation.
+- Flowchart `click` URL actions and class `link` / `click href` statements
+  render `<a href>` anchors around the target node, with tooltip, target and
+  `rel` handling.
+- PlantUML ledger cohorts cover entity, network, object and ebnf diagrams.
+
 ### Fixed
 
+- ER diagrams accept entity aliases, class assignments, inline styles and
+  `u`/MD_PARENT cardinality markers; class diagrams accept lollipop `()`
+  ends; radar accepts hyphenated axis and curve ids.
+- The bundled native parser grammar is re-synced with parsanol 1.8.37.0 and
+  the combined ER/radar grammar rules.
 - Rendering in a process whose default external encoding is not UTF-8 (for
   example under `ruby -EEUC-JP`) no longer raises
   `Encoding::InvalidByteSequenceError` when lutaml 0.12.60 and later loads
