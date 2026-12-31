@@ -170,7 +170,8 @@ module Etassia
       if !options[:theme] && !@explicit_theme && parsed&.theme
         theme = load_theme(parsed.theme)
       end
-      apply_font_family(theme, parsed&.font_family)
+      theme = apply_font_family(theme, parsed&.font_family)
+      apply_theme_variables(theme, parsed&.theme_variables)
     end
 
     def apply_font_family(theme, family)
@@ -181,6 +182,23 @@ module Etassia
       typography.font_family = family
       copy.typography = typography
       copy
+    end
+
+    def apply_theme_variables(theme, variables)
+      return theme if variables.nil? || variables.empty? || theme.colors.nil?
+
+      copy = theme.dup
+      copy.colors = variable_colors(theme.colors, variables)
+      copy
+    end
+
+    def variable_colors(colors, variables)
+      palette = Theme::ColorPalette.attributes
+      colors.dup.tap do |updated|
+        variables.each do |key, value|
+          updated.public_send("#{key}=", value) if palette.key?(key.to_sym)
+        end
+      end
     end
 
     def resolve_notation(source, options)

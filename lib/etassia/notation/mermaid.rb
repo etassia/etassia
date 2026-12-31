@@ -305,7 +305,9 @@ module Etassia
         theme = ThemeConfig.theme(preamble[:directives])
         result = result.with_theme(theme) if theme
         family = ThemeConfig.font_family(preamble[:directives])
-        family ? result.with_font_family(family) : result
+        result = result.with_font_family(family) if family
+        variables = ThemeConfig.theme_variables(preamble[:directives])
+        variables.empty? ? result : result.with_theme_variables(variables)
       end
 
       def adapted_diagram(type, preamble, frontmatter, source, logger)
