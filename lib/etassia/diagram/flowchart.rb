@@ -22,6 +22,11 @@ module Etassia
       # :parallelogram_alt, :trapezoid, :trapezoid_alt, :double_circle
       attribute :shape, :string
 
+      # Optional link from a Mermaid click statement
+      attribute :link_href, :string
+      attribute :link_tooltip, :string
+      attribute :link_target, :string
+
       # Optional classes/styles
       attribute :classes, :string
       attribute :fill, :string

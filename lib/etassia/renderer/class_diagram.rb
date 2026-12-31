@@ -92,7 +92,9 @@ module Etassia
       def render_scene_node(node, svg)
         group = Svg::Group.new.tap { |item| item.id = "class-#{node.id}" }
         group.children.concat(scene_node_parts(node))
-        svg << group
+        svg << wrap_link(group, href: node.link_href,
+                                title: node.link_tooltip,
+                                target: node.link_target)
       end
 
       def scene_node_parts(node)
@@ -344,7 +346,9 @@ module Etassia
         metadata = node[:metadata] || {}
         group = legacy_class_group(node[:id], geometry)
         render_class_content(node, metadata, group)
-        svg << group
+        svg << wrap_link(group, href: metadata[:link_href],
+                                title: metadata[:link_tooltip],
+                                target: metadata[:link_target])
       end
 
       def class_geometry(node)

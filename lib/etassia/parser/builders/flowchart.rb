@@ -6,6 +6,7 @@ require_relative "../../diagram/flowchart"
 require_relative "../metadata_yaml"
 require_relative "../mermaid_shapes"
 require_relative "../../diagram/containment"
+require_relative "../../link_metadata"
 
 module Etassia
   module Parser
@@ -444,6 +445,7 @@ module Etassia
           direction_keyword: :process_direction_statement,
           style_keyword: :process_style_statement,
           link_style_keyword: :process_link_style_statement,
+          click_keyword: :process_click_statement,
         }.freeze
         private_constant :STATEMENT_HANDLERS
 
@@ -497,6 +499,17 @@ module Etassia
           process_link_style(diagram, stmt)
         end
         private :process_link_style_statement
+
+        def process_click_statement(diagram, stmt, _context, _parents)
+          link = LinkMetadata.parse_action(stmt[:click_action])
+          return unless link
+
+          node = diagram.find_node(stmt[:click_target].to_s)
+          return unless node
+
+          node.link_href, node.link_tooltip, node.link_target = link
+        end
+        private :process_click_statement
 
         def process_standalone_node(diagram, stmt, parent, context)
           node_data = {

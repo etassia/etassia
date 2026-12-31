@@ -67,6 +67,18 @@ module Etassia
 
       protected
 
+      # Wraps a rendered element in an SVG anchor when Mermaid link metadata
+      # names an href. `_self` is the default and is not written; `_blank`
+      # opens in a new context and gets the matching rel.
+      def wrap_link(child, href:, title: nil, target: nil)
+        return child if href.nil? || href.empty?
+
+        target = nil if target == "_self"
+        attributes = { href: href, title: title, target: target }
+        attributes[:rel] = "noopener" if target == "_blank"
+        Svg::Anchor.new(**attributes).tap { |anchor| anchor << child }
+      end
+
       # Creates an SVG document from final Scene canvas dimensions.
       #
       # Scene coordinates already include their framing. The renderer must not

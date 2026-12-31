@@ -57,6 +57,7 @@ module Etassia
       end
       SemanticEntity = Struct.new(
         :id, :name, :stereotype, :attributes, :class_methods,
+        :link_href, :link_tooltip, :link_target,
         keyword_init: true
       )
       SemanticRelationship = Struct.new(
@@ -116,6 +117,9 @@ module Etassia
         attribute :attributes, Label, collection: true, default: -> { [] }
         attribute :method_rows, Label, collection: true, default: -> { [] }
         attribute :separators, Separator, collection: true, default: -> { [] }
+        attribute :link_href, :string
+        attribute :link_tooltip, :string
+        attribute :link_target, :string
       end
 
       class Edge < Lutaml::Model::Serializable
@@ -305,6 +309,9 @@ module Etassia
         SemanticEntity.new(
           id: fields.fetch("original_identifier", node.id),
           name: node.label, stereotype: fields["stereotype"],
+          link_href: fields["link_href"],
+          link_tooltip: fields["link_tooltip"],
+          link_target: fields["link_target"],
           **entity_members(node, children)
         )
       end
@@ -447,7 +454,10 @@ module Etassia
         {
           name: entity.name, stereotype: entity.stereotype,
           attributes: entity.attributes.map { |item| attribute_to_hash(item) },
-          methods: entity.class_methods.map { |item| method_to_hash(item) }
+          methods: entity.class_methods.map { |item| method_to_hash(item) },
+          link_href: entity.link_href,
+          link_tooltip: entity.link_tooltip,
+          link_target: entity.link_target
         }
       end
 
@@ -623,13 +633,12 @@ module Etassia
 
       def typed_node(node)
         dimensions = box_values(node)
-        rows = node_rows(
-          *dimensions.first(3), node[:id], node[:metadata] || {}
-        )
-        build_typed_node(node[:id], dimensions, rows)
+        metadata = node[:metadata] || {}
+        rows = node_rows(*dimensions.first(3), node[:id], metadata)
+        build_typed_node(node[:id], dimensions, rows, metadata)
       end
 
-      def build_typed_node(id, dimensions, rows)
+      def build_typed_node(id, dimensions, rows, metadata = {})
         x_coord, y_coord, width, height = dimensions
         Node.new(
           id: id, x: x_coord, y: y_coord,
@@ -637,8 +646,17 @@ module Etassia
           labels: node_labels(rows),
           name: rows[:name], stereotype: rows[:stereotype],
           attributes: rows[:attributes], method_rows: rows[:methods],
-          separators: typed_separators(x_coord, width, rows[:separator_ys])
+          separators: typed_separators(x_coord, width, rows[:separator_ys]),
+          **typed_node_links(metadata)
         )
+      end
+
+      def typed_node_links(metadata)
+        {
+          link_href: metadata[:link_href],
+          link_tooltip: metadata[:link_tooltip],
+          link_target: metadata[:link_target],
+        }
       end
 
       def node_labels(rows)
