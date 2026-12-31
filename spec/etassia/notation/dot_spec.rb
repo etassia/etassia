@@ -25,6 +25,11 @@ RSpec.describe Etassia::Notation::Dot do
     DOT
   end
 
+  let(:html_dot) do
+    "digraph G {\n  A [label=<Hello <B>World</B>>];\n  " \
+      "\"B node\":p1 -> A;\n}\n"
+  end
+
   it "claims digraph sources with a body" do
     expect([described_class.claims?(source),
             described_class.claims?("graph TD\n  A --> B")]).to eq([true,
@@ -43,6 +48,10 @@ RSpec.describe Etassia::Notation::Dot do
 
   it "supports undirected edges, comments and quoted node ids" do
     expect(Etassia.render(undirected)).to include("<svg", "first node")
+  end
+
+  it "supports HTML-like labels and node ports" do
+    expect(Etassia.render(html_dot)).to include("<svg", "Hello World", "B node")
   end
 
   it "rejects unsupported subgraphs" do
