@@ -35,6 +35,11 @@ module Etassia
       end
 
       def parse(source)
+        unless claims?(source)
+          raise Engine::DiagramTypeError,
+                "Unable to detect diagram type from source. " \
+                "Source must start with a digraph or graph header."
+        end
         Mermaid.parse(Translator.new(source).translate)
       end
 

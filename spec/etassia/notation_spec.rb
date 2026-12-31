@@ -51,14 +51,17 @@ RSpec.describe Etassia::Notation do
       expect(described_class.for_extension(".a_1-2")).to equal(odd)
     end
 
+    # rubocop:disable RSpec/ExampleLength
     it "adds notations after the built-in one, in registration order" do
       described_class.register(fake)
       described_class.register(other)
 
-      expect(described_class.ids.map(&:to_s)).to eq(%w[mermaid plantuml_salt
+      expect(described_class.ids.map(&:to_s)).to eq(%w[dot mermaid
+                                                       plantuml_salt
                                                        plantuml_data dim
                                                        fake other])
     end
+    # rubocop:enable RSpec/ExampleLength
 
     {
       "an id that is not a Symbol" =>
@@ -331,11 +334,11 @@ RSpec.describe Etassia::Notation do
 
       it "records no id" do
         expect(described_class.ids.map(&:to_s))
-          .to eq(%w[mermaid plantuml_salt plantuml_data dim])
+          .to eq(%w[dot mermaid plantuml_salt plantuml_data dim])
       end
 
       it "records no extension" do
-        expect(described_class.extensions).to eq(%w[.mmd .salt .dim])
+        expect(described_class.extensions).to eq(%w[.dot .gv .mmd .salt .dim])
       end
     end
 
@@ -392,7 +395,7 @@ RSpec.describe Etassia::Notation do
     it "names the given id and every valid one, sorted" do
       described_class.register(other)
 
-      message = "Unknown notation: nope. Valid notations: dim, fake, " \
+      message = "Unknown notation: nope. Valid notations: dim, dot, fake, " \
                 "mermaid, other, plantuml_data, plantuml_salt"
       expect { described_class.fetch(:nope) }
         .to raise_error(pipeline_error, message)
