@@ -1,0 +1,4 @@
+cop: Metrics/CyclomaticComplexity
+rows:
+- file: lib/etassia/notation/dot.rb
+  count: 7

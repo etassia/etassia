@@ -1,0 +1,6 @@
+cop: RSpec/DescribeClass
+rows:
+- file: spec/etassia/determinism_env_spec.rb
+  count: 1
+- file: spec/etassia/plantuml_python_preprocessor_spec.rb
+  count: 1

@@ -1,0 +1,4 @@
+cop: Style/RescueModifier
+rows:
+- file: scripts/github_action_render.rb
+  count: 1
