@@ -162,8 +162,8 @@ artifacts and cases mmdc rejects are excluded from the denominator.
 
 |Radar Chart
 |`radar`
-|14/22
-|63.6%
+|22/22
+|100.0%
 
 |Requirement Diagram
 |`requirementDiagram`
