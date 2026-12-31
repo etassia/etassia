@@ -24,7 +24,14 @@ module Etassia
         validate_format!
 
         NotationLoader.load_all(options[:require])
-        write_output(render_source(read_input))
+        source = read_input
+        output = if options[:dump_dim]
+                   DimExport.from_source(source, path: path_hint,
+                                                 notation: options[:notation])
+                 else
+                   render_source(source)
+                 end
+        write_output(output)
       end
 
       private

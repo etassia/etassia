@@ -1,4 +1,6 @@
 cop: Metrics/PerceivedComplexity
 rows:
+- file: lib/etassia/dim_export.rb
+  count: 1
 - file: lib/etassia/notation/dot.rb
   count: 7

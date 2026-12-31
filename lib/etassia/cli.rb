@@ -59,6 +59,10 @@ module Etassia
                   repeatable: true,
                   desc: "Load a notation file before rendering " \
                         "(repeatable, like ruby -r)"
+    method_option :dump_dim,
+                  type: :boolean,
+                  default: false,
+                  desc: "Emit the parsed diagram as canonical DIM 0.1 JSON"
     def render(file = "-")
       require_relative "commands/render"
       Commands::RenderCommand.new(file, options).run
