@@ -50,8 +50,6 @@ module Etassia
         ELEMENT_FIELDS = {
           id: :id=,
           label: :label=,
-          description: :description=,
-          technology: :technology=,
           sprite: :sprite=,
           link: :link=,
           tags: :tags=,
@@ -232,7 +230,20 @@ module Etassia
           Diagram::C4Element.new.tap do |element|
             element.element_type = type_name(stmt[:element_type])
             assign_fields(element, stmt, ELEMENT_FIELDS)
+            assign_element_params(element, stmt)
             element.external = element.element_type&.end_with?("_Ext") || false
+          end
+        end
+
+        def assign_element_params(element, stmt)
+          first = stmt[:element_arg1] && extract_text(stmt[:element_arg1])
+          second = stmt[:element_arg2] && extract_text(stmt[:element_arg2])
+          if element.container? || element.component?
+            element.technology = first
+            element.description = second
+          else
+            element.description = first
+            element.technology = second
           end
         end
 

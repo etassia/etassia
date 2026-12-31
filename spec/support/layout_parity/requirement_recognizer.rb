@@ -27,14 +27,20 @@ module SpecSupport
       private
 
       def identify(extractor, group)
-        id = group["id"]
-        if id.match?(ETASSIA_REQUIREMENT)
-          return [:requirement, id[ETASSIA_REQUIREMENT, 1]]
-        end
-        return [:element, id[ETASSIA_ELEMENT, 1]] if id.match?(ETASSIA_ELEMENT)
+        id = stripped_id(group)
+        requirement = id[ETASSIA_REQUIREMENT, 1]
+        return [:requirement, requirement] if requirement
+
+        element = id[ETASSIA_ELEMENT, 1]
+        return [:element, element] if element
         return unless group["class"].to_s.split.include?("node")
 
         reference_kind(extractor.label(group), id)
+      end
+
+      def stripped_id(group)
+        root_id = group.document.root["id"].to_s
+        group["id"].delete_prefix("#{root_id}-")
       end
 
       def reference_kind(label, id)

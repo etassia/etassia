@@ -18,19 +18,29 @@ module SpecSupport
       end
 
       def elements(extractor, doc)
-        doc.xpath("//g[@id]").filter_map do |g|
-          kind, key = identify(g)
-          next unless kind
-
-          box = extractor.bbox(g, exclude: LABEL_CLASSES)
-          next unless box
-
-          Element.new(kind: kind, key: key, bbox: box,
-                      label: extractor.label(g))
-        end
+        doc.xpath("//g[@id]").filter_map { |g| element(extractor, g) }
+          .uniq { |element| [element.kind, element.key] }
       end
 
       private
+
+      def element(extractor, group)
+        kind, key = identify(group)
+        return unless kind
+
+        box = extractor.bbox(group, exclude: LABEL_CLASSES)
+        return unless box
+
+        label = extractor.label(group)
+        key = cluster_key(key, label) if kind == :cluster
+        Element.new(kind: kind, key: key.to_s.gsub("\\n", "").strip,
+                    bbox: box, label: label)
+      end
+
+      def cluster_key(key, label)
+        normalized = label.to_s.gsub(/\s+/, " ").strip
+        normalized.empty? ? key : normalized
+      end
 
       def identify(group)
         id = group["id"]

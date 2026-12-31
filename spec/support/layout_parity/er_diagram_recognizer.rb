@@ -28,7 +28,9 @@ module SpecSupport
 
       def key_for(group)
         id = group["id"]
-        if reference_node?(group)
+        unless group.document.root["id"].to_s.empty?
+          return unless reference_node?(group)
+
           return reference_id(group)[REFERENCE_NODE, 1]
         end
 

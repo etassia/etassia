@@ -151,9 +151,9 @@ module Etassia
             space? >> comma >> space? >>
             param_value.as(:label) >>
             (space? >> comma >> space? >>
-             param_value.as(:description)).maybe >>
+             param_value.as(:element_arg1)).maybe >>
             (space? >> comma >> space? >>
-             param_value.as(:technology)).maybe >>
+             param_value.as(:element_arg2)).maybe >>
             element_attributes.maybe
         end
 

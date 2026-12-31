@@ -50,12 +50,16 @@ module SpecSupport
       def reference_state(group, id, region_keys)
         classes = group["class"].to_s.split
         if classes.include?("statediagram-cluster")
-          key = region_keys.fetch(group["id"], id)
+          key = region_keys.fetch(group["id"]) { state_key(id) }
           return [:composite, key, :id]
         end
 
         key = id[REFERENCE_STATE, 1]
         [:state, key, :id] if key && classes.include?("node")
+      end
+
+      def state_key(id)
+        id[/\Astate-(.+)-\d+\z/, 1] || id.delete_prefix("state-")
       end
 
       def etassia_state(group)
@@ -69,7 +73,8 @@ module SpecSupport
 
       def reference_region_keys(groups)
         regions = groups.select do |group|
-          group["class"].to_s.split.include?("statediagram-cluster-alt")
+          group["class"].to_s.split.include?("statediagram-cluster-alt") &&
+            group["data-id"].to_s.empty?
         end
         regions.each_with_index.to_h do |group, index|
           [group["id"], "concurrent-region-#{index + 1}"]

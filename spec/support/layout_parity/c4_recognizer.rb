@@ -19,7 +19,8 @@ module SpecSupport
           group = rect.ancestors("g").first
           next unless group
 
-          label = group.xpath(".//text").first&.text
+          label = group.xpath(".//text").map { |t| t.text.to_s.strip }
+            .find { |t| !t.empty? }
           labeled_element(extractor, rect, label, :c4_boundary)
         end
       end
