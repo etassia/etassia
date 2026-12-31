@@ -1,5 +1,7 @@
 cop: Layout/LineLength
 rows:
+- file: lib/etassia/dim_export.rb
+  count: 3
 - file: lib/etassia/mcp_server.rb
   count: 7
 - file: lib/etassia/notation/dot.rb
@@ -10,6 +12,8 @@ rows:
   count: 5
 - file: spec/etassia/determinism_env_spec.rb
   count: 1
+- file: spec/etassia/dim_export_spec.rb
+  count: 2
 - file: spec/etassia/github_action_render_spec.rb
   count: 3
 - file: spec/etassia/link_anchors_spec.rb

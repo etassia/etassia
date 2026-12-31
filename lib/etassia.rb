@@ -26,6 +26,7 @@ module Etassia
   # @see Runtime for the optional Rust runtime (ETASSIA_RUNTIME)
   def self.render(source, options = {}) = Runtime.or_ruby(source, options)
   autoload :Dim, "etassia/dim"
+  autoload :DimExport, "etassia/dim_export"
   autoload :VersionTriple, "etassia/version_triple"
 
   # The DIM SPEC §4 version triple for the Ruby reference runtime.
