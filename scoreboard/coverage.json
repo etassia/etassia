@@ -222,17 +222,17 @@
       "type": "class_diagram",
       "carried": true,
       "corpus_cases": 39,
-      "oracle_valid": 37,
+      "oracle_valid": 39,
       "corpus_passing": 37,
-      "status": "37/37 oracle-valid cases pass; 2/39 cases are rejected by the pinned oracle"
+      "status": "37/39 oracle-valid cases pass; 0/39 cases are rejected by the pinned oracle"
     },
     {
       "type": "sequence_diagram",
       "carried": true,
       "corpus_cases": 95,
-      "oracle_valid": 93,
-      "corpus_passing": 93,
-      "status": "93/93 oracle-valid cases pass; 2/95 cases are rejected by the pinned oracle"
+      "oracle_valid": 95,
+      "corpus_passing": 95,
+      "status": "95/95 oracle-valid cases pass; 0/95 cases are rejected by the pinned oracle"
     },
     {
       "type": "activity_diagram",
