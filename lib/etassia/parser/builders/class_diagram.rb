@@ -2,6 +2,7 @@
 
 require_relative "capture_string"
 require_relative "../../diagram/class_diagram"
+require_relative "../../link_metadata"
 
 module Etassia
   module Parser
@@ -119,6 +120,7 @@ module Etassia
           @statement_count = 0
           @created_in = {}
           process_tree(tree)
+          apply_source_links(source)
           @diagram
         end
 
@@ -189,6 +191,26 @@ module Etassia
         # Link, callback, click, styling, accessibility text and notes parse
         # but carry nothing the model keeps (yet).
         def ignore_statement(_stmt); end
+
+        def apply_source_links(source)
+          source.to_s.each_line do |line|
+            text = line.strip
+            next if text.empty? || text.start_with?("%%")
+
+            apply_source_link(text)
+          end
+        end
+
+        def apply_source_link(text)
+          match = /\A(link|click)\s+(\S+)\s+(.+)\z/.match(text)
+          return unless match
+
+          link = LinkMetadata.parse_action(match[3])
+          entity = @diagram.find_entity(match[2].delete("`"))
+          return unless link && entity
+
+          entity.link_href, entity.link_tooltip, entity.link_target = link
+        end
 
         def process_standalone_class(stmt)
           entity = ensure_entity_exists(class_id_text(stmt[:class_id]))

@@ -95,18 +95,6 @@ module Etassia
         protected :element_attributes
       end
 
-      protected
-
-      # The complete markup for one element.
-      #
-      # @return [String] XML string
-      def element_markup
-        tag = self.class.name.split("::").last.downcase
-        attrs = build_attributes
-
-        "<#{tag}#{attrs}/>"
-      end
-
       # The markup a parent indents, one entry per structural unit.
       #
       # Separate from #to_xml because a parent may not indent every line of a
@@ -118,6 +106,18 @@ module Etassia
       #   markup
       def xml_lines
         [element_markup, *sibling_markup]
+      end
+
+      protected
+
+      # The complete markup for one element.
+      #
+      # @return [String] XML string
+      def element_markup
+        tag = self.class.name.split("::").last.downcase
+        attrs = build_attributes
+
+        "<#{tag}#{attrs}/>"
       end
 
       # Hook for subclasses to draw sibling shapes alongside this element.

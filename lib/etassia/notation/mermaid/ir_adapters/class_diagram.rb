@@ -59,7 +59,10 @@ module Etassia
             fields = semantic_nodes(
               id,
               [["original_identifier", entity.id],
-               ["stereotype", entity.stereotype]],
+               ["stereotype", entity.stereotype],
+               ["link_href", entity.link_href],
+               ["link_tooltip", entity.link_tooltip],
+               ["link_target", entity.link_target]],
               occupied,
             )
             members = member_records(entity, id, occupied)

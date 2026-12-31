@@ -32,8 +32,6 @@ module Etassia
 
       alias << add_child
 
-      protected
-
       # The open tag, each child's entries indented one level, then the close
       # tag.
       #

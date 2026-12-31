@@ -177,6 +177,9 @@ module Etassia
       class Node < Lutaml::Model::Serializable
         attribute :fill, :string
         attribute :stroke, :string
+        attribute :href, :string
+        attribute :tooltip, :string
+        attribute :target, :string
         attribute :id, :string
         attribute :x, :float
         attribute :y, :float
@@ -382,9 +385,18 @@ module Etassia
         { id: node[:id], **bounds, shape: shape, shape_kind: kind,
           fill: node.dig(:metadata, :fill),
           stroke: node.dig(:metadata, :stroke),
+          **link_attributes(node),
           labels: typed_node_labels(node, bounds, is_cluster),
           **shape_geometry(kind, bounds), **painted_box(bounds, is_cluster),
           cluster: is_cluster, container: node.key?(:children) }
+      end
+
+      def link_attributes(node)
+        {
+          href: node.dig(:metadata, :href),
+          tooltip: node.dig(:metadata, :tooltip),
+          target: node.dig(:metadata, :target),
+        }
       end
 
       def shape_geometry(kind, bounds)
@@ -1084,16 +1096,30 @@ module Etassia
         { id: semantic_value(semantics, "source_identifier") || node.id,
           width: dims[:width], height: dims[:height],
           labels: [transformed_node_label(node, dims)],
-          metadata: { shape: shape,
-                      classes: semantic_value(semantics, "style_reference"),
-                      subgraph_collision: collision,
-                      **node_paints(semantics) } }
+          metadata: node_metadata(semantics, shape, collision) }
+      end
+
+      def node_metadata(semantics, shape, collision)
+        link_metadata(semantics).merge(
+          shape: shape,
+          classes: semantic_value(semantics, "style_reference"),
+          subgraph_collision: collision,
+          **node_paints(semantics),
+        )
       end
 
       def node_paints(semantics)
         %w[fill stroke].to_h do |role|
           [role.to_sym, semantic_value(semantics, role)]
         end
+      end
+
+      def link_metadata(semantics)
+        {
+          href: semantic_value(semantics, "link_href"),
+          tooltip: semantic_value(semantics, "link_tooltip"),
+          target: semantic_value(semantics, "link_target"),
+        }
       end
 
       def transformed_node_label(node, dims)

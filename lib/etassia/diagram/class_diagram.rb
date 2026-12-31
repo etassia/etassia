@@ -161,6 +161,11 @@ module Etassia
       # Optional stereotype (e.g., 'interface', 'abstract', 'enum')
       attribute :stereotype, :string
 
+      # Optional link from a Mermaid link/click statement
+      attribute :link_href, :string
+      attribute :link_tooltip, :string
+      attribute :link_target, :string
+
       # Collection of class attributes
       attribute :attributes, ClassAttribute, collection: true,
                                              default: -> { [] }

@@ -113,7 +113,8 @@ module Etassia
         group = Svg::Group.new.tap { |item| item.id = "node-#{node.id}" }
         group.children << painted_node_shape(node)
         append_node_label(group, node)
-        svg << group
+        svg << wrap_link(group, href: node.href, title: node.tooltip,
+                                target: node.target)
       end
 
       def append_node_label(group, node)

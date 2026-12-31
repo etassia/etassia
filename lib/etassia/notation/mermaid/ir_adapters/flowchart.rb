@@ -58,7 +58,10 @@ module Etassia
             semantics = [["source_identifier", node.id],
                          ["shape", node.shape],
                          ["style_reference", node.classes],
-                         ["fill", node.fill], ["stroke", node.stroke]]
+                         ["fill", node.fill], ["stroke", node.stroke],
+                         ["link_href", node.link_href],
+                         ["link_tooltip", node.link_tooltip],
+                         ["link_target", node.link_target]]
             semantics << ["subgraph_collision", "true"] if subgraph_collision
             [entity, *semantic_nodes(id, semantics, occupied)]
           end
