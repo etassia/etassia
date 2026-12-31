@@ -6744,6 +6744,10 @@
     "status": "conformant"
   },
   {
+    "case": "unknown/yari-ea799bdc.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "unknown/yari2-dc83acff.mmd",
     "status": "conformant"
   },

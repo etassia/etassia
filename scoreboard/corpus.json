@@ -10287,9 +10287,7 @@
   {
     "case": "unknown/yari-ea799bdc.mmd",
     "verdict": "valid",
-    "pass": false,
-    "stage": "parse",
-    "exception_class": "Etassia::Parser::ParseError"
+    "pass": true
   },
   {
     "case": "unknown/yari2-2207c6f1.mmd",
