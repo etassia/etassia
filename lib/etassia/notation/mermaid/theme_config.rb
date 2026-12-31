@@ -52,6 +52,12 @@ module Etassia
           nil
         end
 
+        def named(name)
+          return nil if name.nil?
+
+          THEMES[name.to_s.downcase]
+        end
+
         def theme_variables(directives)
           Array(directives).reverse_each do |directive|
             values = variables_of(directive)

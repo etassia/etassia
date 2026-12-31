@@ -298,11 +298,12 @@ module Etassia
         reject_degenerate_preamble(type, preamble[:degenerate])
         diagram = adapted_diagram(type, preamble, frontmatter, source, logger)
         layout = layout_engine(frontmatter, preamble[:body])
-        attach_theme(parsed(type, diagram, layout), preamble)
+        attach_theme(parsed(type, diagram, layout), preamble, frontmatter)
       end
 
-      def attach_theme(result, preamble)
-        theme = ThemeConfig.theme(preamble[:directives])
+      def attach_theme(result, preamble, frontmatter = nil)
+        theme = ThemeConfig.theme(preamble[:directives]) ||
+          ThemeConfig.named(frontmatter&.config_theme)
         result = result.with_theme(theme) if theme
         family = ThemeConfig.font_family(preamble[:directives])
         result = result.with_font_family(family) if family
