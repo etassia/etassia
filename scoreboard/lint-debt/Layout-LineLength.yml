@@ -1,0 +1,14 @@
+cop: Layout/LineLength
+rows:
+- file: lib/etassia/mcp_server.rb
+  count: 7
+- file: lib/etassia/notation/dot.rb
+  count: 7
+- file: scripts/github_action_render.rb
+  count: 2
+- file: spec/etassia/determinism_env_spec.rb
+  count: 1
+- file: spec/etassia/github_action_render_spec.rb
+  count: 3
+- file: spec/etassia/mcp_server_spec.rb
+  count: 5
