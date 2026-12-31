@@ -25,8 +25,39 @@ Include the affected version or commit, source input, runtime/binding,
 observed behavior and expected behavior. Maintainers will acknowledge the
 report and coordinate a fix and disclosure through the repository advisory.
 
-## Hardening follow-ups
+## Threat model
 
-Resource-limit APIs, structured diagnostics and additional fuzz targets are
-tracked in the issue tracker. Trusted publishing is used for RubyGems; PyPI
-provenance is tracked separately.
+The untrusted input is the diagram source (including frontmatter, init
+directives, PlantUML includes and DIM documents). The renderer must remain a
+pure function of that input and the version triple:
+
+- **No code execution**: Mermaid `%%{...}%%` directives, PlantUML `!python`
+  and `!{...}` preprocessor expressions, and `!include` directives are
+  handled without evaluating user code; unsupported preprocessors are refused
+  with a clear diagnostic.
+- **No network or subprocess I/O**: the Ruby and Rust renderers do not invoke
+  Graphviz, PlantUML, Mermaid CLI, shells or HTTP clients.
+- **Bounded resources**: frontmatter YAML loading bounds nesting (256),
+  alias walks (512), value counts (10,000) and numeric literal length (1,000);
+  `Engine` converts stack and allocation exhaustion into a `PipelineError`;
+  parser/emitter limits and structured diagnostics are tracked in etassia#549
+  and etassia-rs#92.
+- **Static output**: SVG is emitted directly as XML; click callbacks are
+  never executed and only href anchors are written. PlantUML link rewriting
+  escapes attribute and label text.
+
+## Supply chain
+
+- Grammar artifacts are compiled ahead of time and checksummed.
+- Release workflows use OIDC trusted publishing (RubyGems and PyPI) with no
+  long-lived registry tokens; platform wheels vendor the engine built from
+  the pinned etassia-rs commit.
+- Fuzz coverage: scheduled differential (Ruby vs mermaid-js) and native parity
+  (Rust vs Ruby) harnesses run in `.github/workflows/fuzz.yml`; the C ABI and
+  wasm parsers are exercised by the deterministic corpus parity suites.
+
+## CVE response
+
+Report privately via GitHub security advisories. Maintainers triage within
+five business days, publish a patched release via the repository release
+workflows, and coordinate disclosure and credit through the advisory.
