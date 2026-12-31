@@ -54,6 +54,12 @@ RSpec.describe Etassia::Notation::Dot do
     expect(Etassia.render(html_dot)).to include("<svg", "Hello World", "B node")
   end
 
+  it "accepts a rank=same block statement" do
+    dot = "digraph G {\n  { rank=same; A; B; }\n  A -> B;\n}\n"
+
+    expect(Etassia.render(dot)).to include("<svg", "A", "B")
+  end
+
   it "rejects unsupported subgraphs" do
     expect { Etassia.render("digraph G { subgraph S { A -> B } }") }
       .to raise_error(Etassia::Parser::ParseError)
