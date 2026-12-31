@@ -59,5 +59,22 @@ RSpec.describe "Branch coverage closures for engine, runtime and frontmatter" do
     expect(Etassia::Notation::Dot::Translator.new(dot).translate)
       .to include("flowchart TD")
   end
+
+  it "covers runtime empty mode, nil verbose, invalid theme and strict decline" do
+    old = ENV.fetch("ETASSIA_RUNTIME", nil)
+    ENV["ETASSIA_RUNTIME"] = ""
+    expect(Etassia::Runtime.mode).to eq("auto")
+    ENV.delete("ETASSIA_RUNTIME")
+    expect(Etassia::Runtime.mode).to eq("auto")
+    ENV["ETASSIA_RUNTIME"] = "auto"
+    expect(Etassia::Runtime.render(plain, { verbose: nil })).to be_nil
+    expect(Etassia::Runtime.render(plain, { theme: 123 })).to be_nil
+    Etassia::Runtime.reset!
+    ENV["ETASSIA_RUNTIME"] = "rust"
+    expect { Etassia::Runtime.render(plain, {}) }
+      .to raise_error(Etassia::Engine::PipelineError)
+  ensure
+    ENV["ETASSIA_RUNTIME"] = old
+  end
 end
 # rubocop:enable Layout/LineLength, Metrics, RSpec/DescribeClass, RSpec/ExampleLength, RSpec/MultipleExpectations

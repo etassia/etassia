@@ -3,7 +3,7 @@ rows:
 - file: spec/etassia/cli_notation_spec.rb
   count: 1
 - file: spec/etassia/coverage_branch_closures_spec.rb
-  count: 2
+  count: 3
 - file: spec/etassia/determinism_env_spec.rb
   count: 1
 - file: spec/etassia/github_action_render_spec.rb
