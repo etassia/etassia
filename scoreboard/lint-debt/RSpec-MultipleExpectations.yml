@@ -1,5 +1,7 @@
 cop: RSpec/MultipleExpectations
 rows:
+- file: spec/etassia/coverage_branch_closures_spec.rb
+  count: 3
 - file: spec/etassia/github_action_render_spec.rb
   count: 1
 - file: spec/etassia/mcp_server_spec.rb
