@@ -22,6 +22,22 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+## [0.1.4] - 2027-01-01
+
+### Added
+
+- Mermaid init directives: `theme` (including Mermaid 13 aliases), `fontFamily`,
+  `themeVariables` color overrides, and frontmatter `config.theme`.
+- Graphviz DOT notation: common digraph/graph subset including HTML-like labels,
+  node ports, `rank=same` blocks and simple subgraph flattening.
+- `etassia-mcp` stdio server and GitHub Action render/verify script.
+- DIM conformance examples for JSON Schema, UML class, EXPRESS and C4 views.
+
+### Fixed
+
+- PlantUML Python preprocessor constructs (`!python` / `!{...}`) now raise a
+  clear pipeline error.
+
 ## [0.1.3] - 2026-12-31
 
 ### Added
