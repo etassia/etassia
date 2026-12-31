@@ -99,14 +99,16 @@ RSpec.describe Etassia::Cli do
       expect([status, err]).to match([1, /Unable to detect diagram type/])
     end
 
+    # rubocop:disable RSpec/ExampleLength
     it "reports an unknown notation and exits 1" do
       _, err, status = run_cli("render", "--notation", "nope", write("a.mmd"))
-
       expect([status, err]).to eq(
         [1, "Error: Unknown notation: nope. " \
-            "Valid notations: dim, mermaid, plantuml_data, plantuml_salt\n"],
+            "Valid notations: dim, dot, mermaid, plantuml_data, " \
+            "plantuml_salt\n"],
       )
     end
+    # rubocop:enable RSpec/ExampleLength
 
     it "reports a --require that cannot load and exits 1" do
       _, err, status = run_cli("render", "-r", "no_such_notation_file",
@@ -159,8 +161,9 @@ RSpec.describe Etassia::Cli do
       Etassia::Notation.register(fake)
       out, = run_cli("types")
 
-      expect(out).to start_with("Supported diagram types:\n\nmermaid:\n  ")
-        .and end_with("\n\nfake:\n  fake_box\n")
+      expect(out).to start_with(
+        "Supported diagram types:\n\ndot:\n  flowchart\n",
+      ).and end_with("\n\nfake:\n  fake_box\n")
     end
   end
 

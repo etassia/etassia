@@ -3,7 +3,7 @@
 module Etassia
   # Rewrites PlantUML [[url]] text elements into SVG anchors without changing
   # the layout positions the renderer produced.
-  module PlantUmlLinks
+  module LinkAnchors
     TEXT = /<text([^>]*)>([^<]*)<\/text>/
     LINK = /\A\[\[\[?([^\s\[\]]+)(?:\s+([^\[\]]+?))?\]?\]\]\z/
 
