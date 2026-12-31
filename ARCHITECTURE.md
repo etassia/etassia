@@ -708,9 +708,10 @@ entry point that each renderer implements.
 Declared in `etassia.gemspec`:
 
 - **plurimath-parslet (~> 3.0)**: Parslet fork used to build all diagram grammars
-- **lutaml-model (~> 0.8.0)**: Serialization framework for diagram, Scene,
-  theme, and SVG models
-- **elkrb (~> 1.0)**: Flowchart placement when `layout_engine: :elk` is
+- **lutaml (~> 0.12.0)**: Serialization framework for diagram, Scene,
+  theme, and SVG models (the gem formerly named `lutaml-model`; the
+  `Lutaml::Model` namespace is unchanged)
+- **elkrb (~> 2.0, >= 2.0.1)**: Flowchart placement when `layout_engine: :elk` is
   passed; the default layout does not call it
 - **kramdown (~> 2.5)**: Markdown label text
 - **thor**: CLI framework

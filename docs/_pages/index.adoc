@@ -13,6 +13,7 @@ Essential information about Etassia.
 
 * link:../compatibility/[Compatibility] - Mermaid.js corpus pass rates per diagram type
 * link:../comparison/[Comparison] - Etassia vs Mermaid.js vs PlantUML vs Graphviz
+* link:../../competitive-audit/[Competitive Audit] - Measured parity and gap map
 
 Planned: architecture overview, theming, configuration.
 

@@ -1605,7 +1605,7 @@ RSpec.describe ExampleTasks, :aggregate_failures do
         File.join(examples_dir, "broken-theme.yml")
       end
 
-      # lutaml-model loads yeptris lazily since 0.8.162, so the constant
+      # lutaml loads yeptris lazily since 0.8.162, so the constant
       # exists only once a YAML parse has gone through it.
       let(:types) do
         [Lutaml::Model::InvalidFormatError,
@@ -1626,7 +1626,7 @@ RSpec.describe ExampleTasks, :aggregate_failures do
               "theme: #{broken_theme}\n")
 
         # Either class: which one `Theme.load` raises depends on the process's
-        # lutaml-model YAML backend, and requiring `svg_conform` (as
+        # lutaml YAML backend, and requiring `svg_conform` (as
         # svg_conformance_spec does) switches it to :standard_yaml globally.
         # The property is that the load error escapes validate_examples.
         types

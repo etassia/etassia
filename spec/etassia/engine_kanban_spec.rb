@@ -35,7 +35,7 @@ RSpec.describe Etassia::Engine do
 
   context "with identical bare cards in one column" do
     # The parser spec pins that three lines survive as three KanbanCards, but
-    # those three are value-equal under lutaml-model, so any later `uniq`,
+    # those three are value-equal under lutaml, so any later `uniq`,
     # `Set` or `Hash` key between the model and the SVG would collapse them
     # with no parser-level assertion able to notice. This asserts the drawn
     # result instead: three card labels reach the document, and the column

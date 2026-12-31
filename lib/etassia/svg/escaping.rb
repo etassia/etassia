@@ -116,7 +116,7 @@ module Etassia
         attribute(name, value) unless blank?(value)
       end
 
-      # lutaml-model leaves an unset attribute holding an UninitializedClass
+      # lutaml leaves an unset attribute holding an UninitializedClass
       # sentinel rather than nil, and that object returns ITSELF from both
       # to_s and gsub. So it slipped past a nil check and past escaping, and
       # `Text.from_xml("<text>x</text>").to_xml` emitted

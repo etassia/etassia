@@ -22,6 +22,13 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- Rendering in a process whose default external encoding is not UTF-8 (for
+  example under `ruby -EEUC-JP`) no longer raises
+  `Encoding::InvalidByteSequenceError` when lutaml 0.12.60 and later loads
+  its diagnostics profile.
+
 ## [0.1.2] - 2026-12-26
 
 ### Added
