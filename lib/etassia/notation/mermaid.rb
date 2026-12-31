@@ -8,6 +8,7 @@ require_relative "parsed"
 require_relative "mermaid/ir_adapter"
 require_relative "mermaid/git_graph_config"
 require_relative "mermaid/class_diagram_config"
+require_relative "mermaid/theme_config"
 
 module Etassia
   module Notation
@@ -296,8 +297,13 @@ module Etassia
         logger&.debug("Detected diagram type: #{type}")
         reject_degenerate_preamble(type, preamble[:degenerate])
         diagram = adapted_diagram(type, preamble, frontmatter, source, logger)
-        parsed(type, diagram,
-               layout_engine(frontmatter, preamble[:body]))
+        layout = layout_engine(frontmatter, preamble[:body])
+        attach_theme(parsed(type, diagram, layout), preamble)
+      end
+
+      def attach_theme(result, preamble)
+        theme = ThemeConfig.theme(preamble[:directives])
+        theme ? result.with_theme(theme) : result
       end
 
       def adapted_diagram(type, preamble, frontmatter, source, logger)

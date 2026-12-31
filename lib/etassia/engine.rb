@@ -59,6 +59,7 @@ module Etassia
                    notation: nil)
       @verbose = verbose
       @notation_id = registered_id(notation)
+      @explicit_theme = !theme.nil?
       @theme = load_theme(theme)
       @today = today
       @logger = logger || default_logger
@@ -118,9 +119,9 @@ module Etassia
 
     def render_pipeline(source, options)
       @verbose = options[:verbose] if options.key?(:verbose)
-      theme, today, layout_engine = render_settings(options)
       log "Starting render pipeline..."
       parsed = parse_source(resolve_notation(source, options), source, options)
+      theme, today, layout_engine = render_settings(options, parsed)
       layout_result = layout_diagram(
         parsed, options, today, theme, layout_engine
       )
@@ -154,13 +155,21 @@ module Etassia
         source_layout: true }
     end
 
-    def render_settings(options)
-      theme = options[:theme] ? load_theme(options[:theme]) : @theme
+    def render_settings(options, parsed = nil)
+      theme = theme_for(options, parsed)
       today = options.key?(:today) ? options[:today] : @today
       layout_engine = checked_layout_engine(
         options.fetch(:layout_engine, :grid),
       )
       [theme, today, layout_engine]
+    end
+
+    def theme_for(options, parsed)
+      return load_theme(options[:theme]) if options[:theme]
+      return @theme if @explicit_theme
+      return load_theme(parsed.theme) if parsed&.theme
+
+      @theme
     end
 
     def resolve_notation(source, options)
