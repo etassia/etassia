@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+require "spec_helper"
+
+RSpec.describe Etassia::Notation::Mermaid::ThemeConfig do
+  let(:source) do
+    "%%{init: {'theme': 'dark'}}%%\nflowchart TD\n  A[Start] --> B[End]\n"
+  end
+  let(:plain) { "flowchart TD\n  A[Start] --> B[End]\n" }
+  let(:dark) { "%%{init: {'theme': 'dark'}}%%" }
+  let(:base) { "%%{init: {'theme': 'base'}}%%" }
+
+  it "reads the theme from an init directive" do
+    expect(described_class.theme([dark])).to eq("dark")
+  end
+
+  it "maps base to the default palette" do
+    expect(described_class.theme([base])).to eq("default")
+  end
+
+  it "applies a built-in theme from an init directive" do
+    expect(Etassia::Engine.new.render(source)).to include("#2d2d30")
+  end
+
+  it "lets an explicit render option override the directive" do
+    expect(Etassia::Engine.new.render(source, theme: "default"))
+      .not_to include("#2d2d30")
+  end
+
+  it "renders the base directive like the default palette" do
+    base = source.sub("'dark'", "'base'")
+
+    expect(Etassia::Engine.new.render(base)).to eq(Etassia::Engine.new.render(plain))
+  end
+end
