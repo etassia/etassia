@@ -60,8 +60,18 @@ RSpec.describe Etassia::Notation::Dot do
     expect(Etassia.render(dot)).to include("<svg", "A", "B")
   end
 
-  it "rejects unsupported subgraphs" do
-    expect { Etassia.render("digraph G { subgraph S { A -> B } }") }
-      .to raise_error(Etassia::Parser::ParseError)
+  it "flattens simple subgraph clusters" do
+    dot = "digraph G {
+  subgraph cluster_0 { label=\"Group\"; A -> B; }
+}
+"
+
+    expect(Etassia.render(dot)).to include("<svg", "A", "B")
+  end
+
+  it "rejects nested subgraphs" do
+    dot = "digraph G { subgraph S { subgraph T { A -> B } } }"
+
+    expect { Etassia.render(dot) }.to raise_error(Etassia::Parser::ParseError)
   end
 end
