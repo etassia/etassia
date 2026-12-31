@@ -4,6 +4,23 @@
 
 require "spec_helper"
 
+class StyledPlugin < FakeNotation::Plugin
+  def initialize(id:, font_family: nil, theme_variables: nil)
+    super(id: id, extensions: %w[.sf].freeze, prefix: "STYLED")
+    @font_family = font_family
+    @theme_variables = theme_variables
+  end
+
+  def parse(source)
+    parsed = Etassia::Notation::Parsed.new(
+      type: :fake_box, diagram: { notation: id, source: source },
+      transform: FakeNotation::Layout, renderer: FakeNotation::Renderer
+    )
+    parsed = parsed.with_font_family(@font_family) unless @font_family.nil?
+    parsed.with_theme_variables(@theme_variables) unless @theme_variables.nil?
+  end
+end
+
 RSpec.describe "Branch coverage closures for engine, runtime and frontmatter" do
   let(:plain) { "flowchart TD\n  A[Start] --> B[End]\n" }
 
@@ -75,6 +92,30 @@ RSpec.describe "Branch coverage closures for engine, runtime and frontmatter" do
       .to raise_error(Etassia::Engine::PipelineError)
   ensure
     ENV["ETASSIA_RUNTIME"] = old
+  end
+
+  include_context "with an isolated notation registry"
+
+  it "covers empty font and empty theme variable branches" do
+    Etassia::Notation.register(
+      StyledPlugin.new(id: :styledempty, font_family: "", theme_variables: {}),
+    )
+    out = Etassia::Engine.new.render("STYLED x", notation: :styledempty)
+    expect(out).to include("<svg")
+  end
+
+  it "covers unknown theme variable keys in variable_colors" do
+    Etassia::Notation.register(
+      StyledPlugin.new(id: :styledbogus, theme_variables: { bogus: "#fff" }),
+    )
+    out = Etassia::Engine.new.render("STYLED x", notation: :styledbogus)
+    expect(out).to include("<svg")
+  end
+
+  it "covers nil typography themes with a font directive" do
+    src = "%%{init: {\"fontFamily\": \"Mono\"}}%%\nflowchart TD\n  A --> B\n"
+    out = Etassia::Engine.new(theme: Etassia::Theme.new).render(src)
+    expect(out).to include("<svg")
   end
 end
 # rubocop:enable Layout/LineLength, Metrics, RSpec/DescribeClass, RSpec/ExampleLength, RSpec/MultipleExpectations
