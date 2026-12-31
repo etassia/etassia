@@ -90,8 +90,8 @@ same file collapse into one case with `occurrences` counting them.
 `pin.json` holds the upstream SHA (the extractor refuses any other
 checkout), the pinned PlantUML/Java/Graphviz oracle toolchain, the jar
 checksum, and a checksum over the committed corpus
-(`corpus.manifest_sha256`). The pinned PlantUML (1.2026.6) is older than
-the upstream fixtures (1.2026.9beta4). The corpus still keeps all selected
+(`corpus.manifest_sha256`). The pinned PlantUML (1.2026.10) is current; the corpus keeps
+all selected
 fixtures: the oracle rejected two class and two sequence cases, and those
 four cases stay recorded rather than disappearing from the source corpus.
 
