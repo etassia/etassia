@@ -201,6 +201,12 @@ RSpec.describe Etassia::Cli do
         /etassia version #{Etassia::VERSION}/o,
       ).to_stdout
     end
+
+    it "reports the version triple" do
+      expect { described_class.start(["version"]) }.to output(
+        /version triple .*"document":"0.1".*"layout_engine":"elkr"/o,
+      ).to_stdout
+    end
   end
 
   describe "types command" do

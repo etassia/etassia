@@ -3,6 +3,7 @@
 require "date"
 require_relative "error"
 require_relative "error/pipeline_error"
+require_relative "version_triple"
 
 module Etassia
   # Picks the engine behind {Etassia.render}: the Rust runtime shipped by the
@@ -79,6 +80,27 @@ module Etassia
       def or_ruby(source, options)
         render(source, options) || Engine.new.render(source, options)
       end
+
+      # The version triple JSON from the native library when it answers,
+      # otherwise the Ruby reference triple.
+      def version_triple
+        native = native_version
+        return native if native
+
+        VersionTriple.json
+      end
+
+      def native_version
+        return if mode == "ruby"
+
+        lib = library
+        return if lib.nil?
+
+        lib.version
+      rescue ::Etassia::Native::Unavailable, NoMethodError
+        nil
+      end
+      private :native_version
 
       # Forget the memoised library probe (specs only).
       def reset!
