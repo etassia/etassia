@@ -5,14 +5,14 @@
 # Sans Regular (SIL OFL 1.1, metric-compatible with Arial). Arial only
 # cross-checks: a codepoint it disagrees on is dropped and reported.
 #
-# Development-only. ttfunk is NOT in the bundle: `gem install ttfunk`, then
-# run with plain `ruby`, not `bundle exec`. The output is written through a
+# Development-only: uses fontisan (`gem install fontisan`) so regeneration
+# reads hmtx through pinned font files. The output is written through a
 # temporary file, so a failed run leaves the existing table untouched:
 #
 #   ruby scripts/generate_text_advances.rb \
 #     LiberationSans-Regular.ttf Arial.ttf \
 #     lib/etassia/text_measurement/arial_advances.rb
-require "ttfunk"
+require "fontisan"
 
 RANGES = [
   0x20..0x7E, 0xA0..0x24F, 0x370..0x3FF, 0x400..0x4FF, 0x2000..0x200A,
@@ -24,15 +24,19 @@ TOLERANCE = 1 # per-mille; Liberation rounds a few Arial values by <= 1/2048 em
 # Advance widths in per-mille em, keyed by codepoint, for the listed ranges.
 class AdvanceReader
   def initialize(path)
-    @font = TTFunk::File.open(path)
-    @scale = 1000.0 / @font.header.units_per_em
+    font = Fontisan::FontLoader.load(path, mode: :metadata)
+    @metrics = Fontisan::MetricsCalculator.new(font)
+    @scale = 1000.0 / @metrics.units_per_em
   end
 
   def advance(codepoint)
-    glyph = @font.cmap.unicode.first[codepoint]
+    glyph = @metrics.codepoint_to_glyph_id(codepoint)
     return nil if glyph.nil? || glyph.zero?
 
-    (@font.horizontal_metrics.for(glyph).advance_width * @scale).round
+    width = @metrics.glyph_width(glyph)
+    return nil if width.nil?
+
+    (width * @scale).round
   end
 end
 
