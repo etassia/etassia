@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# rubocop:disable Layout/LineLength, RSpec/ExampleLength, RSpec/MultipleExpectations
 require "spec_helper"
 
 RSpec.describe Etassia::LinkAnchors do
@@ -26,4 +27,24 @@ RSpec.describe Etassia::LinkAnchors do
     expect(described_class.rewrite("<svg><text>plain</text></svg>", source))
       .to eq("<svg><text>plain</text></svg>")
   end
+
+  it "returns the input when the text element cannot be matched" do
+    expect(described_class.rewrite_text("plain")).to eq("plain")
+  end
+
+  it "rewrites links with labels and escaped characters" do
+    whole = "<text>[[https://x.test/?a=1&b=2 Label]]</text>"
+    expect(described_class.rewrite_text(whole))
+      .to eq('<a href="https://x.test/?a=1&amp;b=2"><text>Label</text></a>')
+  end
+
+  it "escapes quotes and angle brackets in labels" do
+    whole = '<text>[[https://x.test "a &amp; &lt;b&quot;"]]</text>'
+    expect(described_class.rewrite_text(whole)).to include("a &amp;amp; &amp;lt;b&amp;quot;")
+  end
+
+  it "leaves svg untouched when @start is absent" do
+    expect(described_class.rewrite(svg, "note: [[https://x]]")).to eq(svg)
+  end
 end
+# rubocop:enable Layout/LineLength, RSpec/ExampleLength, RSpec/MultipleExpectations

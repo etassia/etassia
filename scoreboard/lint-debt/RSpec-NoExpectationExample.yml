@@ -1,0 +1,4 @@
+cop: RSpec/NoExpectationExample
+rows:
+- file: spec/etassia/notation/dot_spec.rb
+  count: 2
