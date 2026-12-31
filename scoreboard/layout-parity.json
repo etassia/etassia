@@ -98409,6 +98409,382 @@
     }
   },
   {
+    "case": "radar/radar_test-0d9703ea.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/radar/radar_test-0d9703ea.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "radar/radar_test-0d9703ea.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/radar/radar_test-0d9703ea.svg",
+    "reproduce": "bundle exec rake 'corpus[radar,valid]'",
+    "type": "radar",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "radar/radar_test-2d83d8bf.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/radar/radar_test-2d83d8bf.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "radar/radar_test-2d83d8bf.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/radar/radar_test-2d83d8bf.svg",
+    "reproduce": "bundle exec rake 'corpus[radar,valid]'",
+    "type": "radar",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "radar/radar_test-3e1b309e.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/radar/radar_test-3e1b309e.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "radar/radar_test-3e1b309e.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/radar/radar_test-3e1b309e.svg",
+    "reproduce": "bundle exec rake 'corpus[radar,valid]'",
+    "type": "radar",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "radar/radar_test-68bd0563.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/radar/radar_test-68bd0563.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "radar/radar_test-68bd0563.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/radar/radar_test-68bd0563.svg",
+    "reproduce": "bundle exec rake 'corpus[radar,valid]'",
+    "type": "radar",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "radar/radar_test-74b7506b.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/radar/radar_test-74b7506b.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "radar/radar_test-74b7506b.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/radar/radar_test-74b7506b.svg",
+    "reproduce": "bundle exec rake 'corpus[radar,valid]'",
+    "type": "radar",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "radar/radar_test-dc54dea2.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/radar/radar_test-dc54dea2.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "radar/radar_test-dc54dea2.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/radar/radar_test-dc54dea2.svg",
+    "reproduce": "bundle exec rake 'corpus[radar,valid]'",
+    "type": "radar",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "radar/radar_test-e80cf717.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/radar/radar_test-e80cf717.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "radar/radar_test-e80cf717.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/radar/radar_test-e80cf717.svg",
+    "reproduce": "bundle exec rake 'corpus[radar,valid]'",
+    "type": "radar",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
+    "case": "radar/radar_test-ea83e1fa.mmd",
+    "etassia_status": "rendered",
+    "geometry": {
+      "ambiguous": 0,
+      "matched": 0,
+      "top5": [],
+      "worst_analog": null,
+      "worst_e_a": null,
+      "worst_e_c": null,
+      "worst_e_h": null,
+      "worst_e_w": null,
+      "worst_keys": {
+        "analog": null,
+        "e_a": null,
+        "e_c": null,
+        "e_h": null,
+        "e_w": null
+      }
+    },
+    "invariants": [
+      {
+        "actual": null,
+        "bbox_etassia": null,
+        "bbox_reference": null,
+        "expected": "spec/fixtures_mermaid/radar/radar_test-ea83e1fa.svg",
+        "normalized": null,
+        "rule": "reference-presence",
+        "subject_keys": [
+          "radar/radar_test-ea83e1fa.mmd"
+        ]
+      }
+    ],
+    "reference": "spec/fixtures_mermaid/radar/radar_test-ea83e1fa.svg",
+    "reproduce": "bundle exec rake 'corpus[radar,valid]'",
+    "type": "radar",
+    "summary": {
+      "hard_failure": true,
+      "metrics": {
+        "worst_e_c": null,
+        "worst_e_w": null,
+        "worst_e_h": null,
+        "worst_e_a": null,
+        "worst_analog": null
+      }
+    }
+  },
+  {
     "case": "radar/should_draw_a_complex_radar_diagram-957c74c3.mmd",
     "etassia_status": "rendered",
     "geometry": {

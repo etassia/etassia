@@ -4972,6 +4972,38 @@
     "status": "conformant"
   },
   {
+    "case": "radar/radar_test-0d9703ea.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "radar/radar_test-2d83d8bf.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "radar/radar_test-3e1b309e.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "radar/radar_test-68bd0563.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "radar/radar_test-74b7506b.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "radar/radar_test-dc54dea2.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "radar/radar_test-e80cf717.mmd",
+    "status": "conformant"
+  },
+  {
+    "case": "radar/radar_test-ea83e1fa.mmd",
+    "status": "conformant"
+  },
+  {
     "case": "radar/should_draw_a_complex_radar_diagram-957c74c3.mmd",
     "status": "conformant"
   },

@@ -7519,16 +7519,12 @@
   {
     "case": "radar/radar_test-0d9703ea.mmd",
     "verdict": "valid",
-    "pass": false,
-    "stage": "parse",
-    "exception_class": "Etassia::Parser::ParseError"
+    "pass": true
   },
   {
     "case": "radar/radar_test-2d83d8bf.mmd",
     "verdict": "valid",
-    "pass": false,
-    "stage": "parse",
-    "exception_class": "Etassia::Parser::ParseError"
+    "pass": true
   },
   {
     "case": "radar/radar_test-2e8ae8c0.mmd",
@@ -7554,9 +7550,7 @@
   {
     "case": "radar/radar_test-3e1b309e.mmd",
     "verdict": "valid",
-    "pass": false,
-    "stage": "parse",
-    "exception_class": "Etassia::Parser::ParseError"
+    "pass": true
   },
   {
     "case": "radar/radar_test-6283cadc.mmd",
@@ -7568,16 +7562,12 @@
   {
     "case": "radar/radar_test-68bd0563.mmd",
     "verdict": "valid",
-    "pass": false,
-    "stage": "parse",
-    "exception_class": "Etassia::Parser::ParseError"
+    "pass": true
   },
   {
     "case": "radar/radar_test-74b7506b.mmd",
     "verdict": "valid",
-    "pass": false,
-    "stage": "parse",
-    "exception_class": "Etassia::Parser::ParseError"
+    "pass": true
   },
   {
     "case": "radar/radar_test-759f8a97.mmd",
@@ -7659,16 +7649,12 @@
   {
     "case": "radar/radar_test-dc54dea2.mmd",
     "verdict": "valid",
-    "pass": false,
-    "stage": "parse",
-    "exception_class": "Etassia::Parser::ParseError"
+    "pass": true
   },
   {
     "case": "radar/radar_test-e80cf717.mmd",
     "verdict": "valid",
-    "pass": false,
-    "stage": "parse",
-    "exception_class": "Etassia::Parser::ParseError"
+    "pass": true
   },
   {
     "case": "radar/radar_test-e8f66a82.mmd",
@@ -7680,9 +7666,7 @@
   {
     "case": "radar/radar_test-ea83e1fa.mmd",
     "verdict": "valid",
-    "pass": false,
-    "stage": "parse",
-    "exception_class": "Etassia::Parser::ParseError"
+    "pass": true
   },
   {
     "case": "radar/should_draw_a_complex_radar_diagram-957c74c3.mmd",
