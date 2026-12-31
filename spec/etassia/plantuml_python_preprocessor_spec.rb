@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+# rubocop:disable RSpec/DescribeClass
+
+require "spec_helper"
+require "etassia/notation/plantuml"
+
+RSpec.describe "PlantUML Python preprocessor" do
+  it "rejects !python with a clear pipeline error" do
+    src = "@startuml\n!python\nprint('x')\n@enduml\n"
+
+    expect { Etassia.render(src, notation: :plantuml) }
+      .to raise_error(Etassia::Engine::PipelineError, /Python preprocessor/)
+  end
+
+  it "rejects !{...} expressions" do
+    src = "@startuml\nAlice -> Bob : !{1 + 1}\n@enduml\n"
+
+    expect { Etassia.render(src, notation: :plantuml) }
+      .to raise_error(Etassia::Engine::PipelineError, /Python preprocessor/)
+  end
+end
+# rubocop:enable RSpec/DescribeClass

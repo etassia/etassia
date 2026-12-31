@@ -103,10 +103,19 @@ module Etassia
         path = include_path || ENV.fetch(INCLUDE_PATH_ENV, nil)
         expanded = Include.expand(source, base_dir: base_dir,
                                           include_path: path)
+        reject_python!(expanded)
         read(expanded).with_name(DiagramName.read(expanded))
       end
 
       private
+
+      def reject_python!(source)
+        text = source.b
+        return unless text.include?("!{") || text.match?(/(?m)^[ \t]*!python\b/)
+
+        raise Engine::PipelineError,
+              "PlantUML Python preprocessor (!python / !{...}) is not supported"
+      end
 
       def read(source)
         tag, front = tagged_family(source)
