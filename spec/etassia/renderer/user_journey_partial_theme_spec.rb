@@ -28,7 +28,7 @@ RSpec.describe Etassia::Renderer::UserJourney do
 
   it "preserves the exact default render" do
     expect(Digest::SHA256.hexdigest(Etassia.render(source)))
-      .to eq("3554dc5e2016a5b8db7b953452e56e02eab818d263a8126c96cc83b6e19b2b3f")
+      .to eq("4641a6e1d3e819718a6b2b676446d1e0994a12cf7d652d90867cde3ec95c442d")
   end
 
   it "does not inject neutral paint into a scalar-empty partial theme" do

@@ -16,7 +16,7 @@ RSpec.describe Etassia::Renderer::Radar do
     MERMAID
   end
   let(:default_signature) do
-    ["8a46d49aafbe91b43fa6c7819f22f13fc99fd4ef60a837672bb4aca67c06cac3",
+    ["717923311e3cdb3078817ab5efb8408096d68bf3dc55565577238ac89a442336",
      ["#2563eb", "#2563eb"]]
   end
   let(:dark_paints) do

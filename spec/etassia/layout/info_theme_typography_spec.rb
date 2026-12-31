@@ -13,8 +13,8 @@ RSpec.describe Etassia::Layout::Info do
   end
 
   it "preserves the default title size and SVG bytes" do
-    digest = "2d457ed0856c953396e48673674c8257f" \
-             "5f997404e864d5e4363d907f430d040"
+    digest = "431ace3fc418473946fe5609c6aeda02" \
+             "0b6175c70e9b689ca59029bece0f4427"
     expect([scene.label.font_size, Digest::SHA256.hexdigest(svg)])
       .to eq([32.0, digest])
   end

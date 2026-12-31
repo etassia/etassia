@@ -52,6 +52,6 @@ RSpec.describe Etassia::Layout::UserJourney do
     digest = Digest::SHA256.hexdigest(Etassia.render(source))
 
     expect(digest)
-      .to eq("47f3a312d1b3584bc4d449e12c6ac892dc65044062613ea39dbee88028b524f8")
+      .to eq("111c00e871a666be8d51766003cb2a4c3fd224683400bcb1121ce1ae319ae66d")
   end
 end

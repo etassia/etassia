@@ -122,7 +122,7 @@ RSpec.describe Etassia::Layout::Block do
       "block-beta\n  columns 1\n  a\n  b\n  a --- b\n"
     end
     let(:digest) do
-      "bfd9aa15d9695f511098a7a17958da490fc1812216882eb6d4691ac4099771fc"
+      "3eecf1d5759369195dd016442711c40a3c424ee3288f85735dea78b20f247189"
     end
     let(:expected_evidence) do
       [

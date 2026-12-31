@@ -5,6 +5,7 @@
  version="1.2"
  baseProfile="tiny"
  xmlns="http://www.w3.org/2000/svg"
+ role="img"
 >
 <g id="relationship-login-webapp">
   <path fill="none" stroke="#666" stroke-width="2" d="M 136.140625 192.0 C 136.140625 216.66666666666666, 289.2265625 241.33333333333334, 289.2265625 266.0"/>

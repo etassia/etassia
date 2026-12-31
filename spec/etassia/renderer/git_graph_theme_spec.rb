@@ -101,7 +101,7 @@ RSpec.describe Etassia::Renderer::GitGraph do
 
   it "preserves the default SVG bytes" do
     expect(Digest::SHA256.hexdigest(svg.to_xml))
-      .to eq("4fb1c3041b03dc8ccede0c9de57c2bc351bc37f7e19d1bcc42e049baa2fe0a31")
+      .to eq("f7a9b1900cb4dcf3deff5bc2d2f9d6570723d481a0334f99eded42b0a224ba28")
   end
 
   %i[light dark high_contrast].each do |theme_name|

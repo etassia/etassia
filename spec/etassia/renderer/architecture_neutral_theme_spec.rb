@@ -38,7 +38,7 @@ RSpec.describe Etassia::Renderer::Architecture do
 
   it "preserves the exact default render" do
     expect(Digest::SHA256.hexdigest(public_render("default")))
-      .to eq("78c2d942f95dd1ccc623de80270e5e1a840a021ad945607d1563409e644751ad")
+      .to eq("35ee87244c961abaed1de1f4e3dc7b9c280a802d00573c4a84e63530eed1445b")
   end
 
   it "uses built-in group and neutral text roles" do

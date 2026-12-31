@@ -27,7 +27,7 @@ RSpec.describe Etassia::Renderer::Sequence do
     digest = Digest::SHA256.hexdigest(Etassia::Engine.new.render(source))
 
     expect(digest)
-      .to eq("188e0cec8556f903340f4a895bd25e917bec2cc30e2ddce3244a32f2236e50fe")
+      .to eq("b790f140f1bb7697748ed32fdfee743f4edb6c097240cc8dbd5c2f6f1ca16775")
   end
 
   it "uses semantic roles for boxes and control frames" do
