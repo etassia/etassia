@@ -9,6 +9,9 @@ RSpec.describe Etassia::Notation::Mermaid::ThemeConfig do
   let(:plain) { "flowchart TD\n  A[Start] --> B[End]\n" }
   let(:dark) { "%%{init: {'theme': 'dark'}}%%" }
   let(:base) { "%%{init: {'theme': 'base'}}%%" }
+  let(:variables_directive) do
+    %(%%{init: {"themeVariables": {"primaryColor": "#ff0000"}}}%%)
+  end
 
   it "reads the theme from an init directive" do
     expect(described_class.theme([dark])).to eq("dark")
@@ -37,6 +40,19 @@ RSpec.describe Etassia::Notation::Mermaid::ThemeConfig do
     directive = "%%{init: {\"fontFamily\": \"Courier\"}}%%"
 
     expect(described_class.font_family([directive])).to eq("Courier")
+  end
+
+  it "reads themeVariables color overrides" do
+    directive = %(%%{init: {"themeVariables": {"primaryColor": "#ff0000"}}}%%)
+
+    expect(described_class.theme_variables([directive]))
+      .to eq(node_fill: "#ff0000")
+  end
+
+  it "applies themeVariables to flowchart output" do
+    src = "#{variables_directive}\nflowchart TD\n  A --> B\n"
+
+    expect(Etassia::Engine.new.render(src)).to include('fill="#ff0000"')
   end
 
   it "applies fontFamily to the flowchart output" do
