@@ -152,7 +152,7 @@ RSpec.describe Etassia::Parser::C4, :aggregate_failures do
       let(:source) do
         <<~C4
           C4Container
-          Container(webapp, "Web App", "Main interface", "React")
+          Container(webapp, "Web App", "React", "Main interface")
         C4
       end
       let(:diagram) { parser.parse(source) }

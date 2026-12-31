@@ -77,7 +77,7 @@ module Etassia
         # model yet (recorded loss; mmdc accepts every form).
         rule(:directive_statement) do
           scale_statement | hide_statement | class_def_statement |
-            acc_description | slash_comment
+            acc_title | acc_description | slash_comment
         end
 
         rule(:scale_statement) do
@@ -93,6 +93,11 @@ module Etassia
         rule(:class_def_statement) do
           str("classDef").as(:directive_keyword) >> spaces >>
             line_char.repeat(0) >> line_end
+        end
+
+        rule(:acc_title) do
+          str("accTitle").as(:directive_keyword) >>
+            space? >> str(":") >> space? >> line_char.repeat(0) >> line_end
         end
 
         rule(:acc_description) do
