@@ -56,5 +56,22 @@ RSpec.describe Etassia::DimExport do
     expect(status.exitstatus).to eq(0)
     expect(JSON.parse(out)["dim"]).to eq("0.1")
   end
+
+  it "exports a Diagram::Flowchart model directly" do
+    flow = Etassia::Diagram::Flowchart.new(direction: "TD")
+    flow.nodes << Etassia::Diagram::FlowchartNode.new(id: "A", label: "Node")
+    doc = JSON.parse(described_class.from_parsed(
+                       Etassia::Notation::Parsed.new(type: :flowchart, diagram: flow,
+                                                     transform: nil, renderer: nil),
+                       notation_id: :mermaid,
+                     ))
+
+    expect(doc["graph"]["children"].map { |n| n["id"] }).to eq(["A"])
+  end
+
+  it "falls back to id text and skips empty labels" do
+    expect(described_class.blocks("id", nil).first.text).to eq("id")
+    expect(described_class.blocks(nil, nil)).to eq([])
+  end
 end
 # rubocop:enable Layout/LineLength, Metrics, RSpec/ExampleLength, RSpec/MultipleExpectations
