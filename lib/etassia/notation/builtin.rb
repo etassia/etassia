@@ -38,6 +38,7 @@ Etassia::Notation::Mermaid::TYPES.each do |type, row|
   layers.each { |layer| require_relative "../#{layer}/#{file}" }
 end
 
+require_relative "dot"
 Etassia::Notation.register(Etassia::Notation::Mermaid)
 require_relative "plantuml_salt"
 require_relative "plantuml_data"

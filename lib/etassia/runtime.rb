@@ -30,7 +30,7 @@ module Etassia
     MODES = %w[auto ruby rust].freeze
     NATIVE_OPTION_KEYS = %i[verbose theme today layout_engine notation].freeze
     BUILTIN_THEMES = %w[default light dark high_contrast].freeze
-    NATIVE_NOTATIONS = %i[mermaid plantuml].freeze
+    NATIVE_NOTATIONS = %i[mermaid plantuml dot].freeze
     private_constant :ENV_KEY, :MODES, :NATIVE_OPTION_KEYS, :BUILTIN_THEMES,
                      :NATIVE_NOTATIONS
 
