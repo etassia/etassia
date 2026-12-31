@@ -245,6 +245,8 @@ module Etassia
                 fail!("unterminated attribute string") unless i < text.length
                 i += 1
                 value = val
+              elsif text[i] == "<"
+                value, i = read_html_value(text, i)
               else
                 start = i
                 i += 1 while i < text.length && text[i] !~ /[\s,]/
@@ -256,6 +258,28 @@ module Etassia
             i += 1 if i < text.length && text[i] == ","
           end
           attrs
+        end
+
+        def read_html_value(text, start)
+          depth = 0
+          i = start
+          raw = +""
+          while i < text.length
+            raw << text[i]
+            depth += 1 if text[i] == "<"
+            depth -= 1 if text[i] == ">"
+            i += 1
+            break if depth.zero?
+          end
+          fail!("unterminated HTML label") unless depth.zero?
+          [strip_html(raw), i]
+        end
+
+        def strip_html(raw)
+          inner = raw[1...-1].to_s
+          inner.gsub(/<[^>]*>/, "")
+            .gsub("&lt;", "<").gsub("&gt;", ">")
+            .gsub("&amp;", "&").gsub("&quot;", '"').strip
         end
 
         def split_chain(main)
@@ -297,7 +321,7 @@ module Etassia
           s = text.strip
           fail!("missing node id") if s.empty?
           if s.start_with?('"')
-            match = /\A"((?:[^"\\]|\\.)*)"\z/.match(s)
+            match = /\A"((?:[^"\\]|\\.)*)"(?:\s*:\s*[A-Za-z0-9_.-]+)?\z/.match(s)
             fail!("malformed quoted node id") unless match
             return match[1].gsub(/\\(.)/, '\1')
           end
