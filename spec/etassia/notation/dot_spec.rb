@@ -61,19 +61,58 @@ RSpec.describe Etassia::Notation::Dot do
     expect(Etassia.render(dot)).to include("<svg", "A", "B")
   end
 
-  it "flattens simple subgraph clusters" do
+  it "renders subgraph clusters as flowchart subgraphs" do
     dot = "digraph G {
   subgraph cluster_0 { label=\"Group\"; A -> B; }
 }
 "
 
-    expect(Etassia.render(dot)).to include("<svg", "A", "B")
+    out = described_class::Translator.new(dot).translate
+    expect(out).to include("subgraph cluster_0[Group]", "end")
+    expect(Etassia.render(dot)).to include("<svg", "A", "B", "Group")
   end
 
-  it "rejects nested subgraphs" do
-    dot = "digraph G { subgraph S { subgraph T { A -> B } } }"
+  it "accepts nested subgraphs" do
+    dot = "digraph G {
+  subgraph cluster_outer { label=\"Outer\";
+    subgraph cluster_inner { label=\"Inner\"; A -> B; }
+    B -> C;
+  }
+}"
 
-    expect { Etassia.render(dot) }.to raise_error(Etassia::Parser::ParseError)
+    out = described_class::Translator.new(dot).translate
+    expect(out).to include("subgraph cluster_outer[Outer]",
+                           "subgraph cluster_inner[Inner]")
+    expect(Etassia.render(dot)).to include("<svg", "Outer", "Inner", "A", "C")
+  end
+
+  it "turns HTML table labels into line-separated text with entities decoded" do
+    dot = <<~DOT
+      digraph G {
+        Entity [label=<
+          <TABLE>
+            <TR><TD><B>Entity</B></TD></TR>
+            <TR><TD>+id : Identifier&#91;1&#93;</TD></TR>
+          </TABLE>
+        >];
+      }
+    DOT
+    out = described_class::Translator.new(dot).translate
+    expect(out).to include('Entity["Entity<br/>+id : Identifier[1]"]')
+  end
+
+  it "combines head, center and tail edge labels in route order" do
+    dot = <<~DOT
+      digraph G {
+        A:out -> B:in [label="links", taillabel="1", headlabel="*"];
+        A -> B [taillabel="tail only"];
+        B -> A [headlabel="head only"];
+      }
+    DOT
+    out = described_class::Translator.new(dot).translate
+    expect(out).to include("A -->|1<br/>links<br/>*| B")
+    expect(out).to include("A -->|tail only| B")
+    expect(out).to include("B -->|head only| A")
   end
 
   def translate_error(source, message)

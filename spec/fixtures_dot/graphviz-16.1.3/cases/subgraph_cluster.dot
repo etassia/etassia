@@ -1,0 +1,12 @@
+digraph G {
+  subgraph cluster_0 {
+    label="Group";
+    A [label="Outer"];
+    subgraph cluster_1 {
+      label="Inner";
+      B [label="Nested"];
+    }
+    A -> B;
+  }
+  A -> C;
+}
