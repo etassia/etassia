@@ -127,10 +127,10 @@ rows:
   summary:
     hard_failure: false
     metrics:
-      worst_e_c: 0.011028
-      worst_e_w: 0.024939
+      worst_e_c: 0.005885
+      worst_e_w: 0.013309
       worst_e_h: 0.0
-      worst_e_a: 0.024939
+      worst_e_a: 0.01331
       worst_analog:
   matched: 2
   status: pass
