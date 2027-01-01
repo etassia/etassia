@@ -1,24 +1,32 @@
 # frozen_string_literal: true
 
 require_relative "text_measurement/arial_advances"
+require_relative "text_measurement/arial_kerning"
 require_relative "text_measurement/dejavu_advances"
+require_relative "text_measurement/dejavu_kerning"
 require_relative "text_measurement/trebuchet_advances"
+require_relative "text_measurement/trebuchet_kerning"
+require_relative "text_measurement/times_advances"
+require_relative "text_measurement/times_kerning"
 
 module Etassia
-  # Estimates text dimensions for layout, in pure Ruby: no font file is read
-  # at runtime. Width is the sum of per-glyph advances of the default theme's
-  # stack ("Arial, Helvetica, sans-serif"), from the generated ArialAdvances.
+  # Measures text dimensions for layout in pure Ruby: no font file is read at
+  # runtime. Width is the sum of per-glyph advances plus kerning from the
+  # generated tables read out of the pinned fonts through fontisan.
   #
-  # BOUNDS: every codepoint in ArialAdvances (exact in Liberation Sans, and in
-  # Arial wherever Arial has the glyph; macOS Arial lacks U+0487, U+2010,
-  # U+202F, U+20BF and U+21D4); CJK and fullwidth at 1.0 em, the four Arabic
-  # ligatures in OUTLIERS, and zero-width marks (all measured in Chrome).
+  # BOUNDS (EXACT): every codepoint in the face table (hmtx advances in
+  # Liberation Sans for the Arial faces, and in Arial wherever Arial has the
+  # glyph; Trebuchet MS, DejaVu Sans and Times New Roman in their Regular,
+  # Bold, Italic and Bold Italic faces) and their GPOS/kern pairs. Kerning is
+  # applied by default for Arial, Trebuchet and Times; DejaVu kerning is
+  # available with kerning: true (PlantUML JAR textLength sums hmtx advances
+  # without kerning). CJK and fullwidth are fixed at 1.0 em, the four Arabic
+  # ligatures in OUTLIERS and zero-width marks are measured in Chrome.
   # ESTIMATES: emoji, and any pictographic character followed by U+FE0F, at
-  # 1.5 em; everything else at 1.0 em. A ZWJ sequence counts each emoji.
-  # DOES NOT BOUND: a font the viewer substitutes for a glyph Arial lacks,
-  # other stacks (DejaVu, Verdana run up to 1.19 times wider), bold, italic,
-  # kerning (it can widen a pair as well as narrow it), shaping beyond
-  # OUTLIERS. Callers that need room use Renderer::Base#reserved_text_width.
+  # 1.5 em; any other codepoint at 1.0 em. A ZWJ sequence counts each emoji.
+  # DOES NOT BOUND: a font the viewer substitutes for a glyph a face lacks,
+  # other stacks (Verdana up to 1.19 times wider), shaping beyond OUTLIERS.
+  # Callers that need room use Renderer::Base#reserved_text_width.
   #
   # @example Basic usage
   #   TextMeasurement.measure("Hello", font_size: 14)
@@ -55,10 +63,47 @@ module Etassia
     # the default one.
     FACE_TABLES = {
       arial: ArialAdvances::TABLE,
+      arial_bold: ArialAdvances::BOLD,
+      arial_italic: ArialAdvances::ITALIC,
+      arial_bold_italic: ArialAdvances::BOLD_ITALIC,
       trebuchet: TrebuchetAdvances::TABLE,
+      trebuchet_bold: TrebuchetAdvances::BOLD,
+      trebuchet_italic: TrebuchetAdvances::ITALIC,
+      trebuchet_bold_italic: TrebuchetAdvances::BOLD_ITALIC,
       dejavu: DejaVuAdvances::REGULAR,
       dejavu_bold: DejaVuAdvances::BOLD,
+      dejavu_italic: DejaVuAdvances::ITALIC,
+      dejavu_bold_italic: DejaVuAdvances::BOLD_ITALIC,
+      times: TimesAdvances::TABLE,
+      times_bold: TimesAdvances::BOLD,
+      times_italic: TimesAdvances::ITALIC,
+      times_bold_italic: TimesAdvances::BOLD_ITALIC,
     }.freeze
+
+    KERNING_TABLES = {
+      arial: ArialKerning::PAIRS,
+      arial_bold: ArialKerning::BOLD_PAIRS,
+      arial_italic: ArialKerning::ITALIC_PAIRS,
+      arial_bold_italic: ArialKerning::BOLD_ITALIC_PAIRS,
+      trebuchet: TrebuchetKerning::PAIRS,
+      trebuchet_bold: TrebuchetKerning::BOLD_PAIRS,
+      trebuchet_italic: TrebuchetKerning::ITALIC_PAIRS,
+      trebuchet_bold_italic: TrebuchetKerning::BOLD_ITALIC_PAIRS,
+      dejavu: DejaVuKerning::PAIRS,
+      dejavu_bold: DejaVuKerning::BOLD_PAIRS,
+      dejavu_italic: DejaVuKerning::ITALIC_PAIRS,
+      dejavu_bold_italic: DejaVuKerning::BOLD_ITALIC_PAIRS,
+      times: TimesKerning::PAIRS,
+      times_bold: TimesKerning::BOLD_PAIRS,
+      times_italic: TimesKerning::ITALIC_PAIRS,
+      times_bold_italic: TimesKerning::BOLD_ITALIC_PAIRS,
+    }.freeze
+
+    KERNING_UNITS_PER_EM = 2048.0
+    KERNING_BREAK = 0xFFFD
+    UNKERNED_FACES = %i[
+      dejavu dejavu_bold dejavu_italic dejavu_bold_italic
+    ].freeze
 
     ZERO_WIDTH = /[\p{Mn}\p{Me}\p{Cf}\p{Cc}]/
     EMOJI = /\p{Extended_Pictographic}/
@@ -94,13 +139,24 @@ module Etassia
     #
     # @param text [String] the text to measure, as one line
     # @param font_size [Numeric] the font size in points
-    # @param face [Symbol] :arial, :trebuchet, :dejavu or :dejavu_bold
+    # @param face [Symbol] a face in FACE_TABLES (regular, bold, italic and
+    #   bold italic for Arial, Trebuchet, DejaVu and Times)
+    # @param kerning [Boolean, nil] override the face's kerning default
     # @return [Hash] hash with :width and :height keys
-    def self.measure_in(face, text, font_size:)
+    def self.measure_in(face, text, font_size:, kerning: nil)
       {
-        width: calculate_width(text, font_size, false, face),
+        width: calculate_width(text, font_size, false, face,
+                               kerning: kerning),
         height: calculate_height(font_size),
       }
+    end
+
+    # Kerning adjustment of text in a face, in pixels at font_size.
+    # @param face [Symbol] a face in KERNING_TABLES
+    # @return [Float] signed adjustment
+    def self.kerning_adjustment(text, face:, font_size: 1000.0)
+      units = kerning_units(text, face)
+      units * font_size / KERNING_UNITS_PER_EM
     end
 
     # Measures text in the `monospace` family PlantUML's JAR resolves to,
@@ -119,16 +175,86 @@ module Etassia
     end
 
     # @return [Float] the width of the text drawn as one line
-    def self.calculate_width(text, font_size, monospace, face)
+    def self.calculate_width(text, font_size, monospace, face, kerning: nil)
       normalized = normalize(text)
-      if normalized.ascii_only?
-        return ascii_width(normalized, monospace, face) * font_size / 1000.0
+      width = base_width(normalized, font_size, monospace, face)
+      return width unless kerning_enabled?(face, monospace, kerning)
+
+      apply_kerning(width, normalized, font_size, face)
+    end
+
+    def self.base_width(normalized, font_size, monospace, face)
+      total = if normalized.ascii_only?
+                ascii_width(normalized, monospace, face)
+              else
+                normalized.scan(CLUSTER).sum do |cluster|
+                  width_for_cluster(cluster, monospace, face)
+                end
+              end
+      total * font_size / 1000.0
+    end
+
+    def self.width_for_cluster(cluster, monospace, face)
+      return EMOJI_ADVANCE if cluster.length == 2
+
+      advance(cluster, monospace, face)
+    end
+
+    def self.apply_kerning(width, normalized, font_size, face)
+      units = kerning_units_normalized(normalized, face)
+      return width if units.zero?
+
+      width + (units * font_size / KERNING_UNITS_PER_EM)
+    end
+
+    def self.kerning_enabled?(face, monospace, override)
+      return false if monospace
+      return override unless override.nil?
+
+      !UNKERNED_FACES.include?(face)
+    end
+
+    # Signed kerning adjustment units for text in a face.
+    # @param text [String] one line of text
+    # @param face [Symbol] a face in KERNING_TABLES
+    # @return [Integer] design units
+    def self.kerning_units(text, face)
+      kerning_units_normalized(normalize(text), face)
+    end
+
+    def self.kerning_units_normalized(normalized, face)
+      table = KERNING_TABLES[face]
+      return 0 unless table
+
+      kerning_codes(normalized).each_cons(2).sum do |left, right|
+        table.fetch(left.chr(Encoding::UTF_8) + right.chr(Encoding::UTF_8), 0)
+      end
+    end
+
+    def self.kerning_codes(normalized)
+      chars = normalized.chars
+      codes = []
+      index = 0
+      while index < chars.length
+        index, code = kerning_step(chars, index)
+        codes << code if code
+      end
+      codes
+    end
+
+    def self.kerning_step(chars, index)
+      if chars[index].match?(EMOJI) && chars[index + 1] == "\uFE0F"
+        return [index + 2, KERNING_BREAK]
       end
 
-      total = normalized.scan(CLUSTER).sum do |cluster|
-        cluster.length == 2 ? EMOJI_ADVANCE : advance(cluster, monospace, face)
-      end
-      total * font_size / 1000.0
+      [index + 1, kerning_code(chars[index])]
+    end
+
+    def self.kerning_code(char)
+      return 0x20 if ASCII_WHITESPACE.include?(char.ord)
+      return nil if char.match?(ZERO_WIDTH)
+
+      char.ord
     end
 
     def self.ascii_width(text, monospace, face)
@@ -195,6 +321,9 @@ module Etassia
 
     private_class_method :calculate_width, :calculate_height, :advance,
                          :fallback_advance, :table_advance, :whitespace_advance,
-                         :normalize, :ascii_width, :ascii_advance
+                         :normalize, :ascii_width, :ascii_advance,
+                         :base_width, :width_for_cluster, :apply_kerning,
+                         :kerning_enabled?, :kerning_units_normalized,
+                         :kerning_codes, :kerning_step, :kerning_code
   end
 end

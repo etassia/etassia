@@ -1,7 +1,7 @@
 <svg
- width="378.472"
+ width="376.706375"
  height="430.0"
- viewBox="0 0 378.472 430.0"
+ viewBox="0 0 376.706375 430.0"
  version="1.2"
  baseProfile="tiny"
  xmlns="http://www.w3.org/2000/svg"
@@ -9,55 +9,55 @@
  role="img"
 >
 <g id="edge-A_to_B">
-  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 86.0 62.0 L 86.0 136.0"/>
-  <polygon fill="#000000" stroke="#000000" points="86.0,136.0 90.0,128.0 82.0,128.0"/>
+  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 85.5 62.0 L 85.5 136.0"/>
+  <polygon fill="#000000" stroke="#000000" points="85.5,136.0 89.5,128.0 81.5,128.0"/>
 </g>
 <g id="edge-B_to_C">
-  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 86.0 190.0 L 86.0 264.0" stroke-dasharray="2,2"/>
-  <polygon fill="#000000" stroke="#000000" points="86.0,264.0 90.0,256.0 82.0,256.0"/>
+  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 85.5 190.0 L 85.5 264.0" stroke-dasharray="2,2"/>
+  <polygon fill="#000000" stroke="#000000" points="85.5,264.0 89.5,256.0 81.5,256.0"/>
 </g>
 <g id="edge-C_to_D">
-  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 86.0 318.0 L 86.0 368.0"/>
-  <polygon fill="#000000" stroke="#000000" points="86.0,368.0 90.0,360.0 82.0,360.0"/>
+  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 85.5 318.0 L 85.5 368.0"/>
+  <polygon fill="#000000" stroke="#000000" points="85.5,368.0 89.5,360.0 81.5,360.0"/>
 </g>
 <g id="edge-E_to_F">
-  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 288.6 62.0 L 288.6 136.0"/>
-  <polygon fill="#000000" stroke="#000000" points="288.6,136.0 292.6,128.0 284.6,128.0"/>
-  <rect fill="#ffffff" stroke="none" x="274.44" y="78.4" width="28.32" height="20.0"/>
-  <text fill="#000000" x="288.6" y="94.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Yes</text>
+  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 287.3 62.0 L 287.3 136.0"/>
+  <polygon fill="#000000" stroke="#000000" points="287.3,136.0 291.3,128.0 283.3,128.0"/>
+  <rect fill="#ffffff" stroke="none" x="273.97984375" y="78.4" width="26.6403125" height="20.0"/>
+  <text fill="#000000" x="287.3" y="94.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Yes</text>
 </g>
 <g id="edge-F_to_G">
-  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 288.6 190.0 L 288.6 264.0"/>
-  <polygon fill="#000000" stroke="#000000" points="288.6,264.0 292.6,256.0 284.6,256.0"/>
-  <rect fill="#ffffff" stroke="none" x="277.20000000000005" y="206.4" width="22.8" height="20.0"/>
-  <text fill="#000000" x="288.6" y="222.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">No</text>
+  <path fill="none" stroke="#000000" stroke-width="2.0" d="M 287.3 190.0 L 287.3 264.0"/>
+  <polygon fill="#000000" stroke="#000000" points="287.3,264.0 291.3,256.0 283.3,256.0"/>
+  <rect fill="#ffffff" stroke="none" x="275.90000000000003" y="206.4" width="22.8" height="20.0"/>
+  <text fill="#000000" x="287.3" y="222.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">No</text>
 </g>
 <g id="node-A">
-  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="38.456" y="8.0" width="94.99199999999999" height="54.0"/>
-  <text fill="#000000" x="85.952" y="40.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Start</text>
+  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="38.01459375" y="8.0" width="94.99199999999999" height="54.0"/>
+  <text fill="#000000" x="85.51059375" y="40.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Start</text>
 </g>
 <g id="node-B">
-  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="15.111999999999995" y="136.0" width="141.68" height="54.0"/>
-  <text fill="#000000" x="85.952" y="168.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Solid Arrow</text>
+  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="15.111999999999995" y="136.0" width="140.7971875" height="54.0"/>
+  <text fill="#000000" x="85.51059375" y="168.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Solid Arrow</text>
 </g>
 <g id="node-C">
-  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="8.0" y="264.0" width="155.904" height="54.0"/>
-  <text fill="#000000" x="85.952" y="296.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Dotted Arrow</text>
+  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="8.0" y="264.0" width="155.0211875" height="54.0"/>
+  <text fill="#000000" x="85.51059375" y="296.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Dotted Arrow</text>
 </g>
 <g id="node-D">
-  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="42.839999999999996" y="368.0" width="86.224" height="54.0"/>
-  <text fill="#000000" x="85.952" y="400.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">End</text>
+  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="42.398593749999996" y="368.0" width="86.224" height="54.0"/>
+  <text fill="#000000" x="85.51059375" y="400.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">End</text>
 </g>
 <g id="node-E">
-  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="239.208" y="8.0" width="98.848" height="54.0"/>
-  <text fill="#000000" x="288.632" y="40.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Label</text>
+  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="237.88378125" y="8.0" width="98.848" height="54.0"/>
+  <text fill="#000000" x="287.30778125" y="40.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Label</text>
 </g>
 <g id="node-F">
-  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="206.792" y="136.0" width="163.68" height="54.0"/>
-  <text fill="#000000" x="288.632" y="168.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Labeled Arrow</text>
+  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="205.9091875" y="136.0" width="162.7971875" height="54.0"/>
+  <text fill="#000000" x="287.30778125" y="168.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Labeled Arrow</text>
 </g>
 <g id="node-G">
-  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="230.24" y="264.0" width="116.78399999999999" height="54.0"/>
-  <text fill="#000000" x="288.632" y="296.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Another</text>
+  <rect fill="#ffffff" stroke="#000000" stroke-width="2.0" x="228.91578125" y="264.0" width="116.78399999999999" height="54.0"/>
+  <text fill="#000000" x="287.30778125" y="296.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.0">Another</text>
 </g>
 </svg>

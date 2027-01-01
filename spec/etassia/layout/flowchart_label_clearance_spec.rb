@@ -92,7 +92,7 @@ RSpec.describe Etassia::Layout::Flowchart do
   it "preserves the ordinary arrow endpoints and node positions" do
     expect(ordinary_geometry(scene_for(source)))
       .to eq([[["A", 33.0], ["B", 137.0]],
-              "M 181.3 277.1 L 111.1 406.1"])
+              "M 180.7 277.2 L 110.8 406.1"])
   end
 
   it "retains the midpoint label on an edge wholly inside a subgraph" do

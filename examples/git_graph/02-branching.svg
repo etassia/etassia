@@ -21,7 +21,7 @@
 <circle fill="#db2777" stroke="#db2777" stroke-width="2" cx="304.532" cy="220.0" r="10.0"/>
 <circle fill="#2563eb" stroke="#2563eb" stroke-width="2" cx="354.532" cy="40.0" r="10.0"/>
 <text class="commit-label" transform="rotate(-45.0 94.532 40.0)" fill="#000000" x="38.8408096874757" y="62.66167141372133" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12.0">Initial commit</text>
-<text class="commit-label" transform="rotate(-45.0 144.53199999999998 130.0)" fill="#000000" x="86.40217782933661" y="152.5933196438247" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12.0">Add feature A</text>
+<text class="commit-label" transform="rotate(-45.0 144.53199999999998 130.0)" fill="#000000" x="86.88101561564964" y="152.60674086198793" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12.0">Add feature A</text>
 <text class="commit-label" transform="rotate(-45.0 194.53199999999998 130.0)" fill="#000000" x="136.4021778293366" y="152.5933196438247" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12.0">Add feature B</text>
 <text fill="#000000" x="254.53199999999998" y="60.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.0">commit-4</text>
 <text class="commit-label" transform="rotate(-45.0 294.532 220.0)" fill="#000000" x="234.0156164023321" y="242.52642734232447" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12.0">Fix critical bug</text>

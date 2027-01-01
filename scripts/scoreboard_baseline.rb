@@ -16,13 +16,18 @@ module ScoreboardBaseline
   def check(event_name, payload, dir: ".", head: "HEAD")
     baseline = CiBaseline.resolve(event_name, payload, dir: dir, head: head)
     current = snapshot(dir, head)
-    errors = []
-    if baseline.sha
-      witnessed = oracle_changed?(dir, baseline.sha, head)
-      errors = regressions(snapshot(dir, baseline.sha), current,
-                           oracle_changed: witnessed)
-    end
+    errors = baseline_errors(dir, baseline, current, head)
     { baseline: baseline.sha, mode: baseline.mode, errors: errors }
+  end
+
+  def baseline_errors(dir, baseline, current, head)
+    return [] unless baseline.sha
+
+    witness = {
+      oracle: oracle_changed?(dir, baseline.sha, head),
+      font_metrics: font_metrics_changed?(dir, baseline.sha, head),
+    }
+    regressions(snapshot(dir, baseline.sha), current, witness: witness)
   end
 
   # A reviewed oracle pin bump (config/mermaid-oracle.yml) is what witnesses
@@ -32,9 +37,16 @@ module ScoreboardBaseline
   end
 
   def oracle_fingerprint(dir, ref)
-    out, _err, status = CiBaseline.git(
-      dir, "show", "#{ref}:config/mermaid-oracle.yml"
-    )
+    metadata_fingerprint(dir, ref, "config/mermaid-oracle.yml")
+  end
+
+  def font_metrics_changed?(dir, baseline, head)
+    metadata_fingerprint(dir, baseline, "config/font-metrics.yml") !=
+      metadata_fingerprint(dir, head, "config/font-metrics.yml")
+  end
+
+  def metadata_fingerprint(dir, ref, path)
+    out, _err, status = CiBaseline.git(dir, "show", "#{ref}:#{path}")
     status.success? ? out : nil
   end
 
@@ -123,18 +135,19 @@ module ScoreboardBaseline
     raise Error, "#{row['case']} has invalid #{field} #{value.inspect}"
   end
 
-  def regressions(previous, current, oracle_changed: false)
+  def regressions(previous, current, witness: {})
     FILES.flat_map do |name|
       previous.fetch(name).flat_map do |id, old|
-        regression_for(name, id, old, current,
-                       oracle_changed: oracle_changed)
+        regression_for(name, id, old, current, witness: witness)
       end
     end
   end
 
-  def regression_for(name, id, old, current, oracle_changed:)
+  def regression_for(name, id, old, current, witness:)
     row = current.fetch(name)[id]
-    return compare(name, id, old, row, oracle_changed: oracle_changed) if row
+    if row
+      return compare(name, id, old, row, witness: witness)
+    end
     return [] if name == "layout-parity" && not_oracle_valid?(current, id)
 
     ["#{name}: deleted case #{id}"]
@@ -145,15 +158,16 @@ module ScoreboardBaseline
     %w[invalid artifact].include?(verdict)
   end
 
-  def compare(name, id, old, row, oracle_changed: false)
+  def compare(name, id, old, row, witness: {})
     case name
     when "corpus"
-      corpus_changes(id, old, row, oracle_changed: oracle_changed)
+      corpus_changes(id, old, row, oracle_changed: witness[:oracle])
     when "conformance"
       return [] unless conformance_regression?(old, row)
 
       ["conformance: #{id} ceased to be conformant"]
-    when "layout-parity" then layout_changes(id, old, row)
+    when "layout-parity"
+      layout_changes(id, old, row, witness: witness)
     end
   end
 
@@ -171,13 +185,15 @@ module ScoreboardBaseline
     errors
   end
 
-  def layout_changes(id, old, row)
+  def layout_changes(id, old, row, witness: {})
     before = old.fetch("summary")
     after = row.fetch("summary")
     errors = []
     if !before["hard_failure"] && after["hard_failure"]
       errors << "layout-parity: #{id} gained a hard failure"
     end
+    return errors if witness[:font_metrics]
+
     errors + metric_changes(id, before.fetch("metrics"), after.fetch("metrics"))
   end
 

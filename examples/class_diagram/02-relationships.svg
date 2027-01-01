@@ -104,13 +104,13 @@
   <text fill="#000000" x="681.656" y="837.0" font-family="monospace" font-size="12">+slide() : void</text>
 </g>
 <g id="class-Owner">
-  <rect fill="#ffffff" stroke="#000000" stroke-width="2" x="289.11599999999993" y="8.0" width="256.728" height="192.0" rx="3.0" ry="3.0"/>
+  <rect fill="#ffffff" stroke="#000000" stroke-width="2" x="289.93240624999993" y="8.0" width="255.0951875" height="192.0" rx="3.0" ry="3.0"/>
   <text fill="#000000" x="417.4799999999999" y="18.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold">Owner</text>
-  <line stroke="#000000" stroke-width="1" x1="289.11599999999993" y1="41.0" x2="545.8439999999999" y2="41.0"/>
-  <text fill="#000000" x="299.11599999999993" y="51.0" font-family="monospace" font-size="12">+String name</text>
-  <text fill="#000000" x="299.11599999999993" y="69.0" font-family="monospace" font-size="12">+String address</text>
-  <text fill="#000000" x="299.11599999999993" y="87.0" font-family="monospace" font-size="12">+List&lt;Animal&gt; pets</text>
-  <line stroke="#000000" stroke-width="1" x1="289.11599999999993" y1="110.0" x2="545.8439999999999" y2="110.0"/>
-  <text fill="#000000" x="299.11599999999993" y="120.0" font-family="monospace" font-size="12">+adoptPet(pet Animal) : void</text>
+  <line stroke="#000000" stroke-width="1" x1="289.93240624999993" y1="41.0" x2="545.0275937499999" y2="41.0"/>
+  <text fill="#000000" x="299.93240624999993" y="51.0" font-family="monospace" font-size="12">+String name</text>
+  <text fill="#000000" x="299.93240624999993" y="69.0" font-family="monospace" font-size="12">+String address</text>
+  <text fill="#000000" x="299.93240624999993" y="87.0" font-family="monospace" font-size="12">+List&lt;Animal&gt; pets</text>
+  <line stroke="#000000" stroke-width="1" x1="289.93240624999993" y1="110.0" x2="545.0275937499999" y2="110.0"/>
+  <text fill="#000000" x="299.93240624999993" y="120.0" font-family="monospace" font-size="12">+adoptPet(pet Animal) : void</text>
 </g>
 </svg>
