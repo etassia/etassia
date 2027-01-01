@@ -25,10 +25,10 @@ rows:
 - file: spec/etassia/mcp_server_spec.rb
   count: 15
 - file: spec/etassia/notation/d2_spec.rb
-  count: 1
+  count: 15
 - file: spec/etassia/notation/dot_spec.rb
   count: 4
 - file: spec/etassia/notation/mermaid/theme_config_spec.rb
   count: 11
 - file: spec/etassia/notation/structurizr_spec.rb
-  count: 3
+  count: 19

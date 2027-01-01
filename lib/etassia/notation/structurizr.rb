@@ -153,12 +153,6 @@ module Etassia
           token.value == value
         end
 
-        def take_word
-          token = advance
-          fail!("expected a word", token) unless token && token.type == :word
-          token.value
-        end
-
         def expect!(type, value = nil)
           token = advance
           return token if token && token.type == type && (value.nil? || token.value == value)
@@ -222,7 +216,7 @@ module Etassia
                 i += 1
               end
               word = text[start...i]
-              tokens << Token.new(:word, word, line) unless word.empty?
+              tokens << Token.new(:word, word, line)
             end
           end
           tokens
@@ -281,7 +275,7 @@ module Etassia
         def handle_leading_directives
           while peek && peek.type == :word && peek.value.start_with?("!")
             directive = advance.value
-            handle_directive(directive, consume_to_line: true)
+            handle_directive(directive)
             skip_newlines
           end
         end
@@ -316,7 +310,7 @@ module Etassia
                 skip_statement
               elsif word.start_with?("!")
                 advance
-                handle_directive(word, consume_to_line: true)
+                handle_directive(word)
               else
                 skip_statement
               end
@@ -338,20 +332,20 @@ module Etassia
         end
 
         def parse_model_statement
-          if peek&.type == :word && peek.value.start_with?("!")
+          if peek.type == :word && peek.value.start_with?("!")
             directive = advance.value
-            handle_directive(directive, consume_to_line: true)
+            handle_directive(directive)
             return
           end
 
-          if peek&.type == :arrow
+          if peek.type == :arrow
             advance
             parse_relationship(nil, nil)
             return
           end
 
           first = peek
-          if first && first.type == :word && peek(1)&.type == :equals
+          if first.type == :word && peek(1)&.type == :equals
             local_id = advance.value
             advance
             keyword = peek
@@ -365,7 +359,7 @@ module Etassia
             return
           end
 
-          kind = first && first.type == :word ? ELEMENT_KEYWORDS[first.value.downcase] : nil
+          kind = first.type == :word ? ELEMENT_KEYWORDS[first.value.downcase] : nil
           if kind
             advance
             if kind == :group
@@ -394,12 +388,12 @@ module Etassia
           if inside_element? && first && first.type == :word && PROPERTY_SETTERS.include?(first.value.downcase)
             setter = advance.value.downcase
             args = take_header_tokens
-            apply_property_setter(setter, args) unless @scope_stack.empty?
+            apply_property_setter(setter, args)
             skip_optional_block
             return
           end
 
-          if first && first.type == :word && peek(1)&.type == :arrow
+          if first.type == :word && peek(1)&.type == :arrow
             source_ref = advance.value
             advance
             parse_relationship(source_ref, nil)
@@ -615,24 +609,6 @@ module Etassia
           @relationships << rel
         end
 
-        def parse_relationship_options(_args)
-          # consume a relationship properties block, ignoring its contents
-          return unless token_is?(:lbrace)
-
-          depth = 0
-          loop do
-            token = advance
-            break if token.nil?
-
-            if token.type == :lbrace
-              depth += 1
-            elsif token.type == :rbrace
-              depth -= 1
-              break if depth <= 0
-            end
-          end
-        end
-
         # --- views ---------------------------------------------------------
 
         def parse_views_body
@@ -650,7 +626,7 @@ module Etassia
               skip_statement
             elsif token.type == :word && token.value.start_with?("!")
               advance
-              handle_directive(token.value.downcase, consume_to_line: true)
+              handle_directive(token.value.downcase)
             else
               skip_statement
             end
@@ -759,7 +735,7 @@ module Etassia
 
         # --- directives and skipping --------------------------------------
 
-        def handle_directive(directive, consume_to_line:)
+        def handle_directive(directive)
           rest = take_header_tokens
           directive = directive.downcase
           case directive
@@ -782,7 +758,6 @@ module Etassia
           when "!include", "!script", "!plugin", "!element", "!elements", "!relationship", "!relationships"
             fail!("directive #{directive} is not supported")
           end
-          skip_newlines if consume_to_line == false
         end
 
         def skip_statement

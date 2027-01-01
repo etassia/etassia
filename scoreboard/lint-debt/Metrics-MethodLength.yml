@@ -9,4 +9,4 @@ rows:
 - file: lib/etassia/notation/dot.rb
   count: 17
 - file: lib/etassia/notation/structurizr.rb
-  count: 27
+  count: 26

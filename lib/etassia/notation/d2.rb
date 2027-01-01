@@ -204,7 +204,7 @@ module Etassia
                 i += 1
               end
               word = text[start...i]
-              tokens << Token.new(:word, word, line) unless word.empty?
+              tokens << Token.new(:word, word, line)
             end
           end
           tokens
@@ -256,7 +256,7 @@ module Etassia
         end
 
         def parse_statement(node)
-          if peek&.type == :lparen
+          if peek.type == :lparen
             skip_line
             return
           end
@@ -279,7 +279,7 @@ module Etassia
           end
 
           if peek&.type == :lbrace
-            child = resolve_node_path(node, key, create: true)
+            child = resolve_node_path(node, key)
             parse_node_block(child)
             return
           end
@@ -365,7 +365,7 @@ module Etassia
             return
           end
 
-          child = resolve_node_path(node, key, create: true)
+          child = resolve_node_path(node, key)
           if peek&.type == :lbrace
             parse_node_block(child)
             return
@@ -429,20 +429,6 @@ module Etassia
         end
 
         def apply_property(node, key, value)
-          if node.equal?(@root) && key.start_with?("vars.")
-            @vars[key.sub("vars.", "")] = value
-            return
-          end
-          if node.equal?(@root) && key.start_with?("classes.")
-            rest = key.sub("classes.", "")
-            name, prop = rest.split(".", 2)
-            if name && prop
-              entry = (@classes[name] ||= new_node(name, nil))
-              apply_property(entry, prop, value)
-              return
-            end
-          end
-
           case key
           when "label"
             node.label = value
@@ -697,7 +683,7 @@ module Etassia
 
         # --- node paths ----------------------------------------------------
 
-        def resolve_node_path(node, key, create:)
+        def resolve_node_path(node, key)
           segments = key[:segments]
           return node if segments.empty?
 
@@ -710,8 +696,6 @@ module Etassia
           segments.each do |segment|
             child = current.child_index[segment]
             unless child
-              return nil unless create
-
               child = new_node(segment, current)
               current.children << child
               current.child_index[segment] = child
@@ -755,7 +739,7 @@ module Etassia
 
             current = current.parent
           end
-          resolve_node_path(base, ref, create: true)
+          resolve_node_path(base, ref)
         end
 
         def path_of(node)
