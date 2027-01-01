@@ -27,6 +27,12 @@ module NotationSpecHelpers
       def match?(_pattern) = true
     end.new
   end
+
+  def valid_notations
+    %w[
+      d2 dim dot fake mermaid other plantuml_data plantuml_salt structurizr
+    ].join(", ")
+  end
 end
 
 RSpec.describe Etassia::Notation do
@@ -398,9 +404,7 @@ RSpec.describe Etassia::Notation do
     it "names the given id and every valid one, sorted" do
       described_class.register(other)
 
-      message = "Unknown notation: nope. Valid notations: d2, dim, dot, " \
-                "fake, mermaid, other, plantuml_data, plantuml_salt, " \
-                "structurizr"
+      message = "Unknown notation: nope. Valid notations: #{valid_notations}"
       expect { described_class.fetch(:nope) }
         .to raise_error(pipeline_error, message)
     end
