@@ -15,7 +15,7 @@ module Etassia
       KEY = /(?:[A-Za-z_](?:[A-Za-z0-9_.-]*[A-Za-z0-9_.])?|#{QUOTED})/
       LEADING = /\A(?:\s|#[^\n]*\n)*/
       RESERVED_START = /\A(?:direction|shape|vars|classes|layout)\s*:/
-      BLOCK_START = /\A#{KEY}\s*:\s*(?:#{QUOTED}|[^\n{}"']*?)?\{/
+      BLOCK_START = /\A#{KEY}\s*:\s*(?:#{QUOTED}|[^\n{}"']*?)?\s*\{/
       ARROW_START = /\A#{KEY}\s*(?:->|<-|<->|-\*|\*-)\s*#{KEY}/
       DASH_START = /\A#{KEY}\s+--\s+#{KEY}\s*(?::[^\n]*)?(?:\n|\z)/
 

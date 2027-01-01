@@ -46,6 +46,11 @@ RSpec.describe Etassia::Notation::D2 do
     expect(flags).to eq([true, false, false, false, false, false])
   end
 
+  it "claims a quoted key block with a label" do
+    source = '"api.v2": "API v2" {shape: cylinder}'
+    expect(described_class.claims?(source)).to be(true)
+  end
+
   it "translates shapes, containers, edges and styles to a flowchart" do
     out = described_class::Translator.new(sample).translate
 
