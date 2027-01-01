@@ -31,7 +31,7 @@ module DotFixtureGolden
   end
 
   def sha256(path)
-    Digest::SHA256.file(path).hexdigest
+    Digest::SHA256.hexdigest(File.binread(path).gsub("\r\n", "\n"))
   end
 
   def case_files
