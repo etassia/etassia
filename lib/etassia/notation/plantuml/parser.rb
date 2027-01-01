@@ -50,12 +50,13 @@ module Etassia
            ((?:[ \t]+\$#{NAME})*)(?:[ \t]+\#\S+)?(?:[ \t]*(\{))?\z/xo
         PACKAGE = /\A(\+)?(package|rectangle)[ \t]+
                    (?:"([^"]+)"(?:[ \t]+as[ \t]+(#{NAME}))?|
-                      (#{NAME}(?:\.#{NAME})*))
+                      (#{NAME}(?:\.#{NAME})*)
+                      (?:[ \t]+as[ \t]+(?:"([^"]+)"|(#{NAME})))?)
                    ((?:[ \t]*<<[^<>]+>>)*)?(?:[ \t]+(\#[A-Za-z0-9]+))?
                    [ \t]*\{\z/xio
         QUOTED_DECLARATION =
           /\A(abstract[ \t]+class|static[ \t]+class|class|interface)
-           [ \t]+"([^"]+)"\z/xo
+           [ \t]+"([^"]+)"(?:[ \t]*(\{))?\z/xo
         QUOTED_NAME = '"[^"]+"'
         HIDE_TAG = /\Ahide[ \t]+\$(#{NAME})\z/io
         NOTE = /\Anote[ \t]+(left|right|top|bottom)[ \t]+of[ \t]+(#{NAME})
@@ -225,16 +226,16 @@ module Etassia
         end
 
         def package_from(match, text, number)
-          Package.new(id: match[4] || match[5] || match[3],
+          Package.new(id: match[4] || match[7] || match[5] || match[3],
                       title: package_title(match),
                       shape: package_shape(match), icon: !match[1].nil?,
-                      color: package_color(match[7], text, number))
+                      color: package_color(match[9], text, number))
         end
 
         # A dotted name is drawn as its last part, inside a frame for each
         # part before it.
         def package_title(match)
-          match[3] || match[5].split(".").last
+          match[3] || match[6] || match[5].split(".").last
         end
 
         def package_color(written, text, number)
@@ -249,7 +250,7 @@ module Etassia
         # stereotype labels it carries.
         def package_shape(match)
           return :frame if match[2].casecmp?("rectangle")
-          return :frame if match[6].to_s.match?(/<<[ \t]*frame[ \t]*>>/i)
+          return :frame if match[8].to_s.match?(/<<[ \t]*frame[ \t]*>>/i)
 
           :folder
         end
@@ -404,13 +405,14 @@ module Etassia
             raise refusal(text, number, "unicode escape in a name")
           end
 
-          builder.declare(quoted_entry(match), number, text)
-          :statements
+          entry = quoted_entry(match)
+          builder.declare(entry, number, text)
+          entry[:body] ? :body : :statements
         end
 
         def quoted_entry(match)
           { name: match[2], kind: KINDS.fetch(match[1].split.join(" ")),
-            body: false, generics: nil, stereotypes: [].freeze,
+            body: !match[3].nil?, generics: nil, stereotypes: [].freeze,
             tags: [].freeze }
         end
 

@@ -14,9 +14,9 @@
     "type": "class",
     "cases": 39,
     "oracle_valid": 39,
-    "passing": 37,
-    "pass_rate": 0.9487,
-    "status": "37/39 oracle-valid cases pass; 0/39 cases are rejected by the pinned oracle",
+    "passing": 39,
+    "pass_rate": 1.0,
+    "status": "39/39 oracle-valid cases pass; 0/39 cases are rejected by the pinned oracle",
     "provenance": "upstream-fixture"
   },
   {
