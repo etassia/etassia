@@ -60,29 +60,29 @@
   <rect fill="#007bff" stroke="#000000" stroke-width="2" x="200.0" y="506.0" width="216.0" height="107.0" rx="5.0" ry="5.0"/>
   <text fill="#ffffff" x="308.0" y="526.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.0" font-weight="normal" font-style="italic">&lt;&lt;container&gt;&gt;</text>
   <text fill="#ffffff" x="308.0" y="549.6" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" font-style="normal">Web Application</text>
-  <text fill="#ffffff" x="308.0" y="570.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Provides UI]</text>
-  <text fill="#ffffff" x="308.0" y="606.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">React</text>
+  <text fill="#ffffff" x="308.0" y="570.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[React]</text>
+  <text fill="#ffffff" x="308.0" y="606.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Provides UI</text>
 </g>
 <g id="element-api">
   <rect fill="#007bff" stroke="#000000" stroke-width="2" x="516.0" y="506.0" width="216.0" height="107.0" rx="5.0" ry="5.0"/>
   <text fill="#ffffff" x="624.0" y="526.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.0" font-weight="normal" font-style="italic">&lt;&lt;container&gt;&gt;</text>
   <text fill="#ffffff" x="624.0" y="549.6" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" font-style="normal">API Gateway</text>
-  <text fill="#ffffff" x="624.0" y="570.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Routes requests]</text>
-  <text fill="#ffffff" x="624.0" y="606.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Node.js</text>
+  <text fill="#ffffff" x="624.0" y="570.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Node.js]</text>
+  <text fill="#ffffff" x="624.0" y="606.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Routes requests</text>
 </g>
 <g id="element-order">
   <rect fill="#007bff" stroke="#000000" stroke-width="2" x="200.0" y="713.0" width="216.0" height="107.0" rx="5.0" ry="5.0"/>
   <text fill="#ffffff" x="308.0" y="733.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.0" font-weight="normal" font-style="italic">&lt;&lt;container&gt;&gt;</text>
   <text fill="#ffffff" x="308.0" y="756.6" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" font-style="normal">Order Service</text>
-  <text fill="#ffffff" x="308.0" y="777.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Handles orders]</text>
-  <text fill="#ffffff" x="308.0" y="813.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Java</text>
+  <text fill="#ffffff" x="308.0" y="777.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Java]</text>
+  <text fill="#ffffff" x="308.0" y="813.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Handles orders</text>
 </g>
 <g id="element-payment">
   <rect fill="#007bff" stroke="#000000" stroke-width="2" x="516.0" y="713.0" width="216.0" height="107.0" rx="5.0" ry="5.0"/>
   <text fill="#ffffff" x="624.0" y="733.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.0" font-weight="normal" font-style="italic">&lt;&lt;container&gt;&gt;</text>
   <text fill="#ffffff" x="624.0" y="756.6" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" font-style="normal">Payment Service</text>
-  <text fill="#ffffff" x="624.0" y="777.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Processes payments]</text>
-  <text fill="#ffffff" x="624.0" y="813.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Python</text>
+  <text fill="#ffffff" x="624.0" y="777.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Python]</text>
+  <text fill="#ffffff" x="624.0" y="813.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Processes payments</text>
 </g>
 <g id="element-db">
   <g>
@@ -91,15 +91,15 @@
   </g>
   <text fill="#ffffff" x="308.0" y="940.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.0" font-weight="normal" font-style="italic">&lt;&lt;container_db&gt;&gt;</text>
   <text fill="#ffffff" x="308.0" y="963.6" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" font-style="normal">Database</text>
-  <text fill="#ffffff" x="308.0" y="984.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Stores data]</text>
-  <text fill="#ffffff" x="308.0" y="1020.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">PostgreSQL</text>
+  <text fill="#ffffff" x="308.0" y="984.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[PostgreSQL]</text>
+  <text fill="#ffffff" x="308.0" y="1020.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Stores data</text>
 </g>
 <g id="element-cache">
   <rect fill="#007bff" stroke="#000000" stroke-width="2" x="516.0" y="920.0" width="216.0" height="107.0" rx="5.0" ry="5.0"/>
   <text fill="#ffffff" x="624.0" y="940.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.0" font-weight="normal" font-style="italic">&lt;&lt;container&gt;&gt;</text>
   <text fill="#ffffff" x="624.0" y="963.6" font-family="Arial, sans-serif" font-size="16.0" font-weight="bold" font-style="normal">Cache</text>
-  <text fill="#ffffff" x="624.0" y="984.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Session storage]</text>
-  <text fill="#ffffff" x="624.0" y="1020.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Redis</text>
+  <text fill="#ffffff" x="624.0" y="984.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="italic">[Redis]</text>
+  <text fill="#ffffff" x="624.0" y="1020.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.0" font-weight="normal" font-style="normal">Session storage</text>
 </g>
 <g id="element-customer">
   <rect fill="#007bff" stroke="#000000" stroke-width="2" x="150.0" y="166.0" width="216.0" height="134.0" rx="10.0" ry="10.0"/>

@@ -25,6 +25,10 @@ RSpec.describe Etassia::Metadata do
     expect(triple["layout_engine"]).to eq("elkr")
   end
 
+  it "returns an SVG without a root tag unchanged" do
+    expect(described_class.inject("not-svg")).to eq("not-svg")
+  end
+
   it "injects metadata through Engine#render" do
     svg = Etassia::Engine.new.render(source, metadata: true)
     expect(svg).to include("data-etassia-svg-sha256")

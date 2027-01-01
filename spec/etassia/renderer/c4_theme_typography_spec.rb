@@ -34,7 +34,7 @@ RSpec.describe Etassia::Renderer::C4 do
 
   it "preserves the exact default SVG" do
     expect(Digest::SHA256.hexdigest(default_svg))
-      .to eq("52831d7827e0e6afbbdec39aa6cd1043cceddef0cf22d811b5e014ded2312b9e")
+      .to eq("f19d7dcc205a99885603685b1f5d1bf76068bf074ba892c9a4843a947633426d")
   end
 
   it "renders every C4 text role with high-contrast typography" do

@@ -28,11 +28,8 @@ module SpecSupport
 
       def key_for(group)
         id = group["id"]
-        unless group.document.root["id"].to_s.empty?
-          return unless reference_node?(group)
-
-          return reference_id(group)[REFERENCE_NODE, 1]
-        end
+        return reference_id(group)[REFERENCE_NODE, 1] if reference_node?(group)
+        return unless group.document.root["id"].to_s.empty?
 
         id[ETASSIA_NODE, 1]
       end

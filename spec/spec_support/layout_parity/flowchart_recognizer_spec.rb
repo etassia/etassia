@@ -60,9 +60,9 @@ RSpec.describe SpecSupport::LayoutParity::FlowchartRecognizer do
     expect(pairs).to eq([["A", "A"], ["A", "A"]])
   end
 
-  it "normalizes the actual reference root id prefix" do
-    expected = [[:cluster, "section", nil, "Alpha"],
-                [:node, "A", "section", "Alpha"]]
+  it "normalizes the reference root id prefix and matches clusters by label" do
+    expected = [[:cluster, "Alpha", nil, "Alpha"],
+                [:node, "A", "Alpha", "Alpha"]]
 
     expect(recognized(root_prefixed_reference)).to eq(expected)
   end

@@ -18,11 +18,32 @@ module SpecSupport
       end
 
       def elements(extractor, doc)
-        doc.xpath("//g[@id]").filter_map { |g| element(extractor, g) }
-          .uniq { |element| [element.kind, element.key] }
+        entries = element_entries(extractor, doc)
+        plain = plain_keys(entries)
+        entries.filter_map do |group, element|
+          next if newline_artifact?(group) && plain[[element.kind, element.key]]
+
+          element
+        end
       end
 
       private
+
+      def element_entries(extractor, doc)
+        doc.xpath("//g[@id]").filter_map do |group|
+          element = element(extractor, group)
+          [group, element] if element
+        end
+      end
+
+      def plain_keys(entries)
+        entries.reject { |group, _| newline_artifact?(group) }
+          .to_h { |_, element| [[element.kind, element.key], true] }
+      end
+
+      def newline_artifact?(group)
+        group["id"].to_s.include?("\\n")
+      end
 
       def element(extractor, group)
         kind, key = identify(group)
