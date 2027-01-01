@@ -33,12 +33,8 @@ module CoverageMatrix
   # through a carried notation (wbs and deployment through PlantUML's Tree
   # and Component readers, json and yaml through the data boxes, salt
   # through its own notation) - one probe each, all SVG.
-  PLANTUML_JAR_UNCARRIED = %w[
-    bpmn
-  ].freeze
-  MERMAID_CLI_UNCARRIED = %w[
-    flowchart-elk
-  ].freeze
+  PLANTUML_JAR_UNCARRIED = %w[].freeze
+  MERMAID_CLI_UNCARRIED = %w[].freeze
 
   module_function
 
