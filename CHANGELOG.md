@@ -22,7 +22,20 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
-## [0.1.6] - 2027-01-01
+## [0.1.6] - 2027-01-02
+
+### Added
+
+- D2 0.12 notation: shapes, containers, connections and chains, labels,
+  quoted keys, classes, styles, directions, sql-table fields, sequence layout
+  and `d2-config` accessibility metadata, rendered through the deterministic
+  flowchart and sequence engines.
+- Structurizr DSL notation: workspace/model/views the system landscape,
+  system context, container, component and dynamic views translated to
+  deterministic C4 output, including groups, boundaries, include/exclude and
+  hierarchical identifiers.
+- Golden corpus extended to 1,950 cases with six D2 and five Structurizr
+  byte-parity cases shared with the Rust engine and bindings.
 
 ### Changed
 
