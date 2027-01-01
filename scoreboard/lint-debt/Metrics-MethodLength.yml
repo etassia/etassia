@@ -5,4 +5,4 @@ rows:
 - file: lib/etassia/mcp_server.rb
   count: 2
 - file: lib/etassia/notation/dot.rb
-  count: 9
+  count: 17

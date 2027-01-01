@@ -5,7 +5,7 @@ rows:
 - file: lib/etassia/mcp_server.rb
   count: 7
 - file: lib/etassia/notation/dot.rb
-  count: 7
+  count: 10
 - file: scripts/github_action_render.rb
   count: 2
 - file: spec/etassia/coverage_branch_closures_spec.rb
