@@ -126,7 +126,13 @@ module Etassia
         parsed, options, today, theme, layout_engine
       )
       document = render_svg(layout_result, parsed.renderer, theme)
-      finalize_svg(document, source, options)
+      finalize_svg(document, accessibility_source(parsed, source), options)
+    end
+
+    def accessibility_source(parsed, source)
+      return source unless parsed.respond_to?(:accessibility_source)
+
+      parsed.accessibility_source || source
     end
 
     def finalize_svg(document, source, options)

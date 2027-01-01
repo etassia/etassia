@@ -27,8 +27,8 @@ module EngineRenderNotationHelpers
   end
 
   def valid_notations
-    "Valid notations: dim, dot, fake, mermaid, other, " \
-      "plantuml_data, plantuml_salt"
+    "Valid notations: d2, dim, dot, fake, mermaid, other, " \
+      "plantuml_data, plantuml_salt, structurizr"
   end
 end
 

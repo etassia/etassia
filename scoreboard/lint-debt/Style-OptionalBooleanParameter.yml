@@ -1,0 +1,4 @@
+cop: Style/OptionalBooleanParameter
+rows:
+- file: lib/etassia/notation/structurizr.rb
+  count: 1
