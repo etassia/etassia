@@ -6,7 +6,8 @@ module Etassia
     # parsed diagram model, and the classes that lay it out and draw it.
     class Parsed
       attr_reader :type, :diagram, :transform, :renderer, :layout_engine,
-                  :name, :theme, :font_family, :theme_variables
+                  :name, :theme, :font_family, :theme_variables,
+                  :accessibility_source
 
       def initialize(type:, diagram:, transform:, renderer:,
                      layout_engine: nil)
@@ -18,6 +19,7 @@ module Etassia
         @theme = nil
         @font_family = nil
         @theme_variables = {}
+        @accessibility_source = nil
         freeze
       end
 
@@ -46,6 +48,15 @@ module Etassia
       def with_name(name)
         copy = clone(freeze: false)
         copy.instance_variable_set(:@name, name)
+        copy.freeze
+      end
+
+      # @param source [String] the intermediate Mermaid source a translating
+      #   notation produced; accessibility statements in it describe the result
+      # @return [Parsed] a copy of this result carrying `source`
+      def with_accessibility_source(source)
+        copy = clone(freeze: false)
+        copy.instance_variable_set(:@accessibility_source, source)
         copy.freeze
       end
     end
