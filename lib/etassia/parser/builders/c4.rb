@@ -236,6 +236,19 @@ module Etassia
         end
 
         def assign_element_params(element, stmt)
+          if stmt[:element_arg1] || stmt[:element_arg2]
+            assign_positional_params(element, stmt)
+          else
+            if stmt[:description]
+              element.description = extract_text(stmt[:description])
+            end
+            if stmt[:technology]
+              element.technology = extract_text(stmt[:technology])
+            end
+          end
+        end
+
+        def assign_positional_params(element, stmt)
           first = stmt[:element_arg1] && extract_text(stmt[:element_arg1])
           second = stmt[:element_arg2] && extract_text(stmt[:element_arg2])
           if element.container? || element.component?
