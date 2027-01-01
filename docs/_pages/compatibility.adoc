@@ -97,13 +97,13 @@ artifacts and cases mmdc rejects are excluded from the denominator.
 
 |C4
 |`C4 (all 5 subtypes)`
-|25/25
-|100.0%
+|25/31
+|80.6%
 
 |Class Diagram
 |`classDiagram`
-|321/321
-|100.0%
+|321/327
+|98.2%
 
 |ER Diagram
 |`erDiagram`
@@ -112,12 +112,12 @@ artifacts and cases mmdc rejects are excluded from the denominator.
 
 |Error Diagram
 |`error`
-|3/3
-|100.0%
+|0/0
+|n/a
 
 |Flowchart
 |`graph, flowchart`
-|274/274
+|275/275
 |100.0%
 
 |Gantt Chart
@@ -162,8 +162,8 @@ artifacts and cases mmdc rejects are excluded from the denominator.
 
 |Radar Chart
 |`radar`
-|22/22
-|100.0%
+|22/23
+|95.7%
 
 |Requirement Diagram
 |`requirementDiagram`

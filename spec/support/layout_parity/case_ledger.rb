@@ -15,6 +15,7 @@ module SpecSupport
       # Suppress cross-platform runtime noise far below the 0.08 and 0.15
       # contract thresholds while retaining changes as small as 0.000001.
       SCOREBOARD_DECIMAL_PLACES = 6
+      ORACLE_VERSION = "mermaid 13.0.0"
 
       def self.build(results)
         new(results).build
@@ -46,6 +47,7 @@ module SpecSupport
         end
 
         evidence.merge(
+          "oracle" => ORACLE_VERSION,
           "summary" => {
             "hard_failure" => result.hard_failure?,
             "metrics" => metrics,

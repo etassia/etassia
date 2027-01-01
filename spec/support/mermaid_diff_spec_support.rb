@@ -286,7 +286,7 @@ module MermaidDiffSpecSupport
       <<~'SH'
         #!/bin/sh
         if [ "$1" = "--version" ]; then
-          printf '%s\n' '11.12.0'
+          printf '%s\n' '13.0.0'
           exit 0
         fi
         printf '%s\n' '<svg aria-roledescription="flowchart-v2"><style/></svg>' > "$4"
@@ -297,7 +297,7 @@ module MermaidDiffSpecSupport
       <<~'SH'
         #!/bin/sh
         if [ "$1" = "--version" ]; then
-          printf '%s\n' '11.12.0'
+          printf '%s\n' '13.0.0'
           exit 0
         fi
         if /usr/bin/grep -q 'reject-by-fake' "$2"; then
@@ -312,7 +312,7 @@ module MermaidDiffSpecSupport
       <<~'SH'
         #!/bin/sh
         if [ "$1" = "--version" ]; then
-          printf '%s\n' '11.12.0'
+          printf '%s\n' '13.0.0'
           exit 0
         fi
         printf '%s\n' 'browser launch failed'

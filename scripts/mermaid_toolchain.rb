@@ -13,19 +13,10 @@ module MermaidToolchain
   ROOT = File.expand_path("..", __dir__)
   PROVENANCE_PATH = File.join(ROOT, "config", "mermaid-oracle.yml")
   CONFIG_PATH = File.join(ROOT, "config", "mermaid-oracle.json")
-  CSS_PATH = File.join(ROOT, "config", "mermaid-oracle.css")
-  CI_PUPPETEER_CONFIG_PATH = File.join(
-    ROOT, "config", "mermaid-puppeteer-ci.json"
-  )
-  CI_CANARY_ENV = "ETASSIA_ORACLE_CI_CANARY_NO_SANDBOX"
-  FONTCONFIG_PATH = File.join(ROOT, "config", "mermaid-fonts.conf")
-  MMDC_NAME = Gem.win_platform? ? "mmdc.cmd" : "mmdc"
-  MMDC_PATH = File.join(ROOT, "node_modules", ".bin", MMDC_NAME)
+  ORACLE_SCRIPT = File.join(ROOT, "scripts", "mermaid_oracle.mjs")
+  NODE_BIN = "node"
   PACKAGE_ROOT = File.join(ROOT, "node_modules")
   FONT_ROOT = File.join(PACKAGE_ROOT, "@fontsource", "noto-sans", "files")
-  REVISION_PATH = File.join(
-    PACKAGE_ROOT, "puppeteer-core", "lib", "cjs", "puppeteer", "revisions.js"
-  )
 
   class DriftError < StandardError; end
 
@@ -44,17 +35,10 @@ module MermaidToolchain
   end
 
   def command(*arguments)
-    if test_binary
-      return [test_binary, *arguments]
-    end
+    return [test_binary, *arguments] if test_binary
 
     verify_once
-    [
-      MMDC_PATH, "--configFile", CONFIG_PATH,
-      "--cssFile", CSS_PATH,
-      *ci_canary_browser_arguments,
-      *arguments
-    ]
+    [NODE_BIN, ORACLE_SCRIPT, "--configFile", CONFIG_PATH, *arguments]
   end
 
   def test_mode?
@@ -65,11 +49,11 @@ module MermaidToolchain
     return [test_binary, "--version"] if test_binary
 
     verify_once
-    [MMDC_PATH, "--version"]
+    [NODE_BIN, ORACLE_SCRIPT, "--version"]
   end
 
   def environment
-    { "FONTCONFIG_FILE" => FONTCONFIG_PATH }
+    {}
   end
 
   def render_canary
@@ -84,10 +68,7 @@ module MermaidToolchain
     {
       "node" => version_of("node", "--version").delete_prefix("v"),
       "npm" => version_of("npm", "--version"),
-      "mmdc" => package_version("@mermaid-js/mermaid-cli"),
       "mermaid" => package_version("mermaid"),
-      "puppeteer" => package_version("puppeteer"),
-      "chromium" => chromium_revision,
       "font" => resolved_font_provenance,
     }
   end
@@ -104,14 +85,6 @@ module MermaidToolchain
     lock.fetch("packages").fetch("node_modules/#{name}").fetch("integrity")
   rescue Errno::ENOENT, KeyError, JSON::ParserError => e
     raise DriftError, "cannot read locked #{name} integrity: #{e.message}"
-  end
-
-  def chromium_revision
-    source = File.read(REVISION_PATH)
-    source[/["']chrome-headless-shell["']:\s*["']([^"']+)/, 1] ||
-      raise(DriftError, "cannot read Chromium revision")
-  rescue Errno::ENOENT
-    raise DriftError, "missing #{REVISION_PATH}; run npm ci"
   end
 
   def font_hashes
@@ -148,12 +121,6 @@ module MermaidToolchain
     return unless ENV["ETASSIA_ALLOW_TEST_MMDC"] == "1"
 
     ENV.fetch("ETASSIA_MMDC_TEST_BIN", nil)
-  end
-
-  def ci_canary_browser_arguments
-    return [] unless ENV.fetch(CI_CANARY_ENV, nil) == "1"
-
-    ["--puppeteerConfigFile", CI_PUPPETEER_CONFIG_PATH]
   end
 
   def verify_once
@@ -208,10 +175,8 @@ module MermaidToolchain
     svg.include?("<svg") && svg.include?("Noto Sans")
   end
 
-  private_class_method :package_version, :lock_integrity,
-                       :chromium_revision, :font_hashes, :version_of,
-                       :flatten, :test_binary, :verify_once,
-                       :ci_canary_browser_arguments,
+  private_class_method :package_version, :lock_integrity, :font_hashes,
+                       :version_of, :flatten, :test_binary, :verify_once,
                        :provenance_drift, :drift_message,
                        :resolved_font_provenance, :render_canary_in,
                        :verify_canary, :valid_canary?

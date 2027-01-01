@@ -236,11 +236,12 @@ RSpec.describe Etassia::Corpus, :aggregate_failures do
       )
 
       expect(rows).to eq([{ "case" => "a/1.mmd", "verdict" => "valid",
-                            "pass" => true }])
+                            "oracle" => "mermaid 13.0.0", "pass" => true }])
     end
 
     it "carries stage and exception_class on a failing case" do
       expect(failing_rows).to eq([{ "case" => "a/1.mmd", "verdict" => "valid",
+                                    "oracle" => "mermaid 13.0.0",
                                     "pass" => false, "stage" => "parse",
                                     "exception_class" => "X" }])
     end
@@ -457,7 +458,8 @@ RSpec.describe Etassia::Corpus, :aggregate_failures do
     # The abort path corpus:check gates CI on, driven with stubbed renders
     # so it needs neither the real corpus nor the committed scoreboard.
     let(:committed) do
-      [{ "case" => "a/1.mmd", "verdict" => "valid", "pass" => true }]
+      [{ "case" => "a/1.mmd", "verdict" => "valid",
+         "oracle" => "mermaid 13.0.0", "pass" => true }]
     end
 
     include CorpusCheckStubs
@@ -505,7 +507,7 @@ RSpec.describe Etassia::Corpus, :aggregate_failures do
     let(:root) { Dir.mktmpdir }
     let(:detection_row) do
       [{ "case" => "seeded/1.mmd", "verdict" => "unknown",
-         "pass" => false, "stage" => "detect",
+         "oracle" => "mermaid 13.0.0", "pass" => false, "stage" => "detect",
          "exception_class" => "Etassia::Engine::DiagramTypeError" }]
     end
 

@@ -363,10 +363,8 @@ RSpec.describe WorkflowPins, :aggregate_failures do
       expect(jobs.fetch("fast-lane")["needs"]).to include("lint")
     end
 
-    it "limits the Chromium workaround to the oracle canary step" do
-      expected = [{ "ETASSIA_ORACLE_CI_CANARY_NO_SANDBOX" => "1" }, nil]
-
-      expect(oracle_browser_scope(jobs)).to eq(expected)
+    it "runs the DOM-free oracle without a Chromium sandbox workaround" do
+      expect(oracle_browser_scope(jobs)).to eq([nil, nil])
     end
 
     it "has no standalone lint workflow file any more" do

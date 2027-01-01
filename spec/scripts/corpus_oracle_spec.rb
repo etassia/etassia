@@ -35,16 +35,16 @@ module CorpusOracleSpecSupport
   end
 
   def provenance
-    { "mmdc" => CorpusOracle::EXPECTED_CLI }
+    { "mermaid" => CorpusOracle::EXPECTED_CLI }
   end
 
   def oracle_yaml(provenance, rows)
     { "provenance" => provenance, "cases" => rows }.compact.to_yaml
   end
 
-  def stale_oracle_message(file, shown_mmdc)
-    "#{file} was measured with mmdc #{shown_mmdc}, " \
-      "not 11.12.0; run --oracle again"
+  def stale_oracle_message(file, shown_mermaid)
+    "#{file} was measured with mermaid #{shown_mermaid}, " \
+      "not 13.0.0; run --oracle again"
   end
 
   def rendered_svg
@@ -217,7 +217,7 @@ module CorpusOracleSpecSupport
     <<~'SH'
       #!/bin/sh
       if [ "$1" = "--version" ]; then
-        printf '%s\n' '11.12.0'
+        printf '%s\n' '13.0.0'
         exit 0
       fi
       if /usr/bin/grep -q '^flowchart LR$' "$2"; then
@@ -270,7 +270,7 @@ RSpec.describe CorpusOracle do
   describe ".missing_provenance" do
     let(:complete) do
       { "verdict" => "accepts", "source_sha256" => "a", "svg_sha256" => "b",
-        "toolchain" => { "mmdc" => "11.12.0" } }
+        "toolchain" => { "mermaid" => "13.0.0" } }
     end
 
     let(:entries) { write_entries(dir, { "a" => "pie\n" }) }
@@ -283,7 +283,7 @@ RSpec.describe CorpusOracle do
       old_row = { "sha256" => "abc", "verdict" => "accepts" }
 
       expect(described_class.missing_provenance(old_row))
-        .to eq(%w[source_sha256 svg_sha256 toolchain.mmdc])
+        .to eq(%w[source_sha256 svg_sha256 toolchain.mermaid])
     end
 
     it "still lets load_rows read an old-format row" do
@@ -299,13 +299,14 @@ RSpec.describe CorpusOracle do
       expect(described_class.missing_provenance(row)).to eq([])
     end
 
+    def refresh_without_provenance
+      described_class.refresh(entries, provenance: {}, path: out, &accepting)
+    end
+
     it "makes refresh refuse a toolchain-less row, leaving the file alone" do
       File.write(out, "earlier\n")
-
-      expect do
-        described_class.refresh(entries, provenance: {}, path: out, &accepting)
-      end.to raise_error(CorpusOracle::InfrastructureError, /toolchain\.mmdc/)
-        .and(not_change { File.read(out) })
+      expect { refresh_without_provenance }
+        .to raise_error(/toolchain\.mermaid/).and(not_change { File.read(out) })
     end
   end
 
@@ -500,8 +501,7 @@ RSpec.describe CorpusOracle do
                                        path: out, &accepting)
 
       expect(YAML.load_file(out)["cases"].map { |row| row["toolchain"] })
-        .to all(eq("mmdc" => "11.12.0", "mermaid" => "11.16.1",
-                   "chromium" => "131.0"))
+        .to all(eq("mermaid" => "13.0.0"))
     end
 
     it "gives a rejection no svg hash" do
@@ -578,13 +578,12 @@ RSpec.describe CorpusOracle do
 
   describe ".provenance" do
     let(:pinned) do
-      { "node" => "22.23.1", "npm" => "10.9.8", "mmdc" => "11.12.0",
-        "mermaid" => "11.16.1", "puppeteer" => "23.11.1",
-        "chromium" => "131.0.6778.204", "font" => { "family" => "Noto Sans" } }
+      { "node" => "22.23.1", "npm" => "10.9.8",
+        "mermaid" => "13.0.0", "font" => { "family" => "Noto Sans" } }
     end
     let(:toolchain_drift) do
       MermaidToolchain::DriftError.new(
-        "mermaid: expected 11.16.1, got 11.17.0",
+        "mermaid: expected 13.0.0, got 13.0.1",
       )
     end
 
@@ -602,7 +601,7 @@ RSpec.describe CorpusOracle do
         .and_raise(toolchain_drift)
 
       expect { described_class.provenance }
-        .to raise_error(described_class::InfrastructureError, /11\.17\.0/)
+        .to raise_error(described_class::InfrastructureError, /13\.0\.1/)
     end
   end
 
@@ -611,7 +610,7 @@ RSpec.describe CorpusOracle do
       File.write(out, [{ "sha256" => "abc" }].to_yaml)
 
       expect { described_class.load_rows(out) }
-        .to raise_error(described_class::InfrastructureError, /mmdc nil/)
+        .to raise_error(described_class::InfrastructureError, /mermaid nil/)
     end
   end
 
@@ -650,10 +649,10 @@ RSpec.describe CorpusOracle do
     end
 
     {
-      "another mmdc" => [{ "mmdc" => "99.0.0" }, '"99.0.0"'],
-      "no mmdc recorded" => [{ "mermaid" => "11.4.2" }, "nil"],
+      "another mermaid" => [{ "mermaid" => "99.0.0" }, '"99.0.0"'],
+      "no mermaid recorded" => [{ "node" => "22" }, "nil"],
       "no provenance at all" => [nil, "nil"],
-      "a provenance that is not a mapping" => [%w[11.12.0], "nil"],
+      "a provenance that is not a mapping" => [%w[13.0.0], "nil"],
     }.each do |case_name, (recorded, shown)|
       it "refuses a file with #{case_name}" do
         File.write(out, oracle_yaml(recorded, [{ "sha256" => "abc" }]))
@@ -796,7 +795,7 @@ RSpec.describe CorpusOracle do
     let(:row) { { "sha256" => digest, "verdict" => "accepts" } }
 
     it "refuses an oracle file another mmdc measured" do
-      seed = oracle_yaml({ "mmdc" => "99.0.0" }, [row])
+      seed = oracle_yaml({ "mermaid" => "99.0.0" }, [row])
       run = run_script("--write", seed: seed)
 
       message = stale_oracle_message("oracle-verdicts.yml", '"99.0.0"')
@@ -857,8 +856,8 @@ RSpec.describe CorpusOracle do
       end
 
       it "records the mmdc version the verdicts were measured with" do
-        expect(YAML.safe_load(run.written)["provenance"]["mmdc"])
-          .to eq("11.12.0")
+        expect(YAML.safe_load(run.written)["provenance"]["mermaid"])
+          .to eq("13.0.0")
       end
     end
 
@@ -889,7 +888,7 @@ RSpec.describe CorpusOracle do
       it "refuses mmdc #{version}, not the one the verdicts were made with" do
         run = run_oracle(mmdc: version_mmdc(version))
 
-        expect(run.err).to include("mmdc is #{version}, not 11.12.0")
+        expect(run.err).to include("mermaid is #{version}, not 13.0.0")
       end
     end
   end
