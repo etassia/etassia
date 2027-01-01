@@ -83,6 +83,27 @@ RSpec.describe Etassia::Parser::Builders::C4 do
     end
   end
 
+  describe "degenerate input" do
+    it "returns an empty diagram for a nil tree" do
+      built = described_class.new.apply(nil)
+      expect([built.elements, built.boundaries, built.relationships])
+        .to eq([[], [], []])
+    end
+
+    it "ignores layout config that is neither an array nor a hash" do
+      built = described_class.new.apply([{ config_params: "x" }])
+      expect(built.layout_config).to eq("")
+    end
+
+    it "does not record a nested element whose id is missing" do
+      body = [{ item: { element_type: "System" } }]
+      built = described_class.new.apply(
+        [{ boundary_type: "System_Boundary", id: "b", body: body }],
+      )
+      expect(built.boundaries.first.element_ids).to eq([])
+    end
+  end
+
   describe "text extraction" do
     let(:tree) do
       [{ element_type: "System", id: { var: " ${v} " },
