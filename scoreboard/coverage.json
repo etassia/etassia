@@ -340,17 +340,7 @@
     }
   ],
   "reference-gaps": {
-    "plantuml-jar": [
-      {
-        "type": "bpmn",
-        "carried": false
-      }
-    ],
-    "mermaid-cli": [
-      {
-        "type": "flowchart-elk",
-        "carried": false
-      }
-    ]
+    "plantuml-jar": [],
+    "mermaid-cli": []
   }
 }
