@@ -3,7 +3,7 @@
 # rubocop:disable Layout/LineLength, Metrics
 
 module Etassia
-  # Exports a parsed text-notation diagram as a canonical DIM 0.1 document.
+  # Exports a parsed text-notation diagram as a canonical DIM 0.2 document.
   # Flowchart models (Mermaid flowchart and the DOT translator) and
   # PlantUML/Mermaid IR graphs map onto DIM nodes, edges and labels.
   module DimExport

@@ -20,6 +20,9 @@ gem "nokogiri"
 # The clock-read scan parses specs with it; a default gem only from Ruby 3.3.
 gem "prism"
 gem "rspec"
+# Validates model-built DIM documents against the published JSON Schemas
+# (spec/fixtures/dim/dim-0.2.schema.json and dim-0.1.schema.json).
+gem "json_schemer", "~> 2.5"
 # Exact versions on purpose. A floating rubocop turns a green lane red on
 # a release nobody here made, and "0 offences" only means something if the
 # tool that said it is the same tool tomorrow. Gemfile.lock is gitignored,

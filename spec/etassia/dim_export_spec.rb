@@ -20,7 +20,7 @@ RSpec.describe Etassia::DimExport do
     source = "flowchart TD\n  A[Start] -->|go| B[End]\n"
     doc = JSON.parse(described_class.from_source(source))
 
-    expect(doc["dim"]).to eq("0.1")
+    expect(doc["dim"]).to eq("0.2")
     expect(doc["notation"]).to eq("mermaid-flowchart")
     expect(doc["graph"]["children"].map { |n| n["id"] }).to eq(%w[A B])
     expect(doc["graph"]["children"].first["content"].first["text"]).to eq("Start")
@@ -54,7 +54,7 @@ RSpec.describe Etassia::DimExport do
     out, _err, status = Open3.capture3("bundle", "exec", "etassia",
                                        "render", "--dump-dim", stdin_data: "flowchart TD\n A-->B\n")
     expect(status.exitstatus).to eq(0)
-    expect(JSON.parse(out)["dim"]).to eq("0.1")
+    expect(JSON.parse(out)["dim"]).to eq("0.2")
   end
 
   it "exports a Diagram::Flowchart model directly" do

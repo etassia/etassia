@@ -62,7 +62,7 @@ module Etassia
     method_option :dump_dim,
                   type: :boolean,
                   default: false,
-                  desc: "Emit the parsed diagram as canonical DIM 0.1 JSON"
+                  desc: "Emit the parsed diagram as canonical DIM 0.2 JSON"
     method_option :metadata,
                   type: :boolean,
                   default: false,

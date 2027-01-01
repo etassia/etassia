@@ -4,7 +4,7 @@ require "json"
 
 module Etassia
   module Notation
-    # The DIM notation: a Diagram Interchange Model 0.1 document — the
+    # The DIM notation: a Diagram Interchange Model document (0.1 or 0.2) — the
     # JSON a model tool emits (the emitter guide is etassia/docs
     # emitter-guide.md). Detection is structural: a JSON object carrying
     # a `dim` version and a `graph`.
