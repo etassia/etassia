@@ -3025,7 +3025,7 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_text_spec-0b25e2d1.mmd
   verdict: valid
-  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_text_spec-0dcd010a.mmd
   verdict: valid
   evidence: mmdc rendered it
