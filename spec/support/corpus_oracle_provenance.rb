@@ -8,11 +8,11 @@ module CorpusOracleProvenance
   def judged_provenance(svg)
     { "source_sha256" => match(/\A\h{64}\z/),
       "svg_sha256" => Digest::SHA256.hexdigest(svg),
-      "toolchain" => { "mmdc" => CorpusOracle::EXPECTED_CLI } }
+      "toolchain" => { "mermaid" => CorpusOracle::EXPECTED_CLI } }
   end
 
   # The base provenance plus tools the row records but must not all keep.
   def full_provenance(base)
-    base.merge("mermaid" => "11.16.1", "chromium" => "131.0", "node" => "22")
+    base.merge("node" => "22")
   end
 end

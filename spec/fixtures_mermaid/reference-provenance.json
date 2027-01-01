@@ -3,10 +3,7 @@
   "toolchain": {
     "node": "22.23.1",
     "npm": "10.9.8",
-    "mmdc": "11.12.0",
-    "mermaid": "11.16.1",
-    "puppeteer": "23.11.1",
-    "chromium": "131.0.6778.204",
+    "mermaid": "13.0.0",
     "font": {
       "package": "@fontsource/noto-sans",
       "version": "5.3.0",
@@ -5778,6 +5775,29 @@
         "spec/fixtures_mermaid/flowchart/flow_text_spec-0828367a.svg"
       ],
       "output_sha256": "c5e169f0c3473d859f2daf1529dea9a3d729329b48903090b6e732f2e7a26767"
+    },
+    {
+      "reference": "spec/fixtures_mermaid/flowchart/flow_text_spec-0b25e2d1.svg",
+      "cases": [
+        "flowchart/flow_text_spec-0b25e2d1.mmd"
+      ],
+      "source_sha256": "81277400370ddcb638da865a903e0875273b946f7ef3a2d23b8cf39f0de25e75",
+      "upstream_sha": null,
+      "upstream_sha_status": "unknown: corpus metadata has no upstream commit SHA",
+      "upstream_source_file": "/Users/mulgogi/src/external/mermaid-js/packages/mermaid/src/diagrams/flowchart/parser/flow-text.spec.js",
+      "upstream_line_number": 0,
+      "generated_on": "2027-01-01",
+      "command": [
+        "node",
+        "scripts/mermaid_oracle.mjs",
+        "--configFile",
+        "config/mermaid-oracle.json",
+        "-i",
+        "spec/mermaid/flowchart/flow_text_spec-0b25e2d1.mmd",
+        "-o",
+        "spec/fixtures_mermaid/flowchart/flow_text_spec-0b25e2d1.svg"
+      ],
+      "output_sha256": "14e7f687d15825853e7fd501658282a62a3e80cdad96a1e5259a61522252a94f"
     },
     {
       "reference": "spec/fixtures_mermaid/flowchart/flow_text_spec-3f2228b5.svg",

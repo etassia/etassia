@@ -326,7 +326,7 @@ RSpec.describe MermaidDiff, :aggregate_failures do
       only("mmdc", version_mmdc("11.11.0")) do
         expect { harness.send(:check_oracle) }
           .to raise_error(SystemExit)
-          .and output(/mmdc is 11\.11\.0, expected 11\.12\.0/).to_stderr
+          .and output(/mmdc is 11\.11\.0, expected 13\.0\.0/).to_stderr
       end
     end
 

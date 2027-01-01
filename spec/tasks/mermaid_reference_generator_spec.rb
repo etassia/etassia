@@ -30,7 +30,7 @@ RSpec.describe MermaidReferenceGenerator do
   before do
     FileUtils.mkdir_p(File.join(root, "scoreboard"))
     allow(toolchain).to receive(:verify_toolchain).and_return(
-      "mmdc" => "11.12.0", "mermaid" => "11.16.1",
+      "mermaid" => "13.0.0",
     )
     allow(toolchain).to receive(:command) { |*args| ["mmdc", *args] }
     allow(runner).to receive(:run_mmdc) do |_input, output|
@@ -54,7 +54,7 @@ RSpec.describe MermaidReferenceGenerator do
     generator.generate
 
     expect(provenance_summary).to eq(
-      ["11.12.0", nil, described_class::UNKNOWN_UPSTREAM, true, true, true],
+      ["13.0.0", nil, described_class::UNKNOWN_UPSTREAM, true, true, true],
     )
   end
 
@@ -157,7 +157,7 @@ RSpec.describe MermaidReferenceGenerator do
   end
 
   def provenance_values(payload, record)
-    [payload.dig("toolchain", "mmdc"), record["upstream_sha"],
+    [payload.dig("toolchain", "mermaid"), record["upstream_sha"],
      record.fetch("upstream_sha_status"), !record.fetch("command").empty?,
      record.fetch("source_sha256").length == 64,
      record.fetch("output_sha256").length == 64]

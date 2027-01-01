@@ -1,13 +1,14 @@
 {
+  "oracle": "mermaid 13.0.0",
   "mermaid": [
     {
       "type": "flowchart",
       "keyword": "graph, flowchart, or flowchart-elk",
       "carried": true,
       "corpus_cases": 331,
-      "scoreable_cases": 274,
-      "corpus_passing": 274,
-      "status": "274/274 scoreable passing; 57 damaged or rejected"
+      "scoreable_cases": 275,
+      "corpus_passing": 275,
+      "status": "275/275 scoreable passing; 56 damaged or rejected"
     },
     {
       "type": "sequence",
@@ -23,9 +24,9 @@
       "keyword": "classDiagram",
       "carried": true,
       "corpus_cases": 465,
-      "scoreable_cases": 321,
+      "scoreable_cases": 327,
       "corpus_passing": 321,
-      "status": "321/321 scoreable passing; 144 damaged or rejected"
+      "status": "321/327 scoreable passing; 138 damaged or rejected"
     },
     {
       "type": "state_diagram",
@@ -122,9 +123,9 @@
       "keyword": "radar-beta",
       "carried": true,
       "corpus_cases": 42,
-      "scoreable_cases": 22,
+      "scoreable_cases": 23,
       "corpus_passing": 22,
-      "status": "22/22 scoreable passing; 20 damaged or rejected"
+      "status": "22/23 scoreable passing; 19 damaged or rejected"
     },
     {
       "type": "block",
@@ -194,9 +195,9 @@
       "keyword": "C4Context, C4Container, C4Component, C4Dynamic, C4Deployment, or a C4 diagram",
       "carried": true,
       "corpus_cases": 47,
-      "scoreable_cases": 25,
+      "scoreable_cases": 31,
       "corpus_passing": 25,
-      "status": "25/25 scoreable passing; 22 damaged or rejected"
+      "status": "25/31 scoreable passing; 16 damaged or rejected"
     },
     {
       "type": "info",
@@ -212,9 +213,9 @@
       "keyword": "error",
       "carried": true,
       "corpus_cases": 4,
-      "scoreable_cases": 3,
-      "corpus_passing": 3,
-      "status": "3/3 scoreable passing; 1 damaged or rejected"
+      "scoreable_cases": 0,
+      "corpus_passing": 0,
+      "status": "all 4 cases damaged or rejected"
     }
   ],
   "plantuml": [
@@ -341,6 +342,51 @@
   ],
   "reference-gaps": {
     "plantuml-jar": [],
-    "mermaid-cli": []
+    "mermaid-cli": [
+      {
+        "type": "agentflow",
+        "carried": false
+      },
+      {
+        "type": "cynefin",
+        "carried": false
+      },
+      {
+        "type": "eventmodeling",
+        "carried": false
+      },
+      {
+        "type": "ishikawa",
+        "carried": false
+      },
+      {
+        "type": "json",
+        "carried": false
+      },
+      {
+        "type": "railroad",
+        "carried": false
+      },
+      {
+        "type": "treeview",
+        "carried": false
+      },
+      {
+        "type": "usecase",
+        "carried": false
+      },
+      {
+        "type": "venn",
+        "carried": false
+      },
+      {
+        "type": "wardley",
+        "carried": false
+      },
+      {
+        "type": "zenuml",
+        "carried": false
+      }
+    ]
   }
 }

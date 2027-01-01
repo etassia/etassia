@@ -30,7 +30,7 @@ module SpecSupport
       private
 
       def element_entries(extractor, doc)
-        doc.xpath("//g[@id]").filter_map do |group|
+        doc.xpath("//g[@id or @data-id]").filter_map do |group|
           element = element(extractor, group)
           [group, element] if element
         end
@@ -64,12 +64,14 @@ module SpecSupport
       end
 
       def identify(group)
-        id = group["id"]
+        id = group["id"] || group["data-id"]
         classes = group["class"].to_s.split
         reference_kind(reference_id(group), classes) || etassia_kind(id)
       end
 
       def reference_id(group)
+        return group["data-id"].to_s unless group["id"]
+
         root_id = group.document.root["id"].to_s
         group["id"].delete_prefix("#{root_id}-")
       end

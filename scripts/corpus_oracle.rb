@@ -24,14 +24,14 @@ module CorpusOracle
 
   # The CLI version remains part of the on-disk compatibility check. New
   # refreshes additionally carry MermaidToolchain's complete provenance.
-  EXPECTED_CLI = "11.12.0"
+  EXPECTED_CLI = "13.0.0"
 
   class InfrastructureError < StandardError; end
 
   # What each verdict row records about the tool that gave it: the same
   # identity fields the file-level provenance carries, so a row stays
   # attributable when rows from different refreshes are merged.
-  TOOLCHAIN_KEYS = %w[mmdc mermaid chromium].freeze
+  TOOLCHAIN_KEYS = %w[mermaid].freeze
   ROW_HASHES = %w[source_sha256].freeze
 
   # A thrown mermaid diagnostic names its class on its first line
@@ -51,10 +51,10 @@ module CorpusOracle
     return {} unless File.exist?(path)
 
     file = YAML.load_file(path)
-    measured = recorded_mmdc(file)
+    measured = recorded_mermaid(file)
     unless measured == EXPECTED_CLI
       raise InfrastructureError,
-            "#{File.basename(path)} was measured with mmdc " \
+            "#{File.basename(path)} was measured with mermaid " \
             "#{measured.inspect}, not #{EXPECTED_CLI}; run --oracle again"
     end
 
@@ -62,9 +62,9 @@ module CorpusOracle
   end
 
   # nil unless the file is a mapping with a provenance mapping.
-  def recorded_mmdc(file)
+  def recorded_mermaid(file)
     provenance = file["provenance"] if file.is_a?(Hash)
-    provenance["mmdc"] if provenance.is_a?(Hash)
+    provenance["mermaid"] if provenance.is_a?(Hash)
   end
 
   # Returns [verdict, evidence] with verdict "valid" or "invalid".
@@ -77,7 +77,7 @@ module CorpusOracle
   end
 
   def evidence(what)
-    "mmdc #{EXPECTED_CLI} #{what} (oracle-verdicts.yml)"
+    "mermaid #{EXPECTED_CLI} #{what} (oracle-verdicts.yml)"
   end
 
   # Row keys a verdict row lacks. Rows from before per-row provenance lack all
@@ -85,7 +85,7 @@ module CorpusOracle
   def missing_provenance(row)
     missing = ROW_HASHES.reject { |key| row[key].is_a?(String) }
     missing << "svg_sha256" if accepts_without_svg_hash?(row)
-    missing << "toolchain.mmdc" unless mmdc_toolchain?(row["toolchain"])
+    missing << "toolchain.mermaid" unless mermaid_toolchain?(row["toolchain"])
     missing
   end
 
@@ -93,8 +93,8 @@ module CorpusOracle
     row["verdict"] == "accepts" && !row["svg_sha256"].is_a?(String)
   end
 
-  def mmdc_toolchain?(toolchain)
-    toolchain.is_a?(Hash) && toolchain["mmdc"]
+  def mermaid_toolchain?(toolchain)
+    toolchain.is_a?(Hash) && toolchain["mermaid"]
   end
 
   # Runs one source through mmdc. Returns ["accepts", nil] or
@@ -258,12 +258,12 @@ module CorpusOracle
   def test_provenance
     cli = cli_version
     refuse_unexpected_cli(cli) unless cli == EXPECTED_CLI
-    { "mmdc" => cli, "test_toolchain" => true }
+    { "mermaid" => cli, "test_toolchain" => true }
   end
 
   def refuse_unexpected_cli(cli)
     found = cli.empty? ? "missing or not answering" : cli
-    raise InfrastructureError, "mmdc is #{found}, not #{EXPECTED_CLI}"
+    raise InfrastructureError, "mermaid is #{found}, not #{EXPECTED_CLI}"
   end
 
   def cli_version

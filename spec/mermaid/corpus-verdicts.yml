@@ -100,23 +100,23 @@
   evidence: mmdc rendered it
 - case: block/a_diagram_with_auto_column_statements-b4d29183.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Block 1 (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Block 1 (oracle-verdicts.yml)'
 - case: block/a_diagram_with_column_statements-f159d8bc.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Block 1 (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Block 1 (oracle-verdicts.yml)'
 - case: block/a_diagram_without_column_statements-d1b86af5.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Block 1 (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Block 1 (oracle-verdicts.yml)'
 - case: block/a_node_with_a_square_shape_and_a_label-807b8b5c.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: block/arrow_blocks-b1e05b5e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Block 1 (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Block 1 (oracle-verdicts.yml)'
 - case: block/block-b7a88657.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -131,50 +131,51 @@
   evidence: mmdc rendered it
 - case: block/blocks_mixed_with_compound_blocks-4df30c9b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Block 1Block 2Block 3 (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Block 1Block 2Block 3 (oracle-verdicts.yml)'
 - case: block/blocks_next_to_each_other-d6e34980.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Block 1Block 2 (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Block 1Block 2 (oracle-verdicts.yml)'
 - case: block/blocks_on_top_of_each_other-742a6cd3.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Block 1Block 2 (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Block 1Block 2 (oracle-verdicts.yml)'
 - case: c4/c4-8ab0b1ef.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: c4/c4_spec-40e418b1.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Lexical error on line 1. Unrecognized
-    text. (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: C4.5 should render a simple C4Deployment diagram (oracle-verdicts.yml)'
 - case: c4/c4_spec-46768dc6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: C4 diagram (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: C4 diagram (oracle-verdicts.yml)'
 - case: c4/c4_spec-5cb5349f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Lexical error on line 1. Unrecognized
-    text. (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: C4.3 should render a simple C4Component diagram (oracle-verdicts.yml)'
 - case: c4/c4_spec-a35c3c27.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Lexical error on line 1. Unrecognized
-    text. (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: C4.2 should render a simple C4Container diagram (oracle-verdicts.yml)'
 - case: c4/c4_spec-b1338343.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Lexical error on line 1. Unrecognized
-    text. (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: C4.4 should render a simple C4Dynamic diagram (oracle-verdicts.yml)'
 - case: c4/c4_spec-ec059fa6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: C4.1 should render a simple C4Conte (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: C4.1 should render a simple C4Context diagram (oracle-verdicts.yml)'
 - case: c4/diagram_orchestration_spec-de6f44eb.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Lexical error on line 1. Unrecognized
-    text. (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 10: Expected
+    a line break, got `;`; each statement goes on a line of its own. (oracle-verdicts.yml)'
 - case: c4/mermaidapi_spec-eb6da39c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 10: Expected
+    an element such as `Person(alias, "Label")`, a relation such as `Rel(from, t (oracle-verdicts.yml)'
 - case: c4/should_allow_default_in_the_parameters-e6593b36.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -206,13 +207,11 @@
   verdict: artifact
   evidence: uninterpolated ${} template
 - case: c4/should_parse_a_link-c5af83ba.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: TypeError: c4Shape[textType].text.split is not
-    a function (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: c4/should_parse_a_link-f27631de.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: TypeError: c4Shape[textType].text.split is not
-    a function (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: c4/should_parse_a_link-fe18b512.mmd
   verdict: artifact
   evidence: uninterpolated ${} template
@@ -220,27 +219,23 @@
   verdict: artifact
   evidence: uninterpolated ${} template
 - case: c4/should_parse_a_sprite-5edd570a.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: TypeError: c4Shape[textType].text.split is not
-    a function (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: c4/should_parse_a_sprite-ac91af94.mmd
   verdict: artifact
   evidence: uninterpolated ${} template
 - case: c4/should_parse_a_sprite-f6920fba.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: TypeError: c4Shape[textType].text.split is not
-    a function (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: c4/should_parse_tags-5de50e83.mmd
   verdict: artifact
   evidence: uninterpolated ${} template
 - case: c4/should_parse_tags-616e2fc3.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: TypeError: c4Shape[textType].text.split is not
-    a function (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: c4/should_parse_tags-810b5561.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: TypeError: c4Shape[textType].text.split is not
-    a function (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: c4/should_parse_tags-96bbad18.mmd
   verdict: artifact
   evidence: uninterpolated ${} template
@@ -303,13 +298,16 @@
   evidence: mmdc rendered it
 - case: class_diagram/class_spec-cc39a334.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 11: Expected
+    a class name, got `\`; write it as `namespace Name {` with classes and notes (oracle-verdicts.yml)'
 - case: class_diagram/class_spec-e20de430.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 11: Expected
+    a class name, got `\`; write it as `namespace Name {` with classes and notes (oracle-verdicts.yml)'
 - case: class_diagram/class_spec-e35a838d.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 11: Expected
+    a class name, got `\`; write it as `namespace Name {` with classes and notes (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_elk_v3_spec-04c6aafa.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -348,7 +346,8 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-01fd0edb.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-033a40d3.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-82e5cb4f'
@@ -357,7 +356,8 @@
   evidence: 'twin rendered: classdiagram_spec-7652e2bc'
 - case: class_diagram/classdiagram_spec-05f1f840.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-0836dbf4.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_member_and_method_definitions-33e71d97'
@@ -366,13 +366,16 @@
   evidence: 'twin rendered: should_handle_generic_return_types-5f2ca893'
 - case: class_diagram/classdiagram_spec-0a93d562.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-0b63114e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-0d81a776.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 12: Expected
+    a quoted string, got a line break; write it as `link Class "url"`. (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-0df8b35b.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -384,10 +387,12 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-0fb101a2.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-1011b382.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-10548117.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-ecb64073'
@@ -396,13 +401,15 @@
   evidence: 'twin rendered: should_handle_generic_class_with_a_literal_name-3d8d65f3'
 - case: class_diagram/classdiagram_spec-11949457.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-11ce0652.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-0df8b35b'
 - case: class_diagram/classdiagram_spec-13ef4e54.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-145f05bd.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_member_definitions-9186f66d'
@@ -411,13 +418,15 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-15b3a3f4.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-15d492d7.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_visibility-d535dbb9'
 - case: class_diagram/classdiagram_spec-1770eb2f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-18dd269e.mmd
   verdict: valid
   evidence: 'twin rendered: should_parse_a_class_with_text_label_and_css_cla-c66bf15e'
@@ -432,34 +441,41 @@
   evidence: 'twin rendered: should_handle_generic_class_with_brackets-f8114c2f'
 - case: class_diagram/classdiagram_spec-1c074d15.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-1c925020.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_a_comment_inside_brackets-4231bac0'
 - case: class_diagram/classdiagram_spec-1ded39b8.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-20125696.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-20717dd9.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-c1910d20'
 - case: class_diagram/classdiagram_spec-22a4c599.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-23ae07fe.mmd
   verdict: valid
   evidence: 'twin rendered: should_parse_two_classes_with_text_labels_and_cs-0279db01'
 - case: class_diagram/classdiagram_spec-23bfb709.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-248ca556.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-24ce281d.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-25b880aa.mmd
   verdict: valid
   evidence: 'twin rendered: should_parse_a_class_with_a_text_label_members_a-6a93a4c0'
@@ -474,7 +490,8 @@
   evidence: 'twin rendered: should_handle_relationships_with_labels-a1a3cc69'
 - case: class_diagram/classdiagram_spec-2db03dc0.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-2e88c886.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -498,7 +515,8 @@
   evidence: 'twin rendered: should_add_bracket_members_in_right_order-e958b1f7'
 - case: class_diagram/classdiagram_spec-3162c1fb.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-36b2b0e0.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-fc1b2cd8'
@@ -525,7 +543,8 @@
   evidence: 'twin rendered: should_handle_class_names_with_underscore-d09aea84'
 - case: class_diagram/classdiagram_spec-3df1a532.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-3e2c2aa1.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_member_definitions-4b4965ea'
@@ -543,13 +562,15 @@
   evidence: 'twin rendered: classdiagram_spec-c77a4a9b'
 - case: class_diagram/classdiagram_spec-46111c63.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-4655a881.mmd
   verdict: valid
   evidence: 'twin rendered: should_parse_a_class_with_a_text_label_and_membe-55b10b45'
 - case: class_diagram/classdiagram_spec-46de0459.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-47a1ab30.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -558,7 +579,8 @@
   evidence: 'twin rendered: should_handle_backticked_class_names-864b5f8e'
 - case: class_diagram/classdiagram_spec-49230672.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-4bf09e3e.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -567,10 +589,12 @@
   evidence: 'twin rendered: should_handle_backticked_class_name-11b3c269'
 - case: class_diagram/classdiagram_spec-4cc37c65.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-4e84fabe.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-4ed372fc.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -582,22 +606,27 @@
   evidence: 'twin rendered: should_parse_a_class_with_text_label_and_css_cla-78750f20'
 - case: class_diagram/classdiagram_spec-56ba0531.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-576cca18.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_return_types_on_methods-c45880da'
 - case: class_diagram/classdiagram_spec-5814b765.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-5928c7db.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-5d7a075e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-5ed6b4d9.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-5fcf0a71.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-1513329b'
@@ -609,13 +638,15 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-64f0497b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-653b7d93.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-6556a77b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 20: Expected
+    a quoted string, got `_self`; write it as `click Class call fn()` or `click  (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-684a7f4f.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -636,16 +667,19 @@
   evidence: 'twin rendered: classdiagram_spec-b5e96550'
 - case: class_diagram/classdiagram_spec-6e31fd51.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-6fd26ade.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_visibility-118815e0'
 - case: class_diagram/classdiagram_spec-6ff21fb7.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 21: Expected
+    a quoted string, got `_self`; write it as `click Class call fn()` or `click  (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-707ca1b6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-710a0308.mmd
   verdict: valid
   evidence: 'twin rendered: should_parse_a_class_with_text_label_and_css_cla-78750f20'
@@ -663,16 +697,18 @@
   evidence: 'twin rendered: should_handle_relation_definitions_extension-dd7b04a9'
 - case: class_diagram/classdiagram_spec-78aa7ceb.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-7ceae3ee.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_cardinality_and_labels-75d6fa28'
 - case: class_diagram/classdiagram_spec-7d6a0ae0.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-7f7323f5.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: svg element not in render tree (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: class_diagram/classdiagram_spec-7fb9bd59.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -693,7 +729,8 @@
   evidence: 'twin rendered: should_handle_generics-88a95472'
 - case: class_diagram/classdiagram_spec-83d6d7d0.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-8545a3f2.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-82e5cb4f'
@@ -708,25 +745,31 @@
   evidence: 'twin rendered: classdiagram_spec-8f1d808d'
 - case: class_diagram/classdiagram_spec-882bceb7.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-8910adc4.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-89847e28.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-898d7d99.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 21: Expected
+    a quoted string, got `_self`; write it as `click Class call fn()` or `click  (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-89ce3621.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-8c66ee58.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-8c8ef44a.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-8d773562.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_relation_definitions_with_type_onl-5100eeea'
@@ -735,7 +778,8 @@
   evidence: 'twin rendered: should_handle_generic_class-0b14c539'
 - case: class_diagram/classdiagram_spec-8e451dc2.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-8ec26131.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-2ec25484'
@@ -744,19 +788,23 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-8f72dc14.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 12: Expected
+    a quoted string, got a line break; write it as `link Class "url"`. (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-8faa09e5.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-8fb6838d.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-91391049.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-91d2dca6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-9229606e.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-ecb64073'
@@ -765,7 +813,8 @@
   evidence: 'twin rendered: should_handle_a_mix_of_members_defined_in_and_ou-543a9200'
 - case: class_diagram/classdiagram_spec-93fd5dd4.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-94a391e5.mmd
   verdict: valid
   evidence: 'twin rendered: should_add_bracket_members_in_right_order-5716bdac'
@@ -777,16 +826,20 @@
   evidence: 'twin rendered: should_handle_a_comment_inside_brackets-9eaf1705'
 - case: class_diagram/classdiagram_spec-993711e5.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-99935c8c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-9b7740f8.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-9b9272c6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-9bf9c746.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_backticked_class_names-611e333e'
@@ -816,16 +869,19 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-a220c8c8.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-a2994e3e.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_dashed_relation_definition_of_diff-f7cbe836'
 - case: class_diagram/classdiagram_spec-a5a3ca4d.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-a7e92165.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-a8d4fbb3.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_an_empty_class_body_with-3b7575b3'
@@ -834,10 +890,12 @@
   evidence: 'twin rendered: should_handle_method_definitions-1b79fd93'
 - case: class_diagram/classdiagram_spec-aaa315f8.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-aafd9409.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-ab0cc3b6.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -846,10 +904,12 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-ac76b282.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 16: Expected
+    a quoted string, got a line break; write it as `callback Class "function"`. (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-acf6f03d.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-ae3022ac.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_generic_types-994062c2'
@@ -861,7 +921,8 @@
   evidence: 'twin rendered: classdiagram_spec-b5e96550'
 - case: class_diagram/classdiagram_spec-b5b05534.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-b5e96550.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -870,10 +931,12 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-b832406f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-b8608261.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-b9b4b9c7.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -885,16 +948,19 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-bbb83d9d.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-bc09f83d.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-bc16b2f5.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-bcf14374.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-bcf92af6.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -906,7 +972,8 @@
   evidence: 'twin rendered: should_handle_a_comment_inside_brackets-9eaf1705'
 - case: class_diagram/classdiagram_spec-be23b67b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-be4e15a3.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_member_definitions-4b4965ea'
@@ -915,7 +982,8 @@
   evidence: 'twin rendered: should_handle_generic_types_in_members_in_class-d04aac61'
 - case: class_diagram/classdiagram_spec-c071c93e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-c1910d20.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -936,28 +1004,33 @@
   evidence: 'twin rendered: classdiagram_spec-8f1d808d'
 - case: class_diagram/classdiagram_spec-ce80c05a.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-d0c7516d.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-d52f200c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-d55aa7df.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-d56ebd89.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_simple_member_declaration_with_typ-a4611a00'
 - case: class_diagram/classdiagram_spec-d6cceedd.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-d7130dfa.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: svg element not in render tree (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: class_diagram/classdiagram_spec-d7d7c49d.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-d8065ef7.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-c77a4a9b'
@@ -966,25 +1039,30 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-d985c318.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-db377a28.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-1513329b'
 - case: class_diagram/classdiagram_spec-db5b1ab5.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-dd7337b2.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-ddf34467.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-ddfcc6a0.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_generic_types_in_arguments-a7d54a82'
 - case: class_diagram/classdiagram_spec-de3e6170.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-de606d76.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-c1910d20'
@@ -993,7 +1071,8 @@
   evidence: 'twin rendered: should_parse_diagram_with_direction-ba994d6a'
 - case: class_diagram/classdiagram_spec-e0fe1916.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-e2283033.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-c1910d20'
@@ -1004,8 +1083,8 @@
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-e67f67a1.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: svg element not in render tree (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: class_diagram/classdiagram_spec-e6ecea55.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-2ec25484'
@@ -1020,40 +1099,49 @@
   evidence: 'twin rendered: classdiagram_spec-ecb64073'
 - case: class_diagram/classdiagram_spec-e94dfee9.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-ecb265e7.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-ecb64073.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-ed1c046c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 15: Expected
+    a quoted string, got `_self`; write it as `link Class "url"`. (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-ed4d936c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-ed7199c6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-efbfea2b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-f0bc7096.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_return_types_as_array-a126f77c'
 - case: class_diagram/classdiagram_spec-f1e5ff4e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-f25b0880.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-f25cf0d9.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-0df8b35b'
 - case: class_diagram/classdiagram_spec-f417697f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-f447e892.mmd
   verdict: valid
   evidence: 'twin rendered: should_parse_a_class_with_a_text_label_members_a-6a93a4c0'
@@ -1062,7 +1150,8 @@
   evidence: 'twin rendered: should_handle_relation_definitions_composition_o-fd4c5630'
 - case: class_diagram/classdiagram_spec-f5041ce0.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-f50fcc43.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1073,8 +1162,8 @@
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-0df8b35b'
 - case: class_diagram/classdiagram_spec-f8d72790.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: svg element not in render tree (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: class_diagram/classdiagram_spec-f9b0f05a.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1089,7 +1178,8 @@
   evidence: 'twin rendered: should_handle_generic_class_with_brackets_and_a-034af121'
 - case: class_diagram/classdiagram_spec-ff2fe224.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_styles_spec-098ab77f.mmd
   verdict: valid
   evidence: 'twin rendered: should_be_possible_to_apply_a_css_class_to_a_cla-3620f49a'
@@ -1098,25 +1188,30 @@
   evidence: 'twin rendered: should_be_possible_to_apply_a_css_class_to_a_cla-a593c027'
 - case: class_diagram/classdiagram_styles_spec-945bb347.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 12: Expected
+    a quoted string, got `pink`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_styles_spec-a7127f80.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 12: Expected
+    a quoted string, got `exClass`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_styles_spec-ae8c150c.mmd
   verdict: valid
   evidence: 'twin rendered: should_properly_assign_styles_from_a_class_defin-5f10c4d3'
 - case: class_diagram/classdiagram_styles_spec-bf7e8658.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 11: Expected
+    a quoted string, got `exClass`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_styles_spec-cb18d995.mmd
   verdict: valid
   evidence: 'twin rendered: should_be_possible_to_apply_a_style_to_an_indivi-5597dbc5'
 - case: class_diagram/classdiagram_styles_spec-cb235322.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 12: Expected
+    a quoted string, got `bold`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_styles_spec-e2427a19.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 12: Expected
+    a quoted string, got `exClass`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_styles_spec-e4d4f586.mmd
   verdict: valid
   evidence: 'twin rendered: should_be_possible_to_define_and_assign_a_class-2a55e80f'
@@ -1182,28 +1277,34 @@
   evidence: mmdc rendered it
 - case: class_diagram/diagram_orchestration_spec-13ffc209.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/diagram_orchestration_spec-474e1474.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/diagram_orchestration_spec-8f88f684.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 16: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/mermaidapi_spec-1486454c.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/mermaidapi_spec-81af1ca1.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 16: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/mermaidapi_spec-8d45cf3c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/mermaidapi_spec-a673aac1.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/mermaidapi_spec-fbb2fb84.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: Expected
+    a class name, a member line, an annotation such as `<<interface>>` or a stat (oracle-verdicts.yml)'
 - case: class_diagram/should_add_bracket_members_in_right_order-5716bdac.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1215,7 +1316,8 @@
   evidence: mmdc rendered it
 - case: class_diagram/should_associate_callback_appropriately-caa3412c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 16: Expected
+    a quoted string, got a line break; write it as `callback Class "function"`. (oracle-verdicts.yml)'
 - case: class_diagram/should_associate_callback_appropriately_with_an-e4ca0495.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1227,43 +1329,54 @@
   evidence: mmdc rendered it
 - case: class_diagram/should_associate_click_and_href_link_and_css_app-8dff4b11.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/should_associate_click_and_href_link_appropriate-edf1c9b5.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/should_associate_click_and_href_link_with_target-b9ae3219.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 20: Expected
+    a quoted string, got `_self`; write it as `click Class call fn()` or `click  (oracle-verdicts.yml)'
 - case: class_diagram/should_associate_click_and_href_link_with_toolti-292bfb95.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/should_associate_click_and_href_link_with_toolti-b4ea09a5.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 21: Expected
+    a quoted string, got `_self`; write it as `click Class call fn()` or `click  (oracle-verdicts.yml)'
 - case: class_diagram/should_associate_link_and_css_appropriately-aa7968b8.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 12: Expected
+    a quoted string, got a line break; write it as `link Class "url"`. (oracle-verdicts.yml)'
 - case: class_diagram/should_associate_link_appropriately-d52d2ef0.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 15: Expected
+    a quoted string, got `_self`; write it as `link Class "url"`. (oracle-verdicts.yml)'
 - case: class_diagram/should_associate_link_with_tooltip-f90aa790.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 12: Expected
+    a quoted string, got a line break; write it as `link Class "url"`. (oracle-verdicts.yml)'
 - case: class_diagram/should_be_possible_to_apply_a_css_class_to_a_cla-3620f49a.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/should_be_possible_to_apply_a_css_class_to_a_cla-95c9521c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 11: Expected
+    a quoted string, got `exClass`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/should_be_possible_to_apply_a_css_class_to_a_cla-a593c027.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/should_be_possible_to_apply_a_cssclass_to_a_clas-97fdecbd.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 12: Expected
+    a quoted string, got `exClass`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/should_be_possible_to_apply_a_cssclass_to_a_comm-3ba4969f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 12: Expected
+    a quoted string, got `exClass`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/should_be_possible_to_apply_a_style_to_an_indivi-5597dbc5.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1272,7 +1385,8 @@
   evidence: mmdc rendered it
 - case: class_diagram/should_be_possible_to_define_and_assign_a_class-74f55631.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 12: Expected
+    a quoted string, got `pink`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/should_handle_a_comment_inside_brackets-4231bac0.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1308,7 +1422,8 @@
   evidence: mmdc rendered it
 - case: class_diagram/should_handle_backtick_quoted_namespace_names-8274b0b7.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 11: Expected
+    a class name, got `\`; write it as `namespace Name {` with classes and notes (oracle-verdicts.yml)'
 - case: class_diagram/should_handle_backticked_class_name-11b3c269.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1413,13 +1528,16 @@
   evidence: mmdc rendered it
 - case: class_diagram/should_handle_href_link-099a0e24.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/should_handle_href_link_with_tooltip-883cfcfa.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 18: Expected
+    a quoted string, got a line break; write it as `click Class call fn()` or `c (oracle-verdicts.yml)'
 - case: class_diagram/should_handle_href_link_with_tooltip_and_target-b0eacf7c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 21: Expected
+    a quoted string, got `_self`; write it as `click Class call fn()` or `click  (oracle-verdicts.yml)'
 - case: class_diagram/should_handle_member_and_method_definitions-33e71d97.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1497,34 +1615,41 @@
   evidence: mmdc rendered it
 - case: class_diagram/should_parse_a_class_with_a_text_label-2f9e7ad8.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_a_class_with_a_text_label-772f1fc1.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/should_parse_a_class_with_a_text_label_and_membe-4851bc73.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_a_class_with_a_text_label_and_membe-4eaf8011.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_a_class_with_a_text_label_and_membe-55b10b45.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/should_parse_a_class_with_a_text_label_member_an-b91887c4.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_a_class_with_a_text_label_members_a-0e2292d1.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_a_class_with_a_text_label_members_a-6a93a4c0.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/should_parse_a_class_with_text_label_and_css_cla-0f9dc731.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_a_class_with_text_label_and_css_cla-3f8cc6fc.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_a_class_with_text_label_and_css_cla-78750f20.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1532,11 +1657,11 @@
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/should_parse_classes_with_different_text_labels-3b6eef91.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: svg element not in render tree (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: class_diagram/should_parse_classes_with_different_text_labels-ef4861fc.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: svg element not in render tree (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: class_diagram/should_parse_diagram_with_direction-ba994d6a.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1548,22 +1673,26 @@
   evidence: mmdc rendered it
 - case: class_diagram/should_parse_two_classes_with_text_labels-cc0be03b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_two_classes_with_text_labels_and_cs-0279db01.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/should_parse_two_classes_with_text_labels_and_cs-041a1e8d.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_two_classes_with_text_labels_and_cs-751f3ca7.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted string, got `]`; write it as `class Name`, with an optional `["labe (oracle-verdicts.yml)'
 - case: class_diagram/should_parse_two_classes_with_text_labels_and_cs-df074ec4.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: class_diagram/should_properly_assign_multiple_classes_and_styl-b6145455.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 12: Expected
+    a quoted string, got `bold`; write it as `cssClass "Class1,Class2" name`. (oracle-verdicts.yml)'
 - case: class_diagram/should_properly_assign_styles_from_a_class_defin-5f10c4d3.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1614,7 +1743,8 @@
   evidence: mmdc rendered it
 - case: class_diagram/yari-705947a2.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 1: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 14: Expected
+    a line break, got `class`. (oracle-verdicts.yml)'
 - case: class_diagram/yari-775fffe7.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1647,7 +1777,8 @@
   evidence: mmdc rendered it
 - case: class_diagram/yari-afc4579e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 1: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 14: Expected
+    a line break, got `class`. (oracle-verdicts.yml)'
 - case: class_diagram/yari-b1566ad3.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1704,10 +1835,14 @@
   evidence: mmdc rendered it
 - case: er_diagram/cannot_contain_because_it_could_start_and_escape-eb5c05ca.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Expected
+    an entity name or a statement such as `style`, `classDef`, `class` or `subgra
+    (oracle-verdicts.yml)'
 - case: er_diagram/cannot_contain_because_it_interferes_with_parsin-98f2b505.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Expected
+    an entity name or a statement such as `style`, `classDef`, `class` or `subgra
+    (oracle-verdicts.yml)'
 - case: er_diagram/cannot_newline_backspace_or_vertical_characters-c6cf992f.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1752,7 +1887,9 @@
   evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-1622430a.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Expected
+    an entity name or a statement such as `style`, `classDef`, `class` or `subgra
+    (oracle-verdicts.yml)'
 - case: er_diagram/erdiagram_spec-16508afb.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1797,7 +1934,9 @@
   evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-4eb49b63.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Expected
+    an entity name or a statement such as `style`, `classDef`, `class` or `subgra
+    (oracle-verdicts.yml)'
 - case: er_diagram/erdiagram_spec-4fb39e72.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1941,7 +2080,9 @@
   evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-d3d7fc8e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 9: Expected
+    an entity name or a statement such as `style`, `classDef`, `class` or `subgra
+    (oracle-verdicts.yml)'
 - case: er_diagram/erdiagram_spec-d8eaebdd.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2171,18 +2312,21 @@
   verdict: valid
   evidence: mmdc rendered it
 - case: error/diagram_orchestration_spec-8666f6ad.mmd
-  verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  verdict: invalid
+  evidence: 'mermaid 13.0.0 rejects it: Error: Diagram type "error" is not supported
+    by this version of mermaid. (oracle-verdicts.yml)'
 - case: error/diagram_orchestration_spec-e3b8ea03.mmd
-  verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  verdict: invalid
+  evidence: 'mermaid 13.0.0 rejects it: Error: Diagram type "error" is not supported
+    by this version of mermaid. (oracle-verdicts.yml)'
 - case: error/errordiagram_spec-34805ce6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Error Diagrams (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Error Diagrams (oracle-verdicts.yml)'
 - case: error/errordiagram_spec-3a94a3a8.mmd
-  verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  verdict: invalid
+  evidence: 'mermaid 13.0.0 rejects it: Error: Diagram type "error" is not supported
+    by this version of mermaid. (oracle-verdicts.yml)'
 - case: flowchart/click_security_loose-0efe7d83.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2233,10 +2377,12 @@
   evidence: mmdc rendered it
 - case: flowchart/current-74651a3c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 1: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 14: Expected
+    a line break or `;`, got `a`. (oracle-verdicts.yml)'
 - case: flowchart/current-e94c77cd.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 1: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 14: Expected
+    a line break or `;`, got `subgraph`; `subgraph` is a keyword: use another no (oracle-verdicts.yml)'
 - case: flowchart/current2-420bf58f.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2374,7 +2520,8 @@
   evidence: mmdc rejected it
 - case: flowchart/flow_edges_spec-2ef8a6c9.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 3: Expected
+    a line break or `;` or the end of the text, got `<`. (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-2f1b66bb.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2383,7 +2530,8 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-32896ba1.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 3: Expected
+    a line break or `;` or the end of the text, got `<`. (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-32cecbac.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -2392,49 +2540,66 @@
   evidence: 'twin rendered: flow_edges_spec-e8f460a3'
 - case: flowchart/flow_edges_spec-46b08efa.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Unclosed
+    edge label: the ` -. ` has no closing arrow such as `-->`. Add arrow such as  (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-501fbbb0.mmd
   verdict: invalid
   evidence: mmdc rejected it
 - case: flowchart/flow_edges_spec-583c7e70.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 3: Expected
+    a line break or `;` or the end of the text, got `<`. (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-63cdf91f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Unclosed
+    edge label: the ` <-. ` has no closing arrow such as `-->`. Add arrow such as
+    (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-654bb12e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Unclosed
+    edge label: the ` -- ` has no closing arrow such as `-->`. Add arrow such as  (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-6d8bd21d.mmd
   verdict: valid
   evidence: 'twin rendered: flow_edges_spec-015d2891'
 - case: flowchart/flow_edges_spec-6e63c5a5.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 3: Expected
+    a line break or `;` or the end of the text, got `-$`; put each statement on i
+    (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-7d0a328b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Unclosed
+    edge label: the ` <-- ` has no closing arrow such as `-->`. Add arrow such as
+    (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-8f385abc.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 3: Expected
+    a line break or `;` or the end of the text, got `-$`; put each statement on i
+    (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-93a08cac.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-9467a8e6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 3: Expected
+    a line break or `;` or the end of the text, got `-$`; put each statement on i
+    (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-af4b7d73.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Unclosed
+    edge label: the ` -. ` has no closing arrow such as `-->`. Add arrow such as  (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-b2135331.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-b6872d29.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 3: Expected
+    a line break or `;` or the end of the text, got `-$`; put each statement on i
+    (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-e329ef4e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 2: Unclosed
+    edge label: the ` -- ` has no closing arrow such as `-->`. Add arrow such as  (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-e38339b9.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -2488,7 +2653,8 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_md_string_spec-04a25622.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 5: Unclosed
+    string: this string has no closing quote. Add `"` to close it. (oracle-verdicts.yml)'
 - case: flowchart/flow_md_string_spec-17e3609f.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -2497,7 +2663,8 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_md_string_spec-26e1e470.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 3: Unclosed
+    string: this string has no closing quote. Add `"` to close it. (oracle-verdicts.yml)'
 - case: flowchart/flow_node_data_spec-06c34df5.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2536,7 +2703,8 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-385d64c0.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 61: Unclosed
+    string: this string has no closing quote. Add `"` to close it. (oracle-verdicts.yml)'
 - case: flowchart/flow_node_data_spec-3e3293c9.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -2575,8 +2743,8 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-875ce0c5.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: No such shape: this-shape-does-not-exist.
-    (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 8: No such
+    shape: this-shape-does-not-exist. (oracle-verdicts.yml)'
 - case: flowchart/flow_node_data_spec-8ccbea6c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2651,8 +2819,8 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-e81505dd.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: No such shape: rect_left_inv_arrow. Shape
-    names should be lowercase. (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 8: No such
+    shape: rect_left_inv_arrow. Shape names should be lowercase. (oracle-verdicts.yml)'
 - case: flowchart/flow_node_data_spec-eaf9026c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2820,7 +2988,8 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_style_spec-8cd2d0bf.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 1: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 48: Entities
+    such as `#quot;` work only inside labels: put the text in a label, e.g. `A[" (oracle-verdicts.yml)'
 - case: flowchart/flow_style_spec-9a4da99b.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2855,9 +3024,8 @@
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/flow_text_spec-0b25e2d1.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: No such shape: ellipse. Please check
-    your syntax. (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: flowchart/flow_text_spec-0dcd010a.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3067,7 +3235,8 @@
   evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-02811144.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a node id or a quoted string, got a line break; write a subgraph as `subgrap (oracle-verdicts.yml)'
 - case: flowchart/subgraph_spec-036e9758.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3205,8 +3374,8 @@
   evidence: mmdc rendered it
 - case: gantt/gantt_spec-5d8671fe.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Gantt diagram (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Gantt diagram (oracle-verdicts.yml)'
 - case: gantt/gantt_spec-81070895.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3254,10 +3423,14 @@
   evidence: mmdc rendered it
 - case: gantt/should_parse_callback_specifier_with_arbitrary_n-6f9e4b3f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 7: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 7, column 1: Expected
+    a link such as `href "https://…"` or a callback such as `call show()`, got `h
+    (oracle-verdicts.yml)'
 - case: gantt/should_parse_callback_specifier_with_no_args-d3b867a2.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 7: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 7, column 1: Expected
+    a link such as `href "https://…"` or a callback such as `call show()`, got `h
+    (oracle-verdicts.yml)'
 - case: gitgraph/appli_spec-9896cabe.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3461,7 +3634,8 @@
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-33d2e733.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 18: Expected
+    a quoted text such as `"text"`, an option such as `id:` or `tag:`, a line br (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-3c2299be.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3470,14 +3644,15 @@
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-51c5ba48.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Current branch
-    (main)has no commits (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 9: Cannot merge
+    into `main`: the current branch has no commits yet. Add a `commit` on `ma (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-5fd422d2.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-604dad9c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 40: Expected
+    a quoted text such as `"text"`, an option such as `id:` or `tag:`, a line br (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-618ca788.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3489,15 +3664,16 @@
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-885f13f6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Current branch
-    (main)has no commits (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 8: Cannot merge
+    into `main`: the current branch has no commits yet. Add a `commit` on `ma (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-91c1c4ae.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 17: Expected
+    an option such as `id:` or `tag:`, a line break or the end of the text, got  (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-b38ba7bb.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Trying to checkout branch which is not
-    yet created. (Help try using "branch release-2021") (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 12: There is
+    no branch `release-2021` to check out yet. Create it first with `branch rele (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-b498c8db.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3506,34 +3682,36 @@
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-bc09a6fb.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "cherryPick". Source
-    commit id should exist and provided (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 18: There is
+    no commit `123` to cherry-pick. Name the commit with `id:` where it is made, (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-c80f6b5f.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-c890a62b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 24: Expected
+    a whole number such as `1`, got `xyz`; `order:` takes a whole number, as `or (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-d7ff8f0d.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-e632fe0f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Current branch
-    (main)has no commits (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 9: Cannot merge
+    into `main`: the current branch has no commits yet. Add a `commit` on `ma (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-f027449f.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-f33d4324.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 10: Expected
+    a quoted text such as `"text"`, an option such as `id:` or `tag:`, a line br (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-f71b441d.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-f9858e92.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Trying to checkout branch which is not
-    yet created. (Help try using "branch hotfix-123") (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 12: There is
+    no branch `hotfix-123` to check out yet. Create it first with `branch hotfix (oracle-verdicts.yml)'
 - case: gitgraph/mermaidapi_spec-36f7251d.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3560,12 +3738,13 @@
   evidence: mmdc rendered it
 - case: gitgraph/should_fail_cherry_picking_of_merge_commits_if_t-c9fa8ebb.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of cherry-pick: If the
-    source commit is a merge commit, an immediate parent commit must be specif (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 12, column 24: `M` is
+    a merge commit: say which of its parents to follow with `parent:`, e.g. `cher
+    (oracle-verdicts.yml)'
 - case: gitgraph/should_fail_cherry_picking_of_merge_commits_when-9f5b53c4.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Invalid operation: The specified parent
-    commit is not an immediate parent of the cherry-picked commit. (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 12, column 36: `A` is
+    not a parent of `M`: `parent:` names one of `ZERO` or `B`. (oracle-verdicts.yml)'
 - case: gitgraph/should_generate_an_array_of_known_branches-24cef136.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3703,40 +3882,44 @@
   evidence: mmdc rendered it
 - case: gitgraph/should_throw_error_when_try_to_branch_existing_b-0bda3635.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Trying to create an existing branch.
-    (Help: Either use a new name if you want create a new branch or try using "c (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 5, column 16: The branch
+    `main` already exists. Give the new branch another name, or write `checkou (oracle-verdicts.yml)'
 - case: gitgraph/should_throw_error_when_try_to_branch_existing_b-2132fd92.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Trying to create an existing branch.
-    (Help: Either use a new name if you want create a new branch or try using "c (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 5, column 16: The branch
+    `testBranch` already exists. Give the new branch another name, or write `c (oracle-verdicts.yml)'
 - case: gitgraph/should_throw_error_when_try_to_checkout_unknown-3e3b849e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Trying to checkout branch which is not
-    yet created. (Help try using "branch testBranch") (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 18: There is
+    no branch `testBranch` to check out yet. Create it first with `branch testBr (oracle-verdicts.yml)'
 - case: gitgraph/should_throw_error_when_trying_to_merge_branch_t-950f4997.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Cannot merge
-    a branch to itself (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 15: Cannot
+    merge `testBranch` into itself: it is the current branch. Check out the branch
+    (oracle-verdicts.yml)'
 - case: gitgraph/should_throw_error_when_trying_to_merge_branch_w-93bba635.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Branch to
-    be merged (test1) has no commits (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 6, column 15: Cannot
+    merge `test1`: it has no commits yet. Add a `commit` on `test1` before the mer
+    (oracle-verdicts.yml)'
 - case: gitgraph/should_throw_error_when_trying_to_merge_branches-fde8e313.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Both branches
-    have same head (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 5, column 15: Cannot
+    merge `testBranch` into `main`: both branches end at the same commit, so there
+    (oracle-verdicts.yml)'
 - case: gitgraph/should_throw_error_when_trying_to_merge_unknown-36f2e03b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Branch to
-    be merged (testBranch) does not exist (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 15: There is
+    no branch `testBranch` to merge. Create it with `branch testBranch` and comm (oracle-verdicts.yml)'
 - case: gitgraph/should_throw_error_when_trying_to_merge_when_cur-4bb16d06.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Current branch
-    (main)has no commits (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 15: Cannot
+    merge into `main`: the current branch has no commits yet. Add a `commit` on `m
+    (oracle-verdicts.yml)'
 - case: gitgraph/should_throw_error_when_using_existing_id_as_mer-5ee3b619.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Commit with
-    id:1-111 already exists, use different custom id (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 7, column 30: The commit
+    id `1-111` is already used, and a merge needs an id of its own. Choose ano (oracle-verdicts.yml)'
 - case: gitgraph/showcase_base-29660eec.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3847,8 +4030,8 @@
   evidence: mmdc rendered it
 - case: kanban/kanban_spec-ae0565ea.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Kanban diagram (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Kanban diagram (oracle-verdicts.yml)'
 - case: kanban/kanban_spec-af29b4d6.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3935,8 +4118,8 @@
   evidence: mmdc rendered it
 - case: kanban/knbn_6_real_root_in_wrong_place-7a57fb5a.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Items without section detected, found
-    section ("fakeRoot") (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 9: Items without
+    section detected, found section ("fakeRoot"): it is indented less than t (oracle-verdicts.yml)'
 - case: kanban/knbn_7_should_handle_an_id_and_type_for_a_node_d-da2aa376.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3951,23 +4134,28 @@
   evidence: mmdc rendered it
 - case: mindmap/5_multiple_roots_are_illegal-4fbe4e9a.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: There can be only one root. No parent
-    could be found for ("fakeRoot") (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 5: There can
+    be only one root. No parent could be found for ("fakeRoot"). Indent it deepe (oracle-verdicts.yml)'
 - case: mindmap/config_spec-13ea20a0.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 8: Expected
+    a node such as `root` or `id[text]` or a `::icon(…)` or `:::class` line, got  (oracle-verdicts.yml)'
 - case: mindmap/config_spec-a8c9cb63.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 8: Expected
+    a node such as `root` or `id[text]` or a `::icon(…)` or `:::class` line, got  (oracle-verdicts.yml)'
 - case: mindmap/diagram_orchestration_spec-2a42239f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 8: Expected
+    a node such as `root` or `id[text]` or a `::icon(…)` or `:::class` line, got  (oracle-verdicts.yml)'
 - case: mindmap/diagram_orchestration_spec-8382c44f.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 8: Expected
+    a node such as `root` or `id[text]` or a `::icon(…)` or `:::class` line, got  (oracle-verdicts.yml)'
 - case: mindmap/diagram_orchestration_spec-956735de.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 8: Expected
+    a node such as `root` or `id[text]` or a `::icon(…)` or `:::class` line, got  (oracle-verdicts.yml)'
 - case: mindmap/diagram_orchestration_spec-e4d24522.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3982,8 +4170,8 @@
   evidence: mmdc rendered it
 - case: mindmap/mindmap_spec-074c143a.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Mindmaps (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Mindmaps (oracle-verdicts.yml)'
 - case: mindmap/mindmap_spec-2fd692f5.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3998,7 +4186,8 @@
   evidence: mmdc rendered it
 - case: mindmap/mindmap_spec-57ff3c5e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 8: Unclosed
+    shape: the `[` has no closing `]`. Add `]` after its text. (oracle-verdicts.yml)'
 - case: mindmap/mindmap_spec-7104af54.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4040,8 +4229,8 @@
   evidence: mmdc rendered it
 - case: mindmap/mindmap_tidy_tree_spec-5b5c6442.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Mindmap Tidy Tree (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Mindmap Tidy Tree (oracle-verdicts.yml)'
 - case: mindmap/mmp_10_multiple_types_circle-99fb2764.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4104,8 +4293,8 @@
   evidence: mmdc rendered it
 - case: mindmap/mmp_6_real_root_in_wrong_place-226e3b49.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: There can be only one root. No parent
-    could be found for ("fakeRoot") (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 9: There can
+    be only one root. No parent could be found for ("fakeRoot"). Indent it deepe (oracle-verdicts.yml)'
 - case: mindmap/mmp_7_should_handle_an_id_and_type_for_a_node_de-e65af14b.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4132,7 +4321,8 @@
   evidence: 'twin rejected: darshan-af04f5f1'
 - case: pie/diagram_orchestration_spec-efffba9d.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 10: Expected
+    a line break or the end of the text, got `:`. (oracle-verdicts.yml)'
 - case: pie/pie-c6f9f28a.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4252,8 +4442,8 @@
   evidence: mmdc rendered it
 - case: pie/should_handle_simple_pie_with_negative_decimal-4d099601.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: "ash" has invalid value: -60.67. Negative
-    values are not allowed in pie charts. All slice values must be >= 0. (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 17: "ash" has
+    invalid value: -60.67. Negative values are not allowed in pie charts. All s (oracle-verdicts.yml)'
 - case: pie/should_handle_simple_pie_with_negative_slice_val-63fbc639.mmd
   verdict: invalid
   evidence: 'twin rejected: darshan-af04f5f1'
@@ -4274,8 +4464,8 @@
   evidence: mmdc rendered it
 - case: pie/theme_spec-a9670f7e.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Pie Chart (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Pie Chart (oracle-verdicts.yml)'
 - case: quadrant/quadrant_chart-579fb996.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4293,7 +4483,9 @@
   evidence: mmdc rendered it
 - case: quadrant/should_be_able_to_handle_constructor_as_a_classn-0901aef7.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: style named fill is not supported. (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 26: `fill`
+    is not a point style: use `radius`, `color`, `stroke-color` or `stroke-width`.
+    (oracle-verdicts.yml)'
 - case: quadrant/should_be_able_to_parse_the_whole_chart_with_poi-2c3e5a9c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4310,9 +4502,8 @@
   verdict: valid
   evidence: mmdc rendered it
 - case: radar/mermaidapi_spec-c79047d3.mmd
-  verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: radar (oracle-verdicts.yml)'
+  verdict: valid
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: radar/radar_spec-32f156dc.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4327,8 +4518,8 @@
   evidence: mmdc rendered it
 - case: radar/radar_spec-b3810df7.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: radar structure (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 7: Expected
+    a statement such as `axis A, B` or `curve c{1, 2}`, an option such as `ticks  (oracle-verdicts.yml)'
 - case: radar/radar_spec-c5bdf3a8.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4367,7 +4558,9 @@
   evidence: mmdc rendered it
 - case: radar/radar_test-759f8a97.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 1: Expected
+    `radar` (or `radar-beta`), got `radar-betaaxis`; a radar chart starts with `r
+    (oracle-verdicts.yml)'
 - case: radar/radar_test-86154c51.mmd
   verdict: invalid
   evidence: 'twin rejected: radar_test-c5f0b424'
@@ -4388,7 +4581,9 @@
   evidence: 'twin rejected: radar_test-3adb3de2'
 - case: radar/radar_test-b7f9c5a6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 1: Expected
+    `radar` (or `radar-beta`), got `radar-betaaxis`; a radar chart starts with `r
+    (oracle-verdicts.yml)'
 - case: radar/radar_test-c5f0b424.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -4406,7 +4601,9 @@
   evidence: mmdc rendered it
 - case: radar/radar_test-e8f66a82.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 1: Expected
+    `radar` (or `radar-beta`), got `radar-betaaxis`; a radar chart starts with `r
+    (oracle-verdicts.yml)'
 - case: radar/radar_test-ea83e1fa.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4430,8 +4627,8 @@
   evidence: mmdc rendered it
 - case: radar/should_handle_radar_diagram_with_config_override-b1b9f111.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: radarmarginTopaxisLabelFactor (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: radarmarginTopaxisLabelFactor (oracle-verdicts.yml)'
 - case: radar/should_handle_radar_diagram_with_config_override-f5ddc63c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4512,13 +4709,15 @@
   evidence: mmdc rendered it
 - case: sankey/parses_csv_with_sankey_beta_syntax-ac5bf38a.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: circular link (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 7: Sankey diagrams
+    cannot have circular links, and "__proto__" is part of one. (oracle-verdicts.yml)'
 - case: sequence/diagram_orchestration_spec-493e7ad8.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: sequence/diagram_spec-0ee43be7.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 1: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 23: Expected
+    a message text such as `: Hello`, got a line break; write a message as `<fro (oracle-verdicts.yml)'
 - case: sequence/diagram_spec-3c9c211b.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4602,8 +4801,8 @@
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-178a8c78.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: The destroyed participant undefined does
-    not have an associated destroying message after its declaration. Please  (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 10, column 5: `Bo` is
+    destroyed here, so the next message must come from it or go to it. (oracle-verdicts.yml)'
 - case: sequence/sequencediagram_spec-1b56fd40.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4741,7 +4940,8 @@
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-97601112.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 2, column 24: Expected
+    an arrow such as `->>`, got `: Hello Alice, how are y…`; write a message as  (oracle-verdicts.yml)'
 - case: sequence/sequencediagram_spec-98426ee3.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4948,10 +5148,12 @@
   evidence: mmdc rendered it
 - case: state_diagram/should_handle_arrow_directions_definitions-709776e9.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 16: Unexpected
+    character `-`; a transition is written `A --> B`. (oracle-verdicts.yml)'
 - case: state_diagram/should_handle_arrow_directions_definitions-a45fec2b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 16: Unexpected
+    character `-`; a transition is written `A --> B`. (oracle-verdicts.yml)'
 - case: state_diagram/should_handle_concurrent_state-4c57bf32.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5128,7 +5330,8 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-14b793e6.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 16: Unexpected
+    character `-`; a transition is written `A --> B`. (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-159429ef.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5155,7 +5358,8 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-2ff68e17.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 16: Unexpected
+    character `-`; a transition is written `A --> B`. (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-31fa3ee4.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5233,7 +5437,8 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-6da990d3.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 16: Unexpected
+    character `-`; a transition is written `A --> B`. (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-74261a4f.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5245,7 +5450,8 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-836e165c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 5: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 4, column 14: Expected
+    `left of` or `right of` or note text, got the end of the text; write it as ` (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-84fa7b42.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5284,7 +5490,8 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-aa563385.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 16: Unexpected
+    character `-`; a transition is written `A --> B`. (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-ac7e4b11.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_state_definitions_with_separation-a4e9be66'
@@ -5347,7 +5554,8 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-eb1689cb.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 10: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 10, column 22: Unclosed
+    composite state: the `{` of `State3` has no closing `}`. Add `}` after its  (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-ef8fcf01.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5395,7 +5603,8 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-13333783.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 16: Unexpected
+    character `-`; a transition is written `A --> B`. (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_v2_spec-13deff6f.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_notes_for_composite_nested_states-0033e4b1'
@@ -5407,7 +5616,8 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-1d66f488.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 16: Unexpected
+    character `-`; a transition is written `A --> B`. (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_v2_spec-1e88919f.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5440,7 +5650,8 @@
   evidence: mmdc rejected it
 - case: state_diagram/statediagram_v2_spec-3e96b8eb.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 10: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 10, column 20: Unclosed
+    composite state: the `{` of `State3` has no closing `}`. Add `}` after its  (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_v2_spec-417e559c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5545,7 +5756,8 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-ca7bd330.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 3, column 16: Unexpected
+    character `-`; a transition is written `A --> B`. (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_v2_spec-d49fc4c4.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5629,8 +5841,8 @@
   evidence: mmdc rendered it
 - case: timeline/timeline_spec-4b48f463.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Timeline diagram (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Timeline diagram (oracle-verdicts.yml)'
 - case: timeline/timeline_spec-72a1338f.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5669,8 +5881,8 @@
   evidence: mmdc rendered it
 - case: treemap/treemap_spec-da322cba.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Treemap Diagram (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Treemap Diagram (oracle-verdicts.yml)'
 - case: treemap/treemap_test-6637a498.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5688,10 +5900,10 @@
   evidence: mmdc rendered it
 - case: unknown/classdiagram_spec-cce899ec.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: unknown/classdiagram_spec-f3ac0001.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: unknown/click_security_loose-0d2cc455.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5817,17 +6029,17 @@
   evidence: mmdc rendered it
 - case: unknown/sequencediagram_spec-24900033.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: Error: Trying to inactivate an inactive participant
-    (Server) (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 14, column 13: `Server`
+    is not active here, so it cannot be deactivated: activate it first, with `a (oracle-verdicts.yml)'
 - case: unknown/sequencediagram_spec-6559020b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: unknown/statediagram_spec-9b9b640a.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: unknown/statediagram_v2_spec-4d71f460.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: unknown/theme_directives-0b213b88.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5911,7 +6123,7 @@
   evidence: mmdc rendered it
 - case: unknown/yari-ea799bdc.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mermaid 13.0.0 renders it (oracle-verdicts.yml)
 - case: unknown/yari2-2207c6f1.mmd
   verdict: artifact
   evidence: indented frontmatter closer
@@ -5977,36 +6189,36 @@
   evidence: mmdc rendered it
 - case: user_journey/journeydb_spec-07d9961b.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Journey to the shops (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Journey to the shops (oracle-verdicts.yml)'
 - case: user_journey/journeydb_spec-20cd7841.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Journey to the shops (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Journey to the shops (oracle-verdicts.yml)'
 - case: user_journey/journeydb_spec-7aec6594.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Journey to the shops (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Journey to the shops (oracle-verdicts.yml)'
 - case: user_journey/journeydb_spec-7dc51e58.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Journey to the shops (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Journey to the shops (oracle-verdicts.yml)'
 - case: user_journey/journeydb_spec-9798fd5c.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Journey to the shops (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Journey to the shops (oracle-verdicts.yml)'
 - case: user_journey/journeydb_spec-b64c5201.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Journey to the shops (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Journey to the shops (oracle-verdicts.yml)'
 - case: user_journey/journeydb_spec-f4695b34.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Journey to the shops (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Journey to the shops (oracle-verdicts.yml)'
 - case: user_journey/journeydb_spec-f7bc5c73.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: UnknownDiagramError: No diagram type detected
-    matching given configuration for text: Journey to the shops (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: No diagram type detected matching given
+    configuration for text: Journey to the shops (oracle-verdicts.yml)'
 - case: user_journey/mermaidapi_spec-89f56591.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -6048,8 +6260,8 @@
   evidence: mmdc rendered it
 - case: xychart/mermaidapi_spec-9a7b1e16.mmd
   verdict: invalid
-  evidence: 'mmdc 11.12.0 rejects it: TypeError: Cannot read properties of undefined
-    (reading ''data'') (oracle-verdicts.yml)'
+  evidence: 'mermaid 13.0.0 rejects it: Error: Error at line 1, column 13: No Plot
+    to render, please provide a plot with some data (oracle-verdicts.yml)'
 - case: xychart/xychart-aaf2900f.mmd
   verdict: valid
   evidence: mmdc rendered it

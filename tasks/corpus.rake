@@ -34,6 +34,7 @@ module Etassia
     # A hung case is a failure, not a hang. Matches scripts/corpus_sweep.rb's
     # own budget.
     CASE_TIMEOUT = 10
+    ORACLE_VERSION = "mermaid 13.0.0"
 
     module_function
 
@@ -134,7 +135,7 @@ module Etassia
     def scoreboard_row(path, result, verdict_by_case)
       verdict = verdict_by_case.fetch(path, "unknown")
       row = { "case" => path, "verdict" => verdict,
-              "pass" => result[:pass] }
+              "oracle" => ORACLE_VERSION, "pass" => result[:pass] }
       return row if result[:pass]
 
       row.merge("stage" => result[:stage],

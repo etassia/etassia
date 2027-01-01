@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "yaml"
 require "spec_helper"
 
 RSpec.describe Etassia::Layout::Error do
@@ -55,10 +56,15 @@ RSpec.describe Etassia::Layout::Error do
     )[:regressions]
   end
 
-  it "aligns shared error roles without regressing recorded geometry" do
-    expect(parity_evidence).to eq(
-      [case_ids.sort, [[]],
-       [[0.0, 0.0, 0.0, 0.0]], []],
+  def verdicts
+    YAML.load_file(
+      File.expand_path("../../mermaid/corpus-verdicts.yml", __dir__),
+    ).to_h { |row| [row["case"], row["verdict"]] }
+  end
+
+  it "treats the error diagram type dropped by Mermaid 13 as oracle-invalid" do
+    expect([parity_evidence, case_ids.map { |id| verdicts[id] }]).to eq(
+      [[[], [], [], []], %w[invalid invalid invalid]],
     )
   end
 end

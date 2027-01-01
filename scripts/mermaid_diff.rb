@@ -24,6 +24,7 @@ require "timeout"
 require "tmpdir"
 require_relative "mmdc_oracle"
 require_relative "hardened_mmdc"
+require_relative "mermaid_toolchain"
 
 # `mmdc --version` boots node, which is slow but not this slow.
 VERSION_TIMEOUT = 30
@@ -32,7 +33,7 @@ VERSION_TIMEOUT = 30
 # will tell us: mmdc floats its mermaid dependency, so a matching CLI can
 # still resolve a different renderer underneath. The pin catches the CLI
 # moving, which is the part we can see.
-EXPECTED_CLI = "11.12.0"
+EXPECTED_CLI = "13.0.0"
 
 LABELS = { gap: "GAP", over_acceptance: "OVER-ACCEPTANCE",
            infrastructure: "MMDC FAILED" }.freeze

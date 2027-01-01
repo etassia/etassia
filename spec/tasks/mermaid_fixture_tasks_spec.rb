@@ -192,7 +192,7 @@ RSpec.describe MermaidFixtureTasks do
       allow(MermaidToolchain).to receive_messages(verify_toolchain: true,
                                                   version_command: ["version"])
       allow(Open3).to receive(:capture2e).with("version")
-        .and_return(["11.12.0\n", status])
+        .and_return(["13.0.0\n", status])
     end
 
     def invoke_task(name, argument = nil)
@@ -218,7 +218,7 @@ RSpec.describe MermaidFixtureTasks do
       allow(generator).to receive(:generate_all_fixtures)
 
       expect(invoke_task("generate_fixtures"))
-        .to include("Found pinned mermaid-cli: 11.12.0")
+        .to include("Found pinned mermaid-cli: 13.0.0")
     end
 
     context "when CLI version inspection fails" do
@@ -226,7 +226,7 @@ RSpec.describe MermaidFixtureTasks do
 
       it "preserves the version failure message" do
         expect { invoke_task("generate_fixtures") }
-          .to raise_error(RuntimeError, "pinned mermaid-cli failed: 11.12.0\n")
+          .to raise_error(RuntimeError, "pinned mermaid-cli failed: 13.0.0\n")
       end
     end
 

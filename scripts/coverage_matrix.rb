@@ -34,20 +34,25 @@ module CoverageMatrix
   # and Component readers, json and yaml through the data boxes, salt
   # through its own notation) - one probe each, all SVG.
   PLANTUML_JAR_UNCARRIED = %w[].freeze
-  MERMAID_CLI_UNCARRIED = %w[].freeze
+  # Mermaid 13 diagram types not carried by the notation; triaged as declined
+  # reference gaps in #543 rather than silently omitted.
+  MERMAID_CLI_UNCARRIED = %w[
+    agentflow cynefin eventmodeling ishikawa json railroad treeview usecase
+    venn wardley zenuml
+  ].freeze
 
   module_function
 
   def build
-    { "mermaid" => mermaid_rows, "plantuml" => plantuml_rows,
-      "reference-gaps" => gap_rows }
+    { "oracle" => "mermaid 13.0.0", "mermaid" => mermaid_rows,
+      "plantuml" => plantuml_rows, "reference-gaps" => gap_rows }
   end
 
   def write!
     matrix = build
     FileUtils.mkdir_p(File.dirname(MATRIX_JSON))
     File.write(MATRIX_JSON, "#{JSON.pretty_generate(matrix)}\n")
-    File.write(MATRIX_MD, markdown(matrix))
+    File.write(MATRIX_MD, "#{markdown(matrix).join("\n")}\n")
     [MATRIX_JSON, MATRIX_MD]
   end
 
