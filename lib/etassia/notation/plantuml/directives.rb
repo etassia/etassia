@@ -21,7 +21,7 @@ module Etassia
           /\Askinparam[ \t]+[A-Za-z0-9_.]+(?:<<[^<>\s]+>>)?[ \t]+
             [^{}\s][^{}]*\z/ix,
           /\A(?:left to right|top to bottom) direction\z/i,
-          /\Aset[ \t]+\S[^{}]*\z/i,
+          /\Aset[ \t]+namespaceSeparator[ \t]+(?::|\.|none)\z/i,
         ].freeze
         private_constant :TARGET, :PATTERNS
 

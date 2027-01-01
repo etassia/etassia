@@ -5,6 +5,17 @@ require "spec_helper"
 RSpec.describe Etassia::Parser::Builders::C4 do
   subject(:diagram) { described_class.new.apply(tree) }
 
+  def element_rows(diagram)
+    diagram.elements.map do |element|
+      [element.id, element.description, element.technology, element.external]
+    end
+  end
+
+  def positional_rows
+    [["c", "desc", "tech", false], ["s", "desc", "tech", false],
+     ["x", nil, "only-tech", true], ["p", "only-desc", nil, false]]
+  end
+
   describe "header level" do
     {
       "C4Context" => "Context",
@@ -72,6 +83,27 @@ RSpec.describe Etassia::Parser::Builders::C4 do
     end
   end
 
+  describe "degenerate input" do
+    it "returns an empty diagram for a nil tree" do
+      built = described_class.new.apply(nil)
+      expect([built.elements, built.boundaries, built.relationships])
+        .to eq([[], [], []])
+    end
+
+    it "ignores layout config that is neither an array nor a hash" do
+      built = described_class.new.apply([{ config_params: "x" }])
+      expect(built.layout_config).to eq("")
+    end
+
+    it "does not record a nested element whose id is missing" do
+      body = [{ item: { element_type: "System" } }]
+      built = described_class.new.apply(
+        [{ boundary_type: "System_Boundary", id: "b", body: body }],
+      )
+      expect(built.boundaries.first.element_ids).to eq([])
+    end
+  end
+
   describe "text extraction" do
     let(:tree) do
       [{ element_type: "System", id: { var: " ${v} " },
@@ -118,6 +150,38 @@ RSpec.describe Etassia::Parser::Builders::C4 do
       it "merges them into the element they follow, stopping at the next" do
         expect(diagram.elements.map { |e| [e.id, e.label, e.description] })
           .to eq([["a", "A", "d"], ["b", nil, nil]])
+      end
+    end
+
+    context "with positional element arguments" do
+      let(:tree) do
+        [
+          { element_type: "Container", id: "c", label: "C",
+            element_arg1: "tech", element_arg2: "desc" },
+          { element_type: "System", id: "s", label: "S",
+            element_arg1: "desc", element_arg2: "tech" },
+          { element_type: "Component_Ext", id: "x",
+            element_arg1: "only-tech" },
+          { element_type: "Person", id: "p", element_arg1: "only-desc" },
+        ]
+      end
+
+      it "maps them by element type" do
+        expect(element_rows(diagram)).to eq(positional_rows)
+      end
+    end
+
+    context "with only one direct description or technology key" do
+      let(:tree) do
+        [
+          { element_type: "System", id: "d", description: "desc" },
+          { element_type: "System", id: "t", technology: "tech" },
+        ]
+      end
+
+      it "keeps the present one and leaves the other nil" do
+        rows = diagram.elements.map { |e| [e.id, e.description, e.technology] }
+        expect(rows).to eq([["d", "desc", nil], ["t", nil, "tech"]])
       end
     end
   end

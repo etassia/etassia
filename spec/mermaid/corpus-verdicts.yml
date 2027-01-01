@@ -180,16 +180,16 @@
   evidence: mmdc rendered it
 - case: c4/should_handle_a_trailing_whitespaces_after_state-06397574.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_handle_parameter_names_that_are_keywords-1edb5b2a.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: c4/should_parse_a_c4_diagram_with_one_boundary_corr-b1ebe483.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_a_c4_diagram_with_one_container_cor-39a355f9.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_a_c4_diagram_with_one_person_correc-383bc6e8.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -198,7 +198,7 @@
   evidence: mmdc rendered it
 - case: c4/should_parse_a_c4_diagram_with_one_system_correc-d19462c9.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_a_link-37f0b697.mmd
   verdict: artifact
   evidence: uninterpolated ${} template
@@ -249,16 +249,16 @@
   evidence: uninterpolated ${} template
 - case: c4/should_parse_the_alias-00f387d7.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_the_alias-421743a5.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: c4/should_parse_the_alias-49e1079d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_the_alias-4caa65bc.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_the_alias-e26dd5ab.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -267,34 +267,34 @@
   evidence: mmdc rendered it
 - case: c4/should_parse_the_description-550c66e4.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_the_description-82dca309.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: c4/should_parse_the_description-e90c085c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_the_label-9e43210b.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: c4/should_parse_the_label-b6cfa327.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_the_label-c70ff595.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: c4/should_parse_the_label-d91da1ec.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_the_label-ea96ef58.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_the_technology-36d79db6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: c4/should_parse_the_type-356086d1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/class-2a7c1e3c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -477,7 +477,7 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-2e88c886.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-2e9d375c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -492,7 +492,7 @@
   evidence: 'twin rendered: classdiagram_spec-8f1d808d'
 - case: class_diagram/classdiagram_spec-300b79b8.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-310e3a5a.mmd
   verdict: valid
   evidence: 'twin rendered: should_add_bracket_members_in_right_order-e958b1f7'
@@ -513,7 +513,7 @@
   evidence: 'twin rendered: should_handle_simple_member_declaration-39181aa1'
 - case: class_diagram/classdiagram_spec-3a9dd2e3.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-3b2839dd.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_method_definition-168bb5b6'
@@ -561,7 +561,7 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-4bf09e3e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-4c7f5ff4.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_backticked_class_name-11b3c269'
@@ -612,13 +612,13 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-653b7d93.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-6556a77b.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 4: (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-684a7f4f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-688a8e03.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_relation_definitions_aggregation_a-0015a89f'
@@ -675,7 +675,7 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: svg element not in render tree (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-7fb9bd59.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-7fe746b8.mmd
   verdict: valid
   evidence: 'twin rendered: classdiagram_spec-7652e2bc'
@@ -813,7 +813,7 @@
   evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-a1c9edb1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-a220c8c8.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
@@ -882,7 +882,7 @@
   evidence: 'twin rendered: classdiagram_spec-c77a4a9b'
 - case: class_diagram/classdiagram_spec-bacaf421.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-bbb83d9d.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
@@ -924,7 +924,7 @@
   evidence: 'twin rendered: should_handle_function_call_with_an_arbitrary_nu-ca235165'
 - case: class_diagram/classdiagram_spec-c4b2bb4d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-c6d52b56.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_parsing_of_separators-0e01f6c1'
@@ -1011,7 +1011,7 @@
   evidence: 'twin rendered: classdiagram_spec-2ec25484'
 - case: class_diagram/classdiagram_spec-e7575c8e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-e820f9e7.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_backticked_class_names-611e333e'
@@ -1065,7 +1065,7 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: class_diagram/classdiagram_spec-f50fcc43.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/classdiagram_spec-f5d7e979.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_generic_class_with_relation_defini-8c6b1348'
@@ -1590,7 +1590,7 @@
   evidence: mmdc rendered it
 - case: class_diagram/yari-351e9277.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/yari-39779cee.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1665,10 +1665,10 @@
   evidence: mmdc rendered it
 - case: class_diagram/yari-ce275ecb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/yari-cec674cb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: class_diagram/yari-db0e5178.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1692,16 +1692,16 @@
   evidence: mmdc rendered it
 - case: er_diagram/can_have_an_alias-1b20f3ad.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/can_have_an_alias_even_if_the_relationship_is_de-174fe763.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/can_have_an_alias_even_if_the_relationship_is_de-cadf88cc.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/can_start_with_an_underscore-cf87bd6b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/cannot_contain_because_it_could_start_and_escape-eb5c05ca.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
@@ -1710,7 +1710,7 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
 - case: er_diagram/cannot_newline_backspace_or_vertical_characters-c6cf992f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/diagram_orchestration_spec-0b6a4661.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -1722,79 +1722,79 @@
   evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-0345e799.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-067ddc36.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-0b0f62a5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-0e528ed9.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-111c698f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-13961c38.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-1537270c.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_attributes_with_numbers_in_names_b-9966ce0b'
 - case: er_diagram/erdiagram_spec-155a02f0.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-15eb058f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-15f4d4f0.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-1622430a.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
 - case: er_diagram/erdiagram_spec-16508afb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-16fbb123.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-1b43e890.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-1c5729ab.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-2534d7cc.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-2f91223b.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-39b996ea.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-3a39117b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-3c05a670.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-3c8a4cbd.mmd
   verdict: invalid
   evidence: mmdc rejected it
 - case: er_diagram/erdiagram_spec-4475845d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-4763e192.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-49493d88.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-4aabf3e3.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-4eb49b63.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
@@ -1803,142 +1803,142 @@
   evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-50d759c6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-5154c96c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-53f1e9c4.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-572ba53b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-5d432351.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-5f6b7672.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-60d5cd2a.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-612d0507.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-62144dcf.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-677888ef.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-71888748.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-759afb41.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-75d45fa9.mmd
   verdict: invalid
   evidence: mmdc rejected it
 - case: er_diagram/erdiagram_spec-7997ef63.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-7a1c5801.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-7b131748.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-7f7a1948.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-870ded69.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-8819d6bc.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-8bd35b3d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-8cb87484.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-8cc99c4c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-8d9e5aa8.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-8f33e689.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-9016f43e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-972f998a.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-97d667d8.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-982da1fb.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-9899efcb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-9b4fc14a.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-9c6cc600.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-9e6311f2.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-a1241e76.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-a5ca0b8c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-a955ce67.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-aa3ef48f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-acb29fce.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-ae7b54b2.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-b0200028.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-b2bb4486.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-b3064d60.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-c24a3e99.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-c7a4a4a3.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-cb9b20d1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-cfe6339e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-d3ad6826.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-d3d7fc8e.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
@@ -1947,52 +1947,52 @@
   evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-d921f55c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-d944f1d1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-d9e80d35.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-da862bac.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-da955898.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-dec90227.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-e349dc49.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-e5edee2c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-eb93b040.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-ebf76e86.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-f06cacb7.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-f7724545.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-f9d92a86.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-fc2612f5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-fe04133b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/erdiagram_spec-fea32886.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/journey_spec-1f8d17b6.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2019,136 +2019,136 @@
   evidence: mmdc rendered it
 - case: er_diagram/parses_a_multi_line_description_accdescr-c5daca2b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_alphanumeric_characters_dashes_unde-e9b54b86.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_attribute_block_to_be_separated-0168fb66.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_attribute_block_to_start_immedia-93f4b333.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_empty_attribute_block-faaafeba.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_empty_quoted_label-3dc6b5bf.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_a_single_attribute_t-108ca721.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_a_single_attribute_t-495e39be.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_a_single_attribute_t-5793e0e6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_a_single_attribute_t-63c835c4.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_attribute_starting_w-4a001044.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_attribute_that_has_a-854f23e8.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_attribute_that_is_a-97cdd0a4.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_attribute_that_is_an-238bb687.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_attributes_that_have-e5c668af.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_an_entity_with_multiple_attributes-70cc79a0.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_asterisk_at_the_start_of_attribute-c077427c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_asterisks_at_the_start_of_attribute-90d52f18.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_attribute_definitions_to_be_split_i-10f6ef77.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_decimal_numbers_as_entity_names_wit-31b7bfa7.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_decimal_numbers_as_standalone_entit-1bcf6f49.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_decimal_numbers_in_relationships-fb5bd4ad.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_more_than_one_relationship_between-41c882c7.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_no_whitespace_before_and_after_attr-f282244f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_numbers_in_relationships-f5668c4e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_recursive_relationships-19be24b1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_stand_alone_entities_with_no_relati-07af9b29.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_allow_whitespace_before_and_after_attribu-e81c580d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_associate_two_entities_correctly-086e79cb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_apply_multiple_separately-d7b74f0d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_apply_multiple_styles_to_a-0b961ca0.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_assign_a_class_to_an_entit-0e7057a7.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_assign_a_class_using_the_s-92eecb0d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_assign_a_class_using_the_s-9fc10dec.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: 'twin rendered: erdiagram_spec-5d432351'
 - case: er_diagram/should_be_possible_to_assign_a_class_using_the_s-f4ef0685.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_assign_classes_using_the_s-784d9f9d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_assign_classes_using_the_s-989000e1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_assign_multiple_classes_to-150f2be6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_assign_multiple_classes_us-4452dbfe.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_assign_multiple_separately-78058bfd.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_configure_the_default_clas-d09c328e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_define_a_class_with_styles-e6beaf8f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_be_possible_to_define_multiple_class_with-601f276e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_create_the_role_specified-5b421329.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_handle_attributes_with_numbers_in_names_b-9966ce0b.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2157,10 +2157,10 @@
   evidence: mmdc rendered it
 - case: er_diagram/should_limit_the_number_of_relationships_between-94f1532d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/should_not_allow_leading_numbers_dashes_or_brack-11932686.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: er_diagram/xss_spec-8e4f16ee.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2290,13 +2290,13 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_arrows_spec-3b54e50e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_arrows_spec-5101f768.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/flow_arrows_spec-58e1c972.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_arrows_spec-65b5d3dc.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2311,28 +2311,28 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_comments_spec-618a71ea.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_comments_spec-631bd216.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_comments_spec-68ea59e2.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_comments_spec-699c136c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_comments_spec-9fa70e30.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_comments_spec-ae4455cb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_comments_spec-b1966b65.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_comments_spec-e69bdfb5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_direction_spec-009cc616.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2380,7 +2380,7 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-303dd1b5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-32896ba1.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
@@ -2419,7 +2419,7 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-93a08cac.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-9467a8e6.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
@@ -2428,7 +2428,7 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: flowchart/flow_edges_spec-b2135331.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-b6872d29.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 2: (oracle-verdicts.yml)'
@@ -2440,16 +2440,16 @@
   evidence: mmdc rejected it
 - case: flowchart/flow_edges_spec-e74f4113.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-e8f460a3.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-ea3a6b4d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_edges_spec-ea4ba2ef.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_lines_spec-25cf71c8.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -2494,19 +2494,19 @@
   evidence: mmdc rejected it
 - case: flowchart/flow_md_string_spec-203f03d7.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_md_string_spec-26e1e470.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: flowchart/flow_node_data_spec-06c34df5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-0ba46f9c.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-0f9bed9c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-19897c66.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2518,7 +2518,7 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-28571c8d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-29279a96.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2545,7 +2545,7 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-4fd7fcd1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-5682e1bd.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2569,7 +2569,7 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-7e4b9630.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-81a45067.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2606,16 +2606,16 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-a394e7fa.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-a3b82ba2.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-aa1926ba.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-b5764998.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-b671d90d.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2642,13 +2642,13 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-d82861ba.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-dcd14ebd.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-e7f5378e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_node_data_spec-e81505dd.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: No such shape: rect_left_inv_arrow. Shape
@@ -2679,7 +2679,7 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_singlenode_spec-03de5034.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_singlenode_spec-03efe19e.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2703,7 +2703,7 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_singlenode_spec-4a265fd6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_singlenode_spec-65a3eaeb.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2769,16 +2769,16 @@
   evidence: uninterpolated ${} template
 - case: flowchart/flow_spec-5c5025fc.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_spec-604c37df.mmd
   verdict: artifact
   evidence: uninterpolated ${} template
 - case: flowchart/flow_spec-666b641c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_spec-6cfda390.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_spec-911e8567.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2787,7 +2787,7 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_spec-f1aa1d42.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_style_spec-0982e1ee.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2826,22 +2826,22 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_style_spec-9bd50570.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_style_spec-a47c90c5.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/flow_style_spec-ad32b111.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_style_spec-b1f4d487.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_style_spec-b8dfc420.mmd
   verdict: invalid
   evidence: 'twin rejected: flow_style_spec-f2cbe745'
 - case: flowchart/flow_style_spec-dcf1f3be.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_style_spec-e007306c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2853,7 +2853,7 @@
   evidence: mmdc rendered it
 - case: flowchart/flow_text_spec-0828367a.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_text_spec-0b25e2d1.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: No such shape: ellipse. Please check
@@ -2893,7 +2893,7 @@
   evidence: 'twin rendered: flow_text_spec-a8498f7e'
 - case: flowchart/flow_text_spec-3f2228b5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_text_spec-405c2672.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -2947,7 +2947,7 @@
   evidence: 'twin rendered: flow_text_spec-a8498f7e'
 - case: flowchart/flow_text_spec-a33448ba.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/flow_text_spec-a3dfee92.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3076,13 +3076,13 @@
   evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-079ae241.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-0baf7511.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-0fd49976.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-244414d5.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3091,10 +3091,10 @@
   evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-38097244.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-3c153b6c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-4d850c95.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -3106,7 +3106,7 @@
   evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-57f55756.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-625d449b.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3115,7 +3115,7 @@
   evidence: mmdc rejected it
 - case: flowchart/subgraph_spec-7cf044cd.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-8379ab1d.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3124,7 +3124,7 @@
   evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-8cb5efe3.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-9c30646c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3145,13 +3145,13 @@
   evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-eb979727.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-f0825d5b.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-f500a75b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/subgraph_spec-ff8fbe0c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3172,7 +3172,7 @@
   evidence: mmdc rendered it
 - case: flowchart/xss22-4d17431a.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: flowchart/yari-abee9d67.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3221,7 +3221,7 @@
   evidence: mmdc rendered it
 - case: gantt/should_allow_for_a_accessibility_title_and_multi-3e73c61d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gantt/should_handle_a_dateformat_definition-0b0cc3f2.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -3452,41 +3452,41 @@
   evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-0b25d816.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-0de8a536.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-2991199d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-33d2e733.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-3c2299be.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-46039f98.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-51c5ba48.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Current branch
     (main)has no commits (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-5fd422d2.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-604dad9c.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-618ca788.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-6dbacd8b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-7331cd25.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-885f13f6.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Current branch
@@ -3500,36 +3500,36 @@
     yet created. (Help try using "branch release-2021") (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-b498c8db.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-b88a55d1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-bc09a6fb.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "cherryPick". Source
     commit id should exist and provided (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-c80f6b5f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-c890a62b.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-d7ff8f0d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-e632fe0f.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Incorrect usage of "merge". Current branch
     (main)has no commits (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-f027449f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-f33d4324.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
 - case: gitgraph/gitgraph_test-f71b441d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/gitgraph_test-f9858e92.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Trying to checkout branch which is not
@@ -3616,7 +3616,7 @@
   evidence: mmdc rendered it
 - case: gitgraph/should_handle_a_gitgraph_definition-4acb9709.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: gitgraph/should_handle_a_title_and_a_description_accdescr-e3f19c3c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4340,10 +4340,10 @@
   evidence: uninterpolated ${} template
 - case: radar/radar_test-0d9703ea.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: radar/radar_test-2d83d8bf.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: radar/radar_test-2e8ae8c0.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -4355,16 +4355,16 @@
   evidence: mmdc rejected it
 - case: radar/radar_test-3e1b309e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: radar/radar_test-6283cadc.mmd
   verdict: invalid
   evidence: mmdc rejected it
 - case: radar/radar_test-68bd0563.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: radar/radar_test-74b7506b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: radar/radar_test-759f8a97.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
@@ -4400,16 +4400,16 @@
   evidence: mmdc rejected it
 - case: radar/radar_test-dc54dea2.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: radar/radar_test-e80cf717.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: radar/radar_test-e8f66a82.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: mermaid error page (oracle-verdicts.yml)'
 - case: radar/radar_test-ea83e1fa.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: radar/should_draw_a_complex_radar_diagram-957c74c3.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4509,7 +4509,7 @@
   evidence: 'mmdc rendered it (source also looks damaged: uninterpolated ${} template)'
 - case: requirement/will_use_a_accessibility_title_and_multiline_des-78dce4af.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sankey/parses_csv_with_sankey_beta_syntax-ac5bf38a.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: circular link (oracle-verdicts.yml)'
@@ -4548,10 +4548,10 @@
   evidence: mmdc rendered it
 - case: sequence/mermaid_spec-b8d5b6a5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/mermaid_spec-dddb40c5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/mermaidapi_spec-0f6b2553.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4633,7 +4633,7 @@
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-329e1a14.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-32f90a6d.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -4792,7 +4792,7 @@
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-b9874dbc.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-bc90811c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4813,7 +4813,7 @@
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-cd10ed7b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-ce97d13c.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4834,13 +4834,13 @@
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-f856f3c3.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_spec-ff05eb91.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-0210f13f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-22024e01.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4855,22 +4855,22 @@
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-66119c12.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-71163691.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-7bd17012.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-8092a233.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-80dea164.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-8e0b6671.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-904559a9.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4879,16 +4879,16 @@
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-c98f02f7.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-c9b61e4d.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-dffb9d43.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/sequencediagram_v2_spec-f3efa956.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: sequence/xss_spec-c01ed3ad.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4903,10 +4903,10 @@
   evidence: mmdc rendered it
 - case: state_diagram/description_after_second_state-2d50be4d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/description_after_second_state-c3197e5d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/diagram_orchestration_spec-367b369a.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4918,10 +4918,10 @@
   evidence: mmdc rendered it
 - case: state_diagram/hide_empty_description-37cf5cc6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/hide_empty_description-a4b92738.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/mermaidapi_spec-073911f4.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4939,13 +4939,13 @@
   evidence: mmdc rendered it
 - case: state_diagram/scale-0b695e96.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/shall_handle_descriptions_including_minus_signs-2f544dbb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/shall_handle_descriptions_including_minus_signs-fb78c1ac.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_arrow_directions_definitions-709776e9.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
@@ -4954,19 +4954,19 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: state_diagram/should_handle_concurrent_state-4c57bf32.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_concurrent_state-545e37dd.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_concurrent_state-caa6f9c3.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_concurrent_state-ed5380cd.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_floating_notes-08758173.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_floating_notes-6e33ecc6.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4978,10 +4978,10 @@
   evidence: mmdc rendered it
 - case: state_diagram/should_handle_fork_statements-c74cc180.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_fork_statements-d0371472.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_multiline_notes_with_different_lin-90d75e03.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -4990,40 +4990,40 @@
   evidence: mmdc rendered it
 - case: state_diagram/should_handle_multiple_recursive_state_definitio-47c620c6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_multiple_recursive_state_definitio-f9748e4d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_note_statements-4e5720a4.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_note_statements-5c689b43.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_notes_for_composite_nested_states-0033e4b1.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: state_diagram/should_handle_notes_for_composite_states-314eb3bf.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_recursive_state_definitions-23d7165f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_recursive_state_definitions-a63be1cd.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_relation_definitions-c1ead2b4.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_relation_definitions-c1f16759.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_state_definitions_with_separation-14dcd785.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_state_definitions_with_separation-66a2d433.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_state_definitions_with_separation-a4e9be66.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5032,34 +5032,34 @@
   evidence: mmdc rendered it
 - case: state_diagram/should_handle_state_statements-02bc3364.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_handle_state_statements-e7035600.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_state_definition_with_quotes-985ee25e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/should_state_definition_with_quotes-e965972a.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/simple_states_with_labels-503668e1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/simple_with_accdescription-9a4b81f0.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/simple_with_accdescription_accdescr-ddcfd6c8.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/simple_with_multiline_accdescription_accdescr-0768b11b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/simple_with_title-e9583ab3.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/simple_with_title_accdescr-c49268e9.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/space_before_and_after_the_colon-2648f9df.mmd
   verdict: valid
   evidence: mmdc rendered it
@@ -5083,205 +5083,205 @@
   evidence: 'twin rendered: assemble_assemblies_state_assemble_state_assembl-d98dd4e2'
 - case: state_diagram/state_style_spec-1793e7e9.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/state_style_spec-32e99892.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: state_diagram/state_style_spec-5f7364eb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/state_style_spec-83e80fc2.mmd
   verdict: valid
   evidence: 'twin rendered: can_define_multiple_attributes_separated_by_comm-865a1669'
 - case: state_diagram/state_style_spec-aa26de07.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/state_style_spec-c53cfe2e.mmd
   verdict: valid
   evidence: 'twin rendered: can_define_multiple_attributes_separated_by_comm-60e1feb9'
 - case: state_diagram/statediagram_spec-012c4472.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-045c4d98.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-061d556a.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-0ba06b23.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-0c8aca4c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-1190322a.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-12544018.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-128d4533.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_state_definitions_with_separation-a4e9be66'
 - case: state_diagram/statediagram_spec-13ef7f56.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-14b793e6.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-159429ef.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-15ec6ff2.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-1653f622.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-1a4f8bd0.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-1acdbd7b.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_multiline_notes_with_different_lin-90d75e03'
 - case: state_diagram/statediagram_spec-1e00895c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-1f69379f.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_floating_notes-6e33ecc6'
 - case: state_diagram/statediagram_spec-29608c39.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-2ff68e17.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-31fa3ee4.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-3365865c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-35e88baf.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-36059e2e.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_floating_notes-6e33ecc6'
 - case: state_diagram/statediagram_spec-36d7b1dc.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-39278024.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-3b90489b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-3ef2dcfb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-3fdaec54.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_multiline_notes_with_different_lin-90d75e03'
 - case: state_diagram/statediagram_spec-40c9ac01.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-41efc655.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-47771e5f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-49419133.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-4965a9af.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-4a7caf18.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-4df2ff67.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_floating_notes-6e33ecc6'
 - case: state_diagram/statediagram_spec-5091d085.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-540c3972.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-5823c948.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-5db6f683.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-5e8d05fd.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-5f322c1b.mmd
   verdict: invalid
   evidence: mmdc rejected it
 - case: state_diagram/statediagram_spec-61c1054b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-6217abb2.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-62e1c7b7.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-6da990d3.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-74261a4f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-74b96cc5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-7e13c74d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-836e165c.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 5: (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-84fa7b42.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-85a8f832.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-89322a90.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-8a719c09.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-8f5295b8.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-93d0ca3f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-94d5618c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-9517b78d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-98fc6bd3.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-9e899a40.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-a32dbda1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-a8b1c3b6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-aa563385.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
@@ -5290,109 +5290,109 @@
   evidence: 'twin rendered: should_handle_state_definitions_with_separation-a4e9be66'
 - case: state_diagram/statediagram_spec-acbd6157.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-ae578725.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-b6bfaac5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-b74059e8.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-b7fd6ad9.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-bdd17264.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_multiline_notes_with_different_lin-90d75e03'
 - case: state_diagram/statediagram_spec-c00a2d32.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-cf0e21bf.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-d1364199.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-d1fb1fa0.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-d2b5972f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-d70d0aa6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-d87f6672.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-d8edbae8.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-dbd153b9.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-e1fe2228.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-e3f6dcf6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-e57ada98.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-e9671157.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-eb1689cb.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 10: (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_spec-ef8fcf01.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-f0225465.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-f062c24e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-f08b5c70.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-f4256d44.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-f4d3f144.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-f56a2ffc.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_state_definitions_with_separation-a4e9be66'
 - case: state_diagram/statediagram_spec-f99cfef6.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-f9c80b24.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-fcdb21ad.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-fdf6c5aa.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-fe48a130.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_spec-ffd2d953.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-0ff11835.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-12f07330.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-13333783.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
@@ -5401,28 +5401,28 @@
   evidence: 'twin rendered: should_handle_notes_for_composite_nested_states-0033e4b1'
 - case: state_diagram/statediagram_v2_spec-14a3be7b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-1703a0f2.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-1d66f488.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_v2_spec-1e88919f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-26254e43.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-2d12b6d7.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_state_definitions_with_separation-cd10456b'
 - case: state_diagram/statediagram_v2_spec-2f81c3b1.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-3055d1ed.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-3249fd2d.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_notes_for_composite_nested_states-0033e4b1'
@@ -5431,10 +5431,10 @@
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-33a14d16.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-3505bc62.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-3ba7af0f.mmd
   verdict: invalid
   evidence: mmdc rejected it
@@ -5443,157 +5443,157 @@
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 10: (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_v2_spec-417e559c.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-45362b6d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-589fc294.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-5f17d693.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-5f2476b5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-61539d5d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-622dc71f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-62551c6b.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-63fb1797.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-649d05f6.mmd
   verdict: invalid
   evidence: mmdc rejected it
 - case: state_diagram/statediagram_v2_spec-6a2ad467.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-6aad18a9.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_multiline_notes_with_different_lin-b6ac271b'
 - case: state_diagram/statediagram_v2_spec-6afb5e8d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-6e0d9ef0.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-6ec5fc36.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-701d145f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-70d748dc.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_floating_notes-79582bab'
 - case: state_diagram/statediagram_v2_spec-768cc984.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-77fa5130.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-7c0af12d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-7d2ffdd4.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-7f54c592.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_floating_notes-79582bab'
 - case: state_diagram/statediagram_v2_spec-832a9306.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-8caf701e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-8e52b8cb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-907b0443.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-99875eb0.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-9dfc4ef4.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_multiline_notes_with_different_lin-b6ac271b'
 - case: state_diagram/statediagram_v2_spec-a3eb7f21.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-a4f41ba5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-a9fa4e8f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-aea9ccdf.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-c351b77a.mmd
   verdict: valid
   evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-c7fc7503.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-ca7bd330.mmd
   verdict: invalid
   evidence: 'mmdc 11.12.0 rejects it: Error: Parse error on line 3: (oracle-verdicts.yml)'
 - case: state_diagram/statediagram_v2_spec-d49fc4c4.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-d55cf668.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-d5b0460d.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-d6232e7e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-df15b06f.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-e333ffe5.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-e67480a3.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-eb42ee32.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-ed4440fd.mmd
   verdict: valid
   evidence: 'twin rendered: should_handle_floating_notes-bbec0e37'
 - case: state_diagram/statediagram_v2_spec-f6b3bf00.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-f799c529.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-fa817cac.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-fb640eeb.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/statediagram_v2_spec-fb978528.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/super_simple-118f2a7e.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: state_diagram/super_simple-d28d6357.mmd
   verdict: valid
-  evidence: mmdc 11.12.0 renders it (oracle-verdicts.yml)
+  evidence: mmdc rendered it
 - case: timeline/diagram_orchestration_spec-74efe05c.mmd
   verdict: valid
   evidence: mmdc rendered it

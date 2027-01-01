@@ -283,12 +283,16 @@ RSpec.describe Etassia::Notation::PlantUML do
   end
 
   describe "quoted class names" do
-    ['class "Long name" as Long', 'class "A B" {'].each do |line|
-      it "names #{line.inspect} as a quoted class name" do
-        expect { parse_corpus(line) }
-          .to raise_error(described_class::UnsupportedConstructError,
-                          /quoted class name/)
-      end
+    it "names \"class \\\"Long name\\\" as Long\" as a quoted class name" do
+      expect { parse_corpus('class "Long name" as Long') }
+        .to raise_error(described_class::UnsupportedConstructError,
+                        /quoted class name/)
+    end
+
+    it "parses a quoted class name with a body" do
+      diagram = parse_corpus("class \"A B\" {\n}\n")
+
+      expect(diagram.classes.first.name).to eq("A B")
     end
   end
 
