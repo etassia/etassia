@@ -17,8 +17,25 @@ module ScoreboardBaseline
     baseline = CiBaseline.resolve(event_name, payload, dir: dir, head: head)
     current = snapshot(dir, head)
     errors = []
-    errors = regressions(snapshot(dir, baseline.sha), current) if baseline.sha
+    if baseline.sha
+      witnessed = oracle_changed?(dir, baseline.sha, head)
+      errors = regressions(snapshot(dir, baseline.sha), current,
+                           oracle_changed: witnessed)
+    end
     { baseline: baseline.sha, mode: baseline.mode, errors: errors }
+  end
+
+  # A reviewed oracle pin bump (config/mermaid-oracle.yml) is what witnesses
+  # intentional verdict changes in the corpus scoreboard.
+  def oracle_changed?(dir, baseline, head)
+    oracle_fingerprint(dir, baseline) != oracle_fingerprint(dir, head)
+  end
+
+  def oracle_fingerprint(dir, ref)
+    out, _err, status = CiBaseline.git(
+      dir, "show", "#{ref}:config/mermaid-oracle.yml"
+    )
+    status.success? ? out : nil
   end
 
   def snapshot(dir, ref)
@@ -106,22 +123,32 @@ module ScoreboardBaseline
     raise Error, "#{row['case']} has invalid #{field} #{value.inspect}"
   end
 
-  def regressions(previous, current)
+  def regressions(previous, current, oracle_changed: false)
     FILES.flat_map do |name|
       previous.fetch(name).flat_map do |id, old|
-        row = current.fetch(name)[id]
-        if row
-          compare(name, id, old, row)
-        else
-          ["#{name}: deleted case #{id}"]
-        end
+        regression_for(name, id, old, current,
+                       oracle_changed: oracle_changed)
       end
     end
   end
 
-  def compare(name, id, old, row)
+  def regression_for(name, id, old, current, oracle_changed:)
+    row = current.fetch(name)[id]
+    return compare(name, id, old, row, oracle_changed: oracle_changed) if row
+    return [] if name == "layout-parity" && not_oracle_valid?(current, id)
+
+    ["#{name}: deleted case #{id}"]
+  end
+
+  def not_oracle_valid?(current, id)
+    verdict = current.fetch("corpus").dig(id, "verdict")
+    %w[invalid artifact].include?(verdict)
+  end
+
+  def compare(name, id, old, row, oracle_changed: false)
     case name
-    when "corpus" then corpus_changes(id, old, row)
+    when "corpus"
+      corpus_changes(id, old, row, oracle_changed: oracle_changed)
     when "conformance"
       return [] unless conformance_regression?(old, row)
 
@@ -134,9 +161,9 @@ module ScoreboardBaseline
     old["status"] == "conformant" && row["status"] != "conformant"
   end
 
-  def corpus_changes(id, old, row)
+  def corpus_changes(id, old, row, oracle_changed: false)
     errors = []
-    if old["verdict"] != row["verdict"]
+    if old["verdict"] != row["verdict"] && !oracle_changed
       errors << "corpus: #{id} verdict changed without " \
                 "pinned oracle verification"
     end
