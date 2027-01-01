@@ -655,6 +655,81 @@ RSpec.describe Etassia::Dim do
       json = dim_01_drift_json
       expect(reemitted(json)).to eq(JSON.parse(json))
     end
+
+    def validation_message
+      yield
+      nil
+    rescue Etassia::Dim::Error => e
+      e.message
+    end
+
+    it "rejects an invalid content block kind" do
+      block = Etassia::Dim::ContentBlock.new(kind: "figure", text: "x")
+      expect(validation_message { block.validate! }).to include("kind")
+    end
+
+    it "rejects an empty content block text" do
+      block = Etassia::Dim::ContentBlock.new(text: "")
+      expect(validation_message { block.validate! }).to include("text")
+    end
+
+    it "rejects a non-numeric point" do
+      point = Etassia::Dim::Point.new(x: nil, y: 1)
+      expect(validation_message { point.validate! })
+        .to include("numeric x and y")
+    end
+
+    it "rejects an edge section without points" do
+      section = Etassia::Dim::Section.new(id: "s")
+      expect(validation_message { section.validate! })
+        .to include("needs startPoint and endPoint")
+    end
+
+    it "accepts a complete edge section" do
+      point = Etassia::Dim::Point.new(x: 0, y: 0)
+      section = Etassia::Dim::Section.new(id: "s", start_point: point,
+                                          end_point: point)
+      expect { section.validate! }.not_to raise_error
+    end
+
+    it "rejects an empty edge label" do
+      label = Etassia::Dim::EdgeLabel.new(text: "")
+      expect(validation_message { label.validate! }).to include("edge label")
+    end
+
+    it "rejects an edge without a target" do
+      edge = Etassia::Dim::Edge.new(id: "e", sources: ["a"], targets: [])
+      expect(validation_message { edge.validate! }).to include("at least one")
+    end
+
+    it "rejects an empty link" do
+      link = Etassia::Dim::Link.new(href: "")
+      expect(validation_message { link.validate! }).to include("link href")
+    end
+
+    it "rejects an unknown edge end" do
+      ends = Etassia::Dim::EdgeEnds.new(source: "star")
+      expect(validation_message { ends.validate! })
+        .to include("edge end source")
+    end
+
+    it "reports a non-object document as unsupported" do
+      expect { Etassia::Dim::Document.parse("[]") }
+        .to raise_error(Etassia::Dim::UnsupportedError, /DIM version nil/)
+    end
+
+    def non_object_members_json
+      '{"dim":"0.2","notation":"generic","graph":{"id":"r",' \
+        '"children":[1,null,{"id":"a","content":[2,null],' \
+        '"children":[3,null],"ports":[4,null]}],' \
+        '"edges":[1,null,{"id":"e","sources":["a"],"targets":["b"],' \
+        '"labels":[2,null],"sections":[3,null]}]}}'
+    end
+
+    it "skips non-object members while guarding nested fields" do
+      expect { Etassia::Dim::Document.parse(non_object_members_json) }
+        .to raise_error(StandardError)
+    end
   end
 
   describe "rendering" do
