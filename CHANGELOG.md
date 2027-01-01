@@ -22,6 +22,19 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+## [0.1.6] - 2027-01-01
+
+### Changed
+
+- Text measurement now uses real font metrics: hmtx advance widths and
+  GPOS/kern kerning tables extracted from pinned font files for Arial
+  (Liberation Sans), Trebuchet MS, DejaVu Sans and Times New Roman in Regular,
+  Bold, Italic and Bold Italic faces. Kerning applies by default for Arial,
+  Trebuchet and Times; DejaVu defaults to unkerned for PlantUML JAR parity and
+  accepts `kerning: true`. Layout callers follow the shared metrics without
+  duplicate manual kerning, and layout parity has been re-measured against
+  the real-font output.
+
 ## [0.1.5] - 2027-01-01
 
 ### Added
