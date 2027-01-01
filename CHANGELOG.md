@@ -22,6 +22,14 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+## [0.1.5] - 2027-01-01
+
+### Added
+
+- Graphviz DOT fidelity: nested and labeled subgraph clusters, HTML-like
+  table labels with named/numeric entity decoding and line breaks, and
+  combined tail/center/head edge labels.
+
 ### Changed
 
 - `Etassia::Dim` speaks DIM 0.2 and reads DIM 0.1 documents unchanged:
