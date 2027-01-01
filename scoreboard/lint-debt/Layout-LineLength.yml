@@ -4,8 +4,12 @@ rows:
   count: 3
 - file: lib/etassia/mcp_server.rb
   count: 7
+- file: lib/etassia/notation/d2.rb
+  count: 17
 - file: lib/etassia/notation/dot.rb
   count: 10
+- file: lib/etassia/notation/structurizr.rb
+  count: 62
 - file: scripts/github_action_render.rb
   count: 2
 - file: spec/etassia/coverage_branch_closures_spec.rb
@@ -20,7 +24,11 @@ rows:
   count: 1
 - file: spec/etassia/mcp_server_spec.rb
   count: 15
+- file: spec/etassia/notation/d2_spec.rb
+  count: 15
 - file: spec/etassia/notation/dot_spec.rb
   count: 4
 - file: spec/etassia/notation/mermaid/theme_config_spec.rb
   count: 11
+- file: spec/etassia/notation/structurizr_spec.rb
+  count: 19

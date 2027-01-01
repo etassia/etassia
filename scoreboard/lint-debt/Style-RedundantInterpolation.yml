@@ -1,0 +1,4 @@
+cop: Style/RedundantInterpolation
+rows:
+- file: lib/etassia/notation/d2.rb
+  count: 1

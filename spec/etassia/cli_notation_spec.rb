@@ -104,8 +104,8 @@ RSpec.describe Etassia::Cli do
       _, err, status = run_cli("render", "--notation", "nope", write("a.mmd"))
       expect([status, err]).to eq(
         [1, "Error: Unknown notation: nope. " \
-            "Valid notations: dim, dot, mermaid, plantuml_data, " \
-            "plantuml_salt\n"],
+            "Valid notations: d2, dim, dot, mermaid, plantuml_data, " \
+            "plantuml_salt, structurizr\n"],
       )
     end
     # rubocop:enable RSpec/ExampleLength

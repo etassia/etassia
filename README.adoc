@@ -18,6 +18,11 @@ Etassia currently supports the following diagram definition syntaxes:
   etassia/notation/plantuml`)
 * PlantUML Salt - the `@startsalt` UI mock-up language
 * PlantUML Data - `@startjson` and `@startyaml` data diagrams
+* D2 - the D2 0.12 declarative diagram language (core shapes, containers,
+  connections, classes, styles, SQL tables and sequence layouts; `.d2`)
+* Structurizr - Structurizr C4 model DSL workspace/model/views sources
+  (`.dsl`)
+* Graphviz DOT - the DOT language (`.dot`, `.gv`)
 * DIM - Diagram Interchange Model 0.1 JSON documents, rendered through the
   optional `etassia-native` engine
 
@@ -44,9 +49,10 @@ structure. See link:ARCHITECTURE.md[] for the stages.
 
 === Diagram language support
 
-Etassia registers four notations by default — `mermaid`, `plantuml_salt`,
-`plantuml_data` and `dim` — and bundles the `plantuml` notation, which a
-consumer loads with `require "etassia/notation/plantuml"` (or
+Etassia registers seven notations by default — `dot`, `mermaid`,
+`plantuml_salt`, `plantuml_data`, `dim`, `structurizr` and `d2` — and
+bundles the `plantuml` notation, which a consumer loads with
+`require "etassia/notation/plantuml"` (or
 `--require etassia/notation/plantuml` on the command line). The
 https://github.com/etassia/docs/blob/main/notations/README.md[notation status
 page] records what each notation carries.
@@ -118,6 +124,30 @@ BPMN is not carried.
 `@startsalt ... @endsalt` UI mock-ups (`plantuml_salt` notation, `.salt` files)
 and `@startjson` / `@startyaml` data diagrams (`plantuml_data` notation) are
 registered by default.
+
+=== D2
+
+D2 0.12 sources (`d2` notation, `.d2` files) are translated to the
+deterministic flowchart or sequence engine. The core language is supported:
+shapes, containers, connections and chains, edge labels, quoted keys, classes,
+`style.fill`/`style.stroke`, `direction`, `sql-table` columns, sequence
+layout (`layout: sequence`) and `vars.d2-config` title/description metadata.
+Advanced D2 features that require the Go compiler or files (globs, imports,
+layers/scenarios, variables interpolated into boards, grids and ports'
+layout engine) are not applied; a glob assignment is skipped.
+
+=== Structurizr
+
+Structurizr C4 model DSL sources (`structurizr` notation, `.dsl` files) are
+parsed and translated to the deterministic C4 engine. The workspace `model`
+and `views` blocks are supported for `systemLandscape`, `systemContext`,
+`container`, `component` and `dynamic` views, including groups, boundaries,
+`include`/`exclude` rules, hierarchical identifiers, `this` and
+`containerInstance`/`softwareSystemInstance` model statements. The first
+renderable view in the source is drawn. `styles`, themes, `!include`,
+`!script`, `!plugin` and source-scanning `!components` directives are not
+applied (`!components` blocks are skipped; `!include` and scripts report an
+unsupported-directive parse error).
 
 === DIM
 

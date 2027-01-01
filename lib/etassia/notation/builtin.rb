@@ -44,3 +44,5 @@ require_relative "plantuml_salt"
 require_relative "plantuml_data"
 require_relative "dim"
 Etassia::Notation.register(Etassia::Notation::Dim)
+require_relative "structurizr"
+require_relative "d2"

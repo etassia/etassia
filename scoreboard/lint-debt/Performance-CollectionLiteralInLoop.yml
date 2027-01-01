@@ -1,0 +1,6 @@
+cop: Performance/CollectionLiteralInLoop
+rows:
+- file: lib/etassia/notation/d2.rb
+  count: 13
+- file: lib/etassia/notation/structurizr.rb
+  count: 16
