@@ -1,0 +1,4 @@
+cop: Lint/HashCompareByIdentity
+rows:
+- file: lib/etassia/notation/d2.rb
+  count: 9

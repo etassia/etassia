@@ -1,0 +1,4 @@
+cop: Style/SafeNavigation
+rows:
+- file: lib/etassia/notation/d2.rb
+  count: 2

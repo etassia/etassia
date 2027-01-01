@@ -1,0 +1,6 @@
+cop: Lint/DuplicateBranch
+rows:
+- file: lib/etassia/notation/d2.rb
+  count: 2
+- file: lib/etassia/notation/structurizr.rb
+  count: 5
