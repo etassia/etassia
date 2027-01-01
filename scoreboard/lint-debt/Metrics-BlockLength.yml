@@ -1,4 +1,2 @@
 cop: Metrics/BlockLength
-rows:
-- file: lib/etassia/notation/dot.rb
-  count: 1
+rows: []

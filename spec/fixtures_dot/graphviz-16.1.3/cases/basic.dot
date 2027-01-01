@@ -1,0 +1,7 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box];
+  A [label="Start"];
+  B [label="Check", shape=diamond];
+  A -> B [label="go"];
+}
