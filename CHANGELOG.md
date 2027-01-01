@@ -22,6 +22,32 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+## [0.1.6] - 2027-01-02
+
+### Added
+
+- D2 0.12 notation: shapes, containers, connections and chains, labels,
+  quoted keys, classes, styles, directions, sql-table fields, sequence layout
+  and `d2-config` accessibility metadata, rendered through the deterministic
+  flowchart and sequence engines.
+- Structurizr DSL notation: workspace/model/views the system landscape,
+  system context, container, component and dynamic views translated to
+  deterministic C4 output, including groups, boundaries, include/exclude and
+  hierarchical identifiers.
+- Golden corpus extended to 1,950 cases with six D2 and five Structurizr
+  byte-parity cases shared with the Rust engine and bindings.
+
+### Changed
+
+- Text measurement now uses real font metrics: hmtx advance widths and
+  GPOS/kern kerning tables extracted from pinned font files for Arial
+  (Liberation Sans), Trebuchet MS, DejaVu Sans and Times New Roman in Regular,
+  Bold, Italic and Bold Italic faces. Kerning applies by default for Arial,
+  Trebuchet and Times; DejaVu defaults to unkerned for PlantUML JAR parity and
+  accepts `kerning: true`. Layout callers follow the shared metrics without
+  duplicate manual kerning, and layout parity has been re-measured against
+  the real-font output.
+
 ## [0.1.5] - 2027-01-01
 
 ### Added
