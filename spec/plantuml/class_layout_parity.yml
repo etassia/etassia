@@ -169,15 +169,15 @@ rows:
   status: pass
 - case: resources.vega.nonreg.group2846.bug--3c78f8407a42
   summary:
-    hard_failure: true
+    hard_failure: false
     metrics:
-      worst_e_c:
-      worst_e_w:
-      worst_e_h:
-      worst_e_a:
+      worst_e_c: 0.030074
+      worst_e_w: 0.072552
+      worst_e_h: 0.0
+      worst_e_a: 0.072552
       worst_analog:
-  matched: 0
-  status: hard-failure
+  matched: 2
+  status: pass
 - case: resources.vega.nonreg.group2846.correct_code--c4f1bf12e099
   summary:
     hard_failure: false
