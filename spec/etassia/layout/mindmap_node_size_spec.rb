@@ -110,7 +110,7 @@ RSpec.describe Etassia::Layout::MindmapNodeSize do
       "author Tony Buzan", font_size: 16
     )
 
-    expect(adjustment).to eq(-2.28125)
+    expect(adjustment).to eq(-3.0)
   end
 
   it "keeps the empirical bang and cloud fits unchanged" do

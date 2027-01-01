@@ -109,7 +109,7 @@ RSpec.describe Etassia::TextMeasurement do
     # Summed from Arial's hmtx table with ttfunk.
     it "measures Cyrillic and Greek at their Arial advances" do
       rounded = [width("Привет"), width("Αβγ")].map { |w| w.round(1) }
-      expect(rounded).to eq([337.9, 174.2])
+      expect(rounded).to eq([333.5, 174.2])
     end
 
     {
@@ -356,6 +356,54 @@ RSpec.describe Etassia::TextMeasurement do
 
     it "holds advances in per-mille em" do
       expect(described_class::REGULAR[0x20]).to eq(651 * 1000 / 2048.0)
+    end
+  end
+
+  describe "real-font faces and kerning" do
+    def width_in(face, text, **opts)
+      described_class.measure_in(face, text, font_size: 100, **opts)[:width]
+    end
+
+    def kern(text, face = :arial)
+      described_class.kerning_adjustment(text, face: face, font_size: 1000)
+    end
+
+    it "measures the bold, italic and bold-italic faces" do
+      widths = %i[arial arial_bold arial_italic arial_bold_italic]
+        .map { |face| width_in(face, "Hello AV") }
+      expect(widths.map(&:to_i)).to eq([376, 400, 379, 400])
+    end
+
+    it "applies kerning by default and allows opting out" do
+      kerned = described_class.measure("AV", font_size: 100)[:width]
+      plain = width_in(:arial, "AV", kerning: false)
+      expect([kerned, plain]).to eq([125.978125, 133.4])
+    end
+
+    it "opt-in kerned DejaVu is narrower than unkerned DejaVu" do
+      plain = width_in(:dejavu, "Wo")
+      expect(width_in(:dejavu, "Wo", kerning: true)).to be < plain
+    end
+
+    it "reports a kerning adjustment in pixels" do
+      expect(kern("AV")).to eq(-74.21875)
+    end
+
+    it "ignores zero-width marks and treats whitespace as a space" do
+      expect([kern("A\u0301V"), kern("A\nV")]).to eq([-74.21875, -55.17578125])
+    end
+
+    it "handles emoji clusters without kerning pairs" do
+      expect(kern("A\u{1F600}\uFE0FV")).to eq(0.0)
+    end
+
+    it "returns no adjustment for an unknown face" do
+      expect(kern("AV", :unknown)).to eq(0.0)
+    end
+
+    it "does not kern the monospace path" do
+      mono = described_class.measure("AV", font_size: 100, monospace: true)
+      expect(mono[:width]).to eq(120.0)
     end
   end
 end

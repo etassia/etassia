@@ -56,7 +56,7 @@ RSpec.describe Etassia::Layout::Block, :aggregate_failures do
 
   def mixed_geometry_matcher
     ["circle", "arrow", "\u00a0\u00a0\u00a0",
-     [be_within(0.001).of(184.919)], [27.0],
+     [be_within(0.001).of(184.0225053125)], [27.0],
      be_within(0.001).of(mixed_compound.width), mixed_compound.width]
   end
 

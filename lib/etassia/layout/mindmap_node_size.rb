@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require_relative "../text_measurement"
-require_relative "../text_measurement/trebuchet_kerning"
 
 module Etassia
   module Layout
@@ -116,14 +115,10 @@ module Etassia
       end
 
       def measure(text, shape)
-        width = TextMeasurement.measure_in(
-          :trebuchet, text, font_size: @font_size
+        kerning = !EMPIRICAL_WIDTH_SHAPES.include?(shape.to_s)
+        TextMeasurement.measure_in(
+          :trebuchet, text, font_size: @font_size, kerning: kerning
         )[:width]
-        return width if EMPIRICAL_WIDTH_SHAPES.include?(shape.to_s)
-
-        width + TextMeasurement::TrebuchetKerning.adjustment(
-          text, font_size: @font_size
-        )
       end
     end
   end

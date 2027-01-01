@@ -1512,9 +1512,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            276.37784,
+            275.033758,
             65.5,
-            326.37784,
+            325.033758,
             95.5
           ],
           "bbox_reference": [
@@ -1533,7 +1533,7 @@
           "bbox_etassia": [
             16.0,
             118.0,
-            200.91856,
+            200.022505,
             145.0
           ],
           "bbox_reference": [
@@ -1550,9 +1550,9 @@
         },
         {
           "bbox_etassia": [
-            208.91856,
+            208.022505,
             118.0,
-            393.83712,
+            392.045011,
             145.0
           ],
           "bbox_reference": [
@@ -1569,9 +1569,9 @@
         },
         {
           "bbox_etassia": [
-            401.83712,
+            400.045011,
             118.0,
-            586.75568,
+            584.067516,
             145.0
           ],
           "bbox_reference": [
@@ -1590,7 +1590,7 @@
           "bbox_etassia": [
             8.0,
             110.0,
-            594.75568,
+            592.067516,
             153.0
           ],
           "bbox_reference": [
@@ -1608,7 +1608,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 0.100961,
-      "worst_e_c": 0.008382,
+      "worst_e_c": 0.011885,
       "worst_e_h": 0.032258,
       "worst_e_w": 0.129962,
       "worst_keys": {
@@ -1643,7 +1643,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.008382,
+        "worst_e_c": 0.011885,
         "worst_e_w": 0.129962,
         "worst_e_h": 0.032258,
         "worst_e_a": 0.100961,
@@ -8952,9 +8952,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            45.668,
+            45.812531,
             45.5,
-            263.332,
+            263.187469,
             195.5
           ],
           "bbox_reference": [
@@ -8971,10 +8971,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.0,
-      "worst_e_c": 0.0,
+      "worst_e_a": 0.001328,
+      "worst_e_c": 0.000547,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.0,
+      "worst_e_w": 0.001328,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -9007,10 +9007,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.0,
-        "worst_e_w": 0.0,
+        "worst_e_c": 0.000547,
+        "worst_e_w": 0.001328,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.0,
+        "worst_e_a": 0.001328,
         "worst_analog": null
       }
     }
@@ -9026,9 +9026,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            45.668,
+            45.812531,
             45.5,
-            263.332,
+            263.187469,
             195.5
           ],
           "bbox_reference": [
@@ -9045,10 +9045,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.0,
-      "worst_e_c": 0.0,
+      "worst_e_a": 0.001328,
+      "worst_e_c": 0.000547,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.0,
+      "worst_e_w": 0.001328,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -9081,10 +9081,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.0,
-        "worst_e_w": 0.0,
+        "worst_e_c": 0.000547,
+        "worst_e_w": 0.001328,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.0,
+        "worst_e_a": 0.001328,
         "worst_analog": null
       }
     }
@@ -10032,7 +10032,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            318.848,
+            318.183938,
             218.0
           ],
           "bbox_reference": [
@@ -10049,10 +10049,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.001937,
-      "worst_e_c": 0.000821,
+      "worst_e_a": 0.000537,
+      "worst_e_c": 0.000228,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.001937,
+      "worst_e_w": 0.000537,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -10085,10 +10085,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.000821,
-        "worst_e_w": 0.001937,
+        "worst_e_c": 0.000228,
+        "worst_e_w": 0.000537,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.001937,
+        "worst_e_a": 0.000537,
         "worst_analog": null
       }
     }
@@ -10142,9 +10142,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            45.668,
+            45.812531,
             45.5,
-            263.332,
+            263.187469,
             195.5
           ],
           "bbox_reference": [
@@ -10161,10 +10161,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.0,
-      "worst_e_c": 0.0,
+      "worst_e_a": 0.001328,
+      "worst_e_c": 0.000547,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.0,
+      "worst_e_w": 0.001328,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -10197,10 +10197,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.0,
-        "worst_e_w": 0.0,
+        "worst_e_c": 0.000547,
+        "worst_e_w": 0.001328,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.0,
+        "worst_e_a": 0.001328,
         "worst_analog": null
       }
     }
@@ -10812,9 +10812,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            45.628,
+            45.503,
             45.5,
-            314.372,
+            313.497,
             237.5
           ],
           "bbox_reference": [
@@ -10831,10 +10831,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.00263,
-      "worst_e_c": 0.001069,
+      "worst_e_a": 0.000168,
+      "worst_e_c": 0.000068,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.00263,
+      "worst_e_w": 0.000168,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -10867,10 +10867,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001069,
-        "worst_e_w": 0.00263,
+        "worst_e_c": 0.000068,
+        "worst_e_w": 0.000168,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.00263,
+        "worst_e_a": 0.000168,
         "worst_analog": null
       }
     }
@@ -12169,9 +12169,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            45.668,
+            45.812531,
             45.5,
-            263.332,
+            263.187469,
             195.5
           ],
           "bbox_reference": [
@@ -12188,10 +12188,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.0,
-      "worst_e_c": 0.0,
+      "worst_e_a": 0.001328,
+      "worst_e_c": 0.000547,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.0,
+      "worst_e_w": 0.001328,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -12224,10 +12224,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.0,
-        "worst_e_w": 0.0,
+        "worst_e_c": 0.000547,
+        "worst_e_w": 0.001328,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.0,
+        "worst_e_a": 0.001328,
         "worst_analog": null
       }
     }
@@ -14885,9 +14885,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            45.628,
+            45.503,
             45.5,
-            314.372,
+            313.497,
             237.5
           ],
           "bbox_reference": [
@@ -14904,10 +14904,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.00263,
-      "worst_e_c": 0.001069,
+      "worst_e_a": 0.000168,
+      "worst_e_c": 0.000068,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.00263,
+      "worst_e_w": 0.000168,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -14940,10 +14940,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001069,
-        "worst_e_w": 0.00263,
+        "worst_e_c": 0.000068,
+        "worst_e_w": 0.000168,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.00263,
+        "worst_e_a": 0.000168,
         "worst_analog": null
       }
     }
@@ -14959,9 +14959,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            45.628,
+            45.503,
             45.5,
-            314.372,
+            313.497,
             237.5
           ],
           "bbox_reference": [
@@ -14978,10 +14978,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.00263,
-      "worst_e_c": 0.001069,
+      "worst_e_a": 0.000168,
+      "worst_e_c": 0.000068,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.00263,
+      "worst_e_w": 0.000168,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -15014,10 +15014,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001069,
-        "worst_e_w": 0.00263,
+        "worst_e_c": 0.000068,
+        "worst_e_w": 0.000168,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.00263,
+        "worst_e_a": 0.000168,
         "worst_analog": null
       }
     }
@@ -16109,9 +16109,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            351.552,
+            349.716063,
             50.0,
-            525.328,
+            523.492063,
             362.0
           ],
           "bbox_reference": [
@@ -16130,7 +16130,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            301.552,
+            299.716063,
             434.0
           ],
           "bbox_reference": [
@@ -16147,16 +16147,16 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.007373,
-      "worst_e_c": 0.059112,
+      "worst_e_a": 0.000884,
+      "worst_e_c": 0.059041,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.007373,
+      "worst_e_w": 0.000884,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "class",
           null,
-          "Foo1"
+          "User"
         ],
         "e_c": [
           "class",
@@ -16171,7 +16171,7 @@
         "e_w": [
           "class",
           null,
-          "Foo1"
+          "User"
         ]
       }
     },
@@ -16183,10 +16183,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.059112,
-        "worst_e_w": 0.007373,
+        "worst_e_c": 0.059041,
+        "worst_e_w": 0.000884,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.007373,
+        "worst_e_a": 0.000884,
         "worst_analog": null
       }
     }
@@ -25481,9 +25481,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            45.668,
+            45.812531,
             45.5,
-            263.332,
+            263.187469,
             195.5
           ],
           "bbox_reference": [
@@ -25500,10 +25500,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.0,
-      "worst_e_c": 0.0,
+      "worst_e_a": 0.001328,
+      "worst_e_c": 0.000547,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.0,
+      "worst_e_w": 0.001328,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -25536,10 +25536,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.0,
-        "worst_e_w": 0.0,
+        "worst_e_c": 0.000547,
+        "worst_e_w": 0.001328,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.0,
+        "worst_e_a": 0.001328,
         "worst_analog": null
       }
     }
@@ -26464,9 +26464,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            45.628,
+            45.503,
             45.5,
-            314.372,
+            313.497,
             237.5
           ],
           "bbox_reference": [
@@ -26483,10 +26483,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.00263,
-      "worst_e_c": 0.001069,
+      "worst_e_a": 0.000168,
+      "worst_e_c": 0.000068,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.00263,
+      "worst_e_w": 0.000168,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -26519,10 +26519,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001069,
-        "worst_e_w": 0.00263,
+        "worst_e_c": 0.000068,
+        "worst_e_w": 0.000168,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.00263,
+        "worst_e_a": 0.000168,
         "worst_analog": null
       }
     }
@@ -26576,9 +26576,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            351.552,
+            349.716063,
             50.0,
-            525.328,
+            523.492063,
             362.0
           ],
           "bbox_reference": [
@@ -26597,7 +26597,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            301.552,
+            299.716063,
             434.0
           ],
           "bbox_reference": [
@@ -26614,16 +26614,16 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.007373,
-      "worst_e_c": 0.059112,
+      "worst_e_a": 0.000884,
+      "worst_e_c": 0.059041,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.007373,
+      "worst_e_w": 0.000884,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "class",
           null,
-          "Foo1"
+          "User"
         ],
         "e_c": [
           "class",
@@ -26638,7 +26638,7 @@
         "e_w": [
           "class",
           null,
-          "Foo1"
+          "User"
         ]
       }
     },
@@ -26650,10 +26650,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.059112,
-        "worst_e_w": 0.007373,
+        "worst_e_c": 0.059041,
+        "worst_e_w": 0.000884,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.007373,
+        "worst_e_a": 0.000884,
         "worst_analog": null
       }
     }
@@ -27491,7 +27491,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            318.848,
+            318.183938,
             218.0
           ],
           "bbox_reference": [
@@ -27508,10 +27508,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.001937,
-      "worst_e_c": 0.000821,
+      "worst_e_a": 0.000537,
+      "worst_e_c": 0.000228,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.001937,
+      "worst_e_w": 0.000537,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -27544,10 +27544,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.000821,
-        "worst_e_w": 0.001937,
+        "worst_e_c": 0.000228,
+        "worst_e_w": 0.000537,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.001937,
+        "worst_e_a": 0.000537,
         "worst_analog": null
       }
     }
@@ -30017,7 +30017,7 @@
           "bbox_etassia": [
             269.016,
             50.0,
-            412.072,
+            410.079812,
             194.0
           ],
           "bbox_reference": [
@@ -30053,10 +30053,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.013458,
-      "worst_e_c": 0.030306,
+      "worst_e_a": 0.000655,
+      "worst_e_c": 0.030199,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.013458,
+      "worst_e_w": 0.000655,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -30089,10 +30089,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.030306,
-        "worst_e_w": 0.013458,
+        "worst_e_c": 0.030199,
+        "worst_e_w": 0.000655,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.013458,
+        "worst_e_a": 0.000655,
         "worst_analog": null
       }
     }
@@ -30203,7 +30203,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            207.536,
+            206.50475,
             218.0
           ],
           "bbox_reference": [
@@ -30220,10 +30220,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.006318,
-      "worst_e_c": 0.002154,
+      "worst_e_a": 0.000269,
+      "worst_e_c": 0.000092,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.006318,
+      "worst_e_w": 0.000269,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -30256,10 +30256,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.002154,
-        "worst_e_w": 0.006318,
+        "worst_e_c": 0.000092,
+        "worst_e_w": 0.000269,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.006318,
+        "worst_e_a": 0.000269,
         "worst_analog": null
       }
     }
@@ -31803,7 +31803,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            207.536,
+            206.50475,
             218.0
           ],
           "bbox_reference": [
@@ -31820,10 +31820,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.028867,
-      "worst_e_c": 0.010026,
+      "worst_e_a": 0.035224,
+      "worst_e_c": 0.012234,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.028867,
+      "worst_e_w": 0.035224,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -31856,10 +31856,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.010026,
-        "worst_e_w": 0.028867,
+        "worst_e_c": 0.012234,
+        "worst_e_w": 0.035224,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.028867,
+        "worst_e_a": 0.035224,
         "worst_analog": null
       }
     }
@@ -32266,7 +32266,7 @@
           "bbox_etassia": [
             269.016,
             50.0,
-            412.072,
+            410.079812,
             194.0
           ],
           "bbox_reference": [
@@ -32302,10 +32302,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.013458,
-      "worst_e_c": 0.030306,
+      "worst_e_a": 0.000655,
+      "worst_e_c": 0.030199,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.013458,
+      "worst_e_w": 0.000655,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -32338,10 +32338,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.030306,
-        "worst_e_w": 0.013458,
+        "worst_e_c": 0.030199,
+        "worst_e_w": 0.000655,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.013458,
+        "worst_e_a": 0.000655,
         "worst_analog": null
       }
     }
@@ -44860,28 +44860,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            8.0,
-            8.0,
-            192.928,
-            62.0
-          ],
-          "bbox_reference": [
-            8.0,
-            8.0,
-            190.96875,
-            62.0
-          ],
-          "key": [
-            "node",
-            null,
-            "FunctionArgTest2"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            56.576,
+            55.579906,
             112.0,
-            144.352,
+            143.355906,
             166.0
           ],
           "bbox_reference": [
@@ -44895,19 +44876,38 @@
             null,
             "URL"
           ]
+        },
+        {
+          "bbox_etassia": [
+            8.0,
+            8.0,
+            190.935813,
+            62.0
+          ],
+          "bbox_reference": [
+            8.0,
+            8.0,
+            190.96875,
+            62.0
+          ],
+          "key": [
+            "node",
+            null,
+            "FunctionArgTest2"
+          ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.010708,
-      "worst_e_c": 0.004052,
+      "worst_e_a": 0.000238,
+      "worst_e_c": 0.000068,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.010708,
+      "worst_e_w": 0.000238,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "FunctionArgTest2"
+          "URL"
         ],
         "e_c": [
           "node",
@@ -44922,7 +44922,7 @@
         "e_w": [
           "node",
           null,
-          "FunctionArgTest2"
+          "URL"
         ]
       }
     },
@@ -44934,10 +44934,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.004052,
-        "worst_e_w": 0.010708,
+        "worst_e_c": 0.000068,
+        "worst_e_w": 0.000238,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.010708,
+        "worst_e_a": 0.000238,
         "worst_analog": null
       }
     }
@@ -45139,28 +45139,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            25.12,
-            112.0,
-            152.112,
-            166.0
-          ],
-          "bbox_reference": [
-            25.945313,
-            112.0,
-            149.335938,
-            166.0
-          ],
-          "key": [
-            "node",
-            null,
-            "URLTest1"
-          ]
-        },
-        {
-          "bbox_etassia": [
             8.0,
             8.0,
-            169.232,
+            167.239813,
             62.0
           ],
           "bbox_reference": [
@@ -45174,19 +45155,38 @@
             null,
             "FunctionTest1"
           ]
+        },
+        {
+          "bbox_etassia": [
+            25.936406,
+            112.0,
+            149.303406,
+            166.0
+          ],
+          "bbox_reference": [
+            25.945313,
+            112.0,
+            149.335938,
+            166.0
+          ],
+          "key": [
+            "node",
+            null,
+            "URLTest1"
+          ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.029187,
-      "worst_e_c": 0.004347,
+      "worst_e_a": 0.00026,
+      "worst_e_c": 0.000092,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.029187,
+      "worst_e_w": 0.00026,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "URLTest1"
+          "FunctionTest1"
         ],
         "e_c": [
           "node",
@@ -45201,7 +45201,7 @@
         "e_w": [
           "node",
           null,
-          "URLTest1"
+          "FunctionTest1"
         ]
       }
     },
@@ -45213,10 +45213,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.004347,
-        "worst_e_w": 0.029187,
+        "worst_e_c": 0.000092,
+        "worst_e_w": 0.00026,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.029187,
+        "worst_e_a": 0.00026,
         "worst_analog": null
       }
     }
@@ -45418,28 +45418,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            25.12,
-            112.0,
-            152.112,
-            166.0
-          ],
-          "bbox_reference": [
-            25.945313,
-            112.0,
-            149.335938,
-            166.0
-          ],
-          "key": [
-            "node",
-            null,
-            "URLTest2"
-          ]
-        },
-        {
-          "bbox_etassia": [
             8.0,
             8.0,
-            169.232,
+            167.239813,
             62.0
           ],
           "bbox_reference": [
@@ -45453,19 +45434,38 @@
             null,
             "FunctionTest2"
           ]
+        },
+        {
+          "bbox_etassia": [
+            25.936406,
+            112.0,
+            149.303406,
+            166.0
+          ],
+          "bbox_reference": [
+            25.945313,
+            112.0,
+            149.335938,
+            166.0
+          ],
+          "key": [
+            "node",
+            null,
+            "URLTest2"
+          ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.029187,
-      "worst_e_c": 0.004347,
+      "worst_e_a": 0.00026,
+      "worst_e_c": 0.000092,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.029187,
+      "worst_e_w": 0.00026,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "URLTest2"
+          "FunctionTest2"
         ],
         "e_c": [
           "node",
@@ -45480,7 +45480,7 @@
         "e_w": [
           "node",
           null,
-          "URLTest2"
+          "FunctionTest2"
         ]
       }
     },
@@ -45492,10 +45492,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.004347,
-        "worst_e_w": 0.029187,
+        "worst_e_c": 0.000092,
+        "worst_e_w": 0.00026,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.029187,
+        "worst_e_a": 0.00026,
         "worst_analog": null
       }
     }
@@ -45511,28 +45511,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            25.12,
-            112.0,
-            152.112,
-            166.0
-          ],
-          "bbox_reference": [
-            25.945313,
-            112.0,
-            149.335938,
-            166.0
-          ],
-          "key": [
-            "node",
-            null,
-            "URLTest1"
-          ]
-        },
-        {
-          "bbox_etassia": [
             8.0,
             8.0,
-            169.232,
+            167.239813,
             62.0
           ],
           "bbox_reference": [
@@ -45546,19 +45527,38 @@
             null,
             "FunctionTest1"
           ]
+        },
+        {
+          "bbox_etassia": [
+            25.936406,
+            112.0,
+            149.303406,
+            166.0
+          ],
+          "bbox_reference": [
+            25.945313,
+            112.0,
+            149.335938,
+            166.0
+          ],
+          "key": [
+            "node",
+            null,
+            "URLTest1"
+          ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.029187,
-      "worst_e_c": 0.004347,
+      "worst_e_a": 0.00026,
+      "worst_e_c": 0.000092,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.029187,
+      "worst_e_w": 0.00026,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "URLTest1"
+          "FunctionTest1"
         ],
         "e_c": [
           "node",
@@ -45573,7 +45573,7 @@
         "e_w": [
           "node",
           null,
-          "URLTest1"
+          "FunctionTest1"
         ]
       }
     },
@@ -45585,10 +45585,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.004347,
-        "worst_e_w": 0.029187,
+        "worst_e_c": 0.000092,
+        "worst_e_w": 0.00026,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.029187,
+        "worst_e_a": 0.00026,
         "worst_analog": null
       }
     }
@@ -45604,28 +45604,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            8.0,
-            8.0,
-            192.928,
-            62.0
-          ],
-          "bbox_reference": [
-            8.0,
-            8.0,
-            190.96875,
-            62.0
-          ],
-          "key": [
-            "node",
-            null,
-            "FunctionArgTest2"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            56.576,
+            55.579906,
             112.0,
-            144.352,
+            143.355906,
             166.0
           ],
           "bbox_reference": [
@@ -45639,19 +45620,38 @@
             null,
             "URL"
           ]
+        },
+        {
+          "bbox_etassia": [
+            8.0,
+            8.0,
+            190.935813,
+            62.0
+          ],
+          "bbox_reference": [
+            8.0,
+            8.0,
+            190.96875,
+            62.0
+          ],
+          "key": [
+            "node",
+            null,
+            "FunctionArgTest2"
+          ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.010708,
-      "worst_e_c": 0.004052,
+      "worst_e_a": 0.000238,
+      "worst_e_c": 0.000068,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.010708,
+      "worst_e_w": 0.000238,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "FunctionArgTest2"
+          "URL"
         ],
         "e_c": [
           "node",
@@ -45666,7 +45666,7 @@
         "e_w": [
           "node",
           null,
-          "FunctionArgTest2"
+          "URL"
         ]
       }
     },
@@ -45678,10 +45678,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.004052,
-        "worst_e_w": 0.010708,
+        "worst_e_c": 0.000068,
+        "worst_e_w": 0.000238,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.010708,
+        "worst_e_a": 0.000238,
         "worst_analog": null
       }
     }
@@ -45697,28 +45697,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            25.12,
-            112.0,
-            152.112,
-            166.0
-          ],
-          "bbox_reference": [
-            25.945313,
-            112.0,
-            149.335938,
-            166.0
-          ],
-          "key": [
-            "node",
-            null,
-            "URLTest2"
-          ]
-        },
-        {
-          "bbox_etassia": [
             8.0,
             8.0,
-            169.232,
+            167.239813,
             62.0
           ],
           "bbox_reference": [
@@ -45732,19 +45713,38 @@
             null,
             "FunctionTest2"
           ]
+        },
+        {
+          "bbox_etassia": [
+            25.936406,
+            112.0,
+            149.303406,
+            166.0
+          ],
+          "bbox_reference": [
+            25.945313,
+            112.0,
+            149.335938,
+            166.0
+          ],
+          "key": [
+            "node",
+            null,
+            "URLTest2"
+          ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.029187,
-      "worst_e_c": 0.004347,
+      "worst_e_a": 0.00026,
+      "worst_e_c": 0.000092,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.029187,
+      "worst_e_w": 0.00026,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "URLTest2"
+          "FunctionTest2"
         ],
         "e_c": [
           "node",
@@ -45759,7 +45759,7 @@
         "e_w": [
           "node",
           null,
-          "URLTest2"
+          "FunctionTest2"
         ]
       }
     },
@@ -45771,10 +45771,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.004347,
-        "worst_e_w": 0.029187,
+        "worst_e_c": 0.000092,
+        "worst_e_w": 0.00026,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.029187,
+        "worst_e_a": 0.00026,
         "worst_analog": null
       }
     }
@@ -45790,28 +45790,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            167.248,
-            459.216,
-            275.52,
-            513.216
+            148.401,
+            240.0,
+            293.617,
+            385.216
           ],
           "bbox_reference": [
-            167.265625,
-            459.28125,
-            274.796875,
-            513.28125
+            148.890625,
+            240.0,
+            294.171875,
+            385.28125
           ],
           "key": [
             "node",
             null,
-            "E"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            325.52,
+            324.77,
             459.216,
-            430.512,
+            429.762,
             513.216
           ],
           "bbox_reference": [
@@ -45828,28 +45828,9 @@
         },
         {
           "bbox_etassia": [
-            156.352,
-            8.0,
-            286.416,
-            62.0
-          ],
-          "bbox_reference": [
-            155.992188,
-            8.0,
-            286.070313,
-            62.0
-          ],
-          "key": [
-            "node",
-            null,
-            "A"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            162.792,
+            162.417,
             136.0,
-            279.976,
+            279.601,
             190.0
           ],
           "bbox_reference": [
@@ -45866,40 +45847,59 @@
         },
         {
           "bbox_etassia": [
-            148.776,
-            240.0,
-            293.992,
-            385.216
+            8.0,
+            459.216,
+            117.248,
+            513.216
           ],
           "bbox_reference": [
-            148.890625,
-            240.0,
-            294.171875,
-            385.28125
+            8.0,
+            459.28125,
+            117.265625,
+            513.28125
           ],
           "key": [
             "node",
             null,
-            "C"
+            "D"
+          ]
+        },
+        {
+          "bbox_etassia": [
+            155.977,
+            8.0,
+            286.041,
+            62.0
+          ],
+          "bbox_reference": [
+            155.992188,
+            8.0,
+            286.070313,
+            62.0
+          ],
+          "key": [
+            "node",
+            null,
+            "A"
           ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.006889,
-      "worst_e_c": 0.001085,
+      "worst_e_a": 0.000225,
+      "worst_e_c": 0.000795,
       "worst_e_h": 0.000449,
-      "worst_e_w": 0.006889,
+      "worst_e_w": 0.000449,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "E"
+          "F"
         ],
         "e_c": [
           "node",
           null,
-          "F"
+          "C"
         ],
         "e_h": [
           "node",
@@ -45909,7 +45909,7 @@
         "e_w": [
           "node",
           null,
-          "E"
+          "C"
         ]
       }
     },
@@ -45921,10 +45921,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001085,
-        "worst_e_w": 0.006889,
+        "worst_e_c": 0.000795,
+        "worst_e_w": 0.000449,
         "worst_e_h": 0.000449,
-        "worst_e_a": 0.006889,
+        "worst_e_a": 0.000225,
         "worst_analog": null
       }
     }
@@ -45940,28 +45940,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            167.248,
-            459.216,
-            275.52,
-            513.216
+            148.401,
+            240.0,
+            293.617,
+            385.216
           ],
           "bbox_reference": [
-            167.265625,
-            459.28125,
-            274.796875,
-            513.28125
+            148.890625,
+            240.0,
+            294.171875,
+            385.28125
           ],
           "key": [
             "node",
             null,
-            "E"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            325.52,
+            324.77,
             459.216,
-            430.512,
+            429.762,
             513.216
           ],
           "bbox_reference": [
@@ -45978,28 +45978,9 @@
         },
         {
           "bbox_etassia": [
-            156.352,
-            8.0,
-            286.416,
-            62.0
-          ],
-          "bbox_reference": [
-            155.992188,
-            8.0,
-            286.070313,
-            62.0
-          ],
-          "key": [
-            "node",
-            null,
-            "A"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            162.792,
+            162.417,
             136.0,
-            279.976,
+            279.601,
             190.0
           ],
           "bbox_reference": [
@@ -46016,40 +45997,59 @@
         },
         {
           "bbox_etassia": [
-            148.776,
-            240.0,
-            293.992,
-            385.216
+            8.0,
+            459.216,
+            117.248,
+            513.216
           ],
           "bbox_reference": [
-            148.890625,
-            240.0,
-            294.171875,
-            385.28125
+            8.0,
+            459.28125,
+            117.265625,
+            513.28125
           ],
           "key": [
             "node",
             null,
-            "C"
+            "D"
+          ]
+        },
+        {
+          "bbox_etassia": [
+            155.977,
+            8.0,
+            286.041,
+            62.0
+          ],
+          "bbox_reference": [
+            155.992188,
+            8.0,
+            286.070313,
+            62.0
+          ],
+          "key": [
+            "node",
+            null,
+            "A"
           ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.006889,
-      "worst_e_c": 0.001085,
+      "worst_e_a": 0.000225,
+      "worst_e_c": 0.000795,
       "worst_e_h": 0.000449,
-      "worst_e_w": 0.006889,
+      "worst_e_w": 0.000449,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "E"
+          "F"
         ],
         "e_c": [
           "node",
           null,
-          "F"
+          "C"
         ],
         "e_h": [
           "node",
@@ -46059,7 +46059,7 @@
         "e_w": [
           "node",
           null,
-          "E"
+          "C"
         ]
       }
     },
@@ -46071,10 +46071,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001085,
-        "worst_e_w": 0.006889,
+        "worst_e_c": 0.000795,
+        "worst_e_w": 0.000449,
         "worst_e_h": 0.000449,
-        "worst_e_a": 0.006889,
+        "worst_e_a": 0.000225,
         "worst_analog": null
       }
     }
@@ -46090,28 +46090,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            167.248,
-            459.216,
-            275.52,
-            513.216
+            148.401,
+            240.0,
+            293.617,
+            385.216
           ],
           "bbox_reference": [
-            167.265625,
-            459.28125,
-            274.796875,
-            513.28125
+            148.890625,
+            240.0,
+            294.171875,
+            385.28125
           ],
           "key": [
             "node",
             null,
-            "E"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            325.52,
+            324.77,
             459.216,
-            430.512,
+            429.762,
             513.216
           ],
           "bbox_reference": [
@@ -46128,28 +46128,9 @@
         },
         {
           "bbox_etassia": [
-            156.352,
-            8.0,
-            286.416,
-            62.0
-          ],
-          "bbox_reference": [
-            155.992188,
-            8.0,
-            286.070313,
-            62.0
-          ],
-          "key": [
-            "node",
-            null,
-            "A"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            162.792,
+            162.417,
             136.0,
-            279.976,
+            279.601,
             190.0
           ],
           "bbox_reference": [
@@ -46166,40 +46147,59 @@
         },
         {
           "bbox_etassia": [
-            148.776,
-            240.0,
-            293.992,
-            385.216
+            8.0,
+            459.216,
+            117.248,
+            513.216
           ],
           "bbox_reference": [
-            148.890625,
-            240.0,
-            294.171875,
-            385.28125
+            8.0,
+            459.28125,
+            117.265625,
+            513.28125
           ],
           "key": [
             "node",
             null,
-            "C"
+            "D"
+          ]
+        },
+        {
+          "bbox_etassia": [
+            155.977,
+            8.0,
+            286.041,
+            62.0
+          ],
+          "bbox_reference": [
+            155.992188,
+            8.0,
+            286.070313,
+            62.0
+          ],
+          "key": [
+            "node",
+            null,
+            "A"
           ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.006889,
-      "worst_e_c": 0.001085,
+      "worst_e_a": 0.000225,
+      "worst_e_c": 0.000795,
       "worst_e_h": 0.000449,
-      "worst_e_w": 0.006889,
+      "worst_e_w": 0.000449,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "E"
+          "F"
         ],
         "e_c": [
           "node",
           null,
-          "F"
+          "C"
         ],
         "e_h": [
           "node",
@@ -46209,7 +46209,7 @@
         "e_w": [
           "node",
           null,
-          "E"
+          "C"
         ]
       }
     },
@@ -46221,10 +46221,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001085,
-        "worst_e_w": 0.006889,
+        "worst_e_c": 0.000795,
+        "worst_e_w": 0.000449,
         "worst_e_h": 0.000449,
-        "worst_e_a": 0.006889,
+        "worst_e_a": 0.000225,
         "worst_analog": null
       }
     }
@@ -46240,28 +46240,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            167.248,
-            459.216,
-            275.52,
-            513.216
+            148.401,
+            240.0,
+            293.617,
+            385.216
           ],
           "bbox_reference": [
-            167.265625,
-            459.28125,
-            274.796875,
-            513.28125
+            148.890625,
+            240.0,
+            294.171875,
+            385.28125
           ],
           "key": [
             "node",
             null,
-            "E"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            325.52,
+            324.77,
             459.216,
-            430.512,
+            429.762,
             513.216
           ],
           "bbox_reference": [
@@ -46278,28 +46278,9 @@
         },
         {
           "bbox_etassia": [
-            156.352,
-            8.0,
-            286.416,
-            62.0
-          ],
-          "bbox_reference": [
-            155.992188,
-            8.0,
-            286.070313,
-            62.0
-          ],
-          "key": [
-            "node",
-            null,
-            "A"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            162.792,
+            162.417,
             136.0,
-            279.976,
+            279.601,
             190.0
           ],
           "bbox_reference": [
@@ -46316,40 +46297,59 @@
         },
         {
           "bbox_etassia": [
-            148.776,
-            240.0,
-            293.992,
-            385.216
+            8.0,
+            459.216,
+            117.248,
+            513.216
           ],
           "bbox_reference": [
-            148.890625,
-            240.0,
-            294.171875,
-            385.28125
+            8.0,
+            459.28125,
+            117.265625,
+            513.28125
           ],
           "key": [
             "node",
             null,
-            "C"
+            "D"
+          ]
+        },
+        {
+          "bbox_etassia": [
+            155.977,
+            8.0,
+            286.041,
+            62.0
+          ],
+          "bbox_reference": [
+            155.992188,
+            8.0,
+            286.070313,
+            62.0
+          ],
+          "key": [
+            "node",
+            null,
+            "A"
           ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.006889,
-      "worst_e_c": 0.001085,
+      "worst_e_a": 0.000225,
+      "worst_e_c": 0.000795,
       "worst_e_h": 0.000449,
-      "worst_e_w": 0.006889,
+      "worst_e_w": 0.000449,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "E"
+          "F"
         ],
         "e_c": [
           "node",
           null,
-          "F"
+          "C"
         ],
         "e_h": [
           "node",
@@ -46359,7 +46359,7 @@
         "e_w": [
           "node",
           null,
-          "E"
+          "C"
         ]
       }
     },
@@ -46371,10 +46371,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001085,
-        "worst_e_w": 0.006889,
+        "worst_e_c": 0.000795,
+        "worst_e_w": 0.000449,
         "worst_e_h": 0.000449,
-        "worst_e_a": 0.006889,
+        "worst_e_a": 0.000225,
         "worst_analog": null
       }
     }
@@ -59762,29 +59762,10 @@
       "top5": [
         {
           "bbox_etassia": [
-            8.0,
-            8.0,
-            141.648,
-            141.648
-          ],
-          "bbox_reference": [
-            8.5,
-            8.0,
-            141.40625,
-            140.90625
-          ],
-          "key": [
-            "node",
-            null,
-            "$"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            191.648,
-            47.824,
-            261.088,
-            101.824
+            190.898,
+            47.449,
+            260.338,
+            101.449
           ],
           "bbox_reference": [
             190.90625,
@@ -59797,13 +59778,32 @@
             null,
             "A"
           ]
+        },
+        {
+          "bbox_etassia": [
+            8.0,
+            8.0,
+            140.898,
+            140.898
+          ],
+          "bbox_reference": [
+            8.5,
+            8.0,
+            141.40625,
+            140.90625
+          ],
+          "key": [
+            "node",
+            null,
+            "$"
+          ]
         }
       ],
       "worst_analog": null,
       "worst_e_a": 0.000036,
-      "worst_e_c": 0.004555,
-      "worst_e_h": 0.005581,
-      "worst_e_w": 0.005581,
+      "worst_e_c": 0.001731,
+      "worst_e_h": 0.000062,
+      "worst_e_w": 0.000062,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -59836,9 +59836,9 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.004555,
-        "worst_e_w": 0.005581,
-        "worst_e_h": 0.005581,
+        "worst_e_c": 0.001731,
+        "worst_e_w": 0.000062,
+        "worst_e_h": 0.000062,
         "worst_e_a": 0.000036,
         "worst_analog": null
       }
@@ -59855,28 +59855,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            184.368,
-            60.0,
-            258.656,
-            114.0
+            306.015375,
+            30.312,
+            419.391375,
+            143.688
           ],
           "bbox_reference": [
-            182.40625,
-            60.0,
-            256.0625,
-            114.0
+            306.5625,
+            30.304688,
+            419.953125,
+            143.695313
           ],
           "key": [
             "node",
             null,
-            "B"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             8.0,
-            619.328,
+            614.486938,
             62.0
           ],
           "bbox_reference": [
@@ -59893,9 +59893,9 @@
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             112.0,
-            619.328,
+            614.486938,
             166.0
           ],
           "bbox_reference": [
@@ -59912,21 +59912,21 @@
         },
         {
           "bbox_etassia": [
-            308.656,
-            30.312,
-            422.032,
-            143.688
+            182.375813,
+            60.0,
+            256.015375,
+            114.0
           ],
           "bbox_reference": [
-            306.5625,
-            30.304688,
-            419.953125,
-            143.695313
+            182.40625,
+            60.0,
+            256.0625,
+            114.0
           ],
           "key": [
             "node",
             null,
-            "C"
+            "B"
           ]
         },
         {
@@ -59950,21 +59950,21 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.008577,
-      "worst_e_c": 0.007063,
+      "worst_e_a": 0.0003,
+      "worst_e_c": 0.000885,
       "worst_e_h": 0.000129,
-      "worst_e_w": 0.008577,
+      "worst_e_w": 0.0003,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "B"
+          "D"
         ],
         "e_c": [
           "node",
           null,
-          "D"
+          "C"
         ],
         "e_h": [
           "node",
@@ -59974,7 +59974,7 @@
         "e_w": [
           "node",
           null,
-          "B"
+          "D"
         ]
       }
     },
@@ -59986,10 +59986,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.007063,
-        "worst_e_w": 0.008577,
+        "worst_e_c": 0.000885,
+        "worst_e_w": 0.0003,
         "worst_e_h": 0.000129,
-        "worst_e_a": 0.008577,
+        "worst_e_a": 0.0003,
         "worst_analog": null
       }
     }
@@ -60005,28 +60005,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            184.368,
-            60.0,
-            258.656,
-            114.0
+            306.015375,
+            30.312,
+            419.391375,
+            143.688
           ],
           "bbox_reference": [
-            182.40625,
-            60.0,
-            256.0625,
-            114.0
+            306.5625,
+            30.304688,
+            419.953125,
+            143.695313
           ],
           "key": [
             "node",
             null,
-            "B"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             8.0,
-            619.328,
+            614.486938,
             62.0
           ],
           "bbox_reference": [
@@ -60043,9 +60043,9 @@
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             112.0,
-            619.328,
+            614.486938,
             166.0
           ],
           "bbox_reference": [
@@ -60062,21 +60062,21 @@
         },
         {
           "bbox_etassia": [
-            308.656,
-            30.312,
-            422.032,
-            143.688
+            182.375813,
+            60.0,
+            256.015375,
+            114.0
           ],
           "bbox_reference": [
-            306.5625,
-            30.304688,
-            419.953125,
-            143.695313
+            182.40625,
+            60.0,
+            256.0625,
+            114.0
           ],
           "key": [
             "node",
             null,
-            "C"
+            "B"
           ]
         },
         {
@@ -60100,21 +60100,21 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.008577,
-      "worst_e_c": 0.007063,
+      "worst_e_a": 0.0003,
+      "worst_e_c": 0.000885,
       "worst_e_h": 0.000129,
-      "worst_e_w": 0.008577,
+      "worst_e_w": 0.0003,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "B"
+          "D"
         ],
         "e_c": [
           "node",
           null,
-          "D"
+          "C"
         ],
         "e_h": [
           "node",
@@ -60124,7 +60124,7 @@
         "e_w": [
           "node",
           null,
-          "B"
+          "D"
         ]
       }
     },
@@ -60136,10 +60136,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.007063,
-        "worst_e_w": 0.008577,
+        "worst_e_c": 0.000885,
+        "worst_e_w": 0.0003,
         "worst_e_h": 0.000129,
-        "worst_e_a": 0.008577,
+        "worst_e_a": 0.0003,
         "worst_analog": null
       }
     }
@@ -60155,28 +60155,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            184.368,
-            60.0,
-            258.656,
-            114.0
+            306.015375,
+            30.312,
+            419.391375,
+            143.688
           ],
           "bbox_reference": [
-            182.40625,
-            60.0,
-            256.0625,
-            114.0
+            306.5625,
+            30.304688,
+            419.953125,
+            143.695313
           ],
           "key": [
             "node",
             null,
-            "B"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             8.0,
-            619.328,
+            614.486938,
             62.0
           ],
           "bbox_reference": [
@@ -60193,9 +60193,9 @@
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             112.0,
-            619.328,
+            614.486938,
             166.0
           ],
           "bbox_reference": [
@@ -60212,21 +60212,21 @@
         },
         {
           "bbox_etassia": [
-            308.656,
-            30.312,
-            422.032,
-            143.688
+            182.375813,
+            60.0,
+            256.015375,
+            114.0
           ],
           "bbox_reference": [
-            306.5625,
-            30.304688,
-            419.953125,
-            143.695313
+            182.40625,
+            60.0,
+            256.0625,
+            114.0
           ],
           "key": [
             "node",
             null,
-            "C"
+            "B"
           ]
         },
         {
@@ -60250,21 +60250,21 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.008577,
-      "worst_e_c": 0.007063,
+      "worst_e_a": 0.0003,
+      "worst_e_c": 0.000885,
       "worst_e_h": 0.000129,
-      "worst_e_w": 0.008577,
+      "worst_e_w": 0.0003,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "B"
+          "D"
         ],
         "e_c": [
           "node",
           null,
-          "D"
+          "C"
         ],
         "e_h": [
           "node",
@@ -60274,7 +60274,7 @@
         "e_w": [
           "node",
           null,
-          "B"
+          "D"
         ]
       }
     },
@@ -60286,10 +60286,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.007063,
-        "worst_e_w": 0.008577,
+        "worst_e_c": 0.000885,
+        "worst_e_w": 0.0003,
         "worst_e_h": 0.000129,
-        "worst_e_a": 0.008577,
+        "worst_e_a": 0.0003,
         "worst_analog": null
       }
     }
@@ -60305,28 +60305,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            184.368,
-            60.0,
-            258.656,
-            114.0
+            306.015375,
+            30.312,
+            419.391375,
+            143.688
           ],
           "bbox_reference": [
-            182.40625,
-            60.0,
-            256.0625,
-            114.0
+            306.5625,
+            30.304688,
+            419.953125,
+            143.695313
           ],
           "key": [
             "node",
             null,
-            "B"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             8.0,
-            619.328,
+            614.486938,
             62.0
           ],
           "bbox_reference": [
@@ -60343,9 +60343,9 @@
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             112.0,
-            619.328,
+            614.486938,
             166.0
           ],
           "bbox_reference": [
@@ -60362,21 +60362,21 @@
         },
         {
           "bbox_etassia": [
-            308.656,
-            30.312,
-            422.032,
-            143.688
+            182.375813,
+            60.0,
+            256.015375,
+            114.0
           ],
           "bbox_reference": [
-            306.5625,
-            30.304688,
-            419.953125,
-            143.695313
+            182.40625,
+            60.0,
+            256.0625,
+            114.0
           ],
           "key": [
             "node",
             null,
-            "C"
+            "B"
           ]
         },
         {
@@ -60400,21 +60400,21 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.008577,
-      "worst_e_c": 0.007063,
+      "worst_e_a": 0.0003,
+      "worst_e_c": 0.000885,
       "worst_e_h": 0.000129,
-      "worst_e_w": 0.008577,
+      "worst_e_w": 0.0003,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "B"
+          "D"
         ],
         "e_c": [
           "node",
           null,
-          "D"
+          "C"
         ],
         "e_h": [
           "node",
@@ -60424,7 +60424,7 @@
         "e_w": [
           "node",
           null,
-          "B"
+          "D"
         ]
       }
     },
@@ -60436,10 +60436,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.007063,
-        "worst_e_w": 0.008577,
+        "worst_e_c": 0.000885,
+        "worst_e_w": 0.0003,
         "worst_e_h": 0.000129,
-        "worst_e_a": 0.008577,
+        "worst_e_a": 0.0003,
         "worst_analog": null
       }
     }
@@ -60679,28 +60679,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            184.368,
-            60.0,
-            258.656,
-            114.0
+            306.015375,
+            30.312,
+            419.391375,
+            143.688
           ],
           "bbox_reference": [
-            182.40625,
-            60.0,
-            256.0625,
-            114.0
+            306.5625,
+            30.304688,
+            419.953125,
+            143.695313
           ],
           "key": [
             "node",
             null,
-            "B"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             8.0,
-            619.328,
+            614.486938,
             62.0
           ],
           "bbox_reference": [
@@ -60717,9 +60717,9 @@
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             112.0,
-            619.328,
+            614.486938,
             166.0
           ],
           "bbox_reference": [
@@ -60736,21 +60736,21 @@
         },
         {
           "bbox_etassia": [
-            308.656,
-            30.312,
-            422.032,
-            143.688
+            182.375813,
+            60.0,
+            256.015375,
+            114.0
           ],
           "bbox_reference": [
-            306.5625,
-            30.304688,
-            419.953125,
-            143.695313
+            182.40625,
+            60.0,
+            256.0625,
+            114.0
           ],
           "key": [
             "node",
             null,
-            "C"
+            "B"
           ]
         },
         {
@@ -60774,21 +60774,21 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.008577,
-      "worst_e_c": 0.007063,
+      "worst_e_a": 0.0003,
+      "worst_e_c": 0.000885,
       "worst_e_h": 0.000129,
-      "worst_e_w": 0.008577,
+      "worst_e_w": 0.0003,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "B"
+          "D"
         ],
         "e_c": [
           "node",
           null,
-          "D"
+          "C"
         ],
         "e_h": [
           "node",
@@ -60798,7 +60798,7 @@
         "e_w": [
           "node",
           null,
-          "B"
+          "D"
         ]
       }
     },
@@ -60810,10 +60810,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.007063,
-        "worst_e_w": 0.008577,
+        "worst_e_c": 0.000885,
+        "worst_e_w": 0.0003,
         "worst_e_h": 0.000129,
-        "worst_e_a": 0.008577,
+        "worst_e_a": 0.0003,
         "worst_analog": null
       }
     }
@@ -60829,28 +60829,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            184.368,
-            60.0,
-            258.656,
-            114.0
+            306.015375,
+            30.312,
+            419.391375,
+            143.688
           ],
           "bbox_reference": [
-            182.40625,
-            60.0,
-            256.0625,
-            114.0
+            306.5625,
+            30.304688,
+            419.953125,
+            143.695313
           ],
           "key": [
             "node",
             null,
-            "B"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             8.0,
-            619.328,
+            614.486938,
             62.0
           ],
           "bbox_reference": [
@@ -60867,9 +60867,9 @@
         },
         {
           "bbox_etassia": [
-            501.824,
+            497.631375,
             112.0,
-            619.328,
+            614.486938,
             166.0
           ],
           "bbox_reference": [
@@ -60886,21 +60886,21 @@
         },
         {
           "bbox_etassia": [
-            308.656,
-            30.312,
-            422.032,
-            143.688
+            182.375813,
+            60.0,
+            256.015375,
+            114.0
           ],
           "bbox_reference": [
-            306.5625,
-            30.304688,
-            419.953125,
-            143.695313
+            182.40625,
+            60.0,
+            256.0625,
+            114.0
           ],
           "key": [
             "node",
             null,
-            "C"
+            "B"
           ]
         },
         {
@@ -60924,21 +60924,21 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.008577,
-      "worst_e_c": 0.007063,
+      "worst_e_a": 0.0003,
+      "worst_e_c": 0.000885,
       "worst_e_h": 0.000129,
-      "worst_e_w": 0.008577,
+      "worst_e_w": 0.0003,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "B"
+          "D"
         ],
         "e_c": [
           "node",
           null,
-          "D"
+          "C"
         ],
         "e_h": [
           "node",
@@ -60948,7 +60948,7 @@
         "e_w": [
           "node",
           null,
-          "B"
+          "D"
         ]
       }
     },
@@ -60960,10 +60960,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.007063,
-        "worst_e_w": 0.008577,
+        "worst_e_c": 0.000885,
+        "worst_e_w": 0.0003,
         "worst_e_h": 0.000129,
-        "worst_e_a": 0.008577,
+        "worst_e_a": 0.0003,
         "worst_analog": null
       }
     }
@@ -64441,9 +64441,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            9.721,
+            11.37725,
             112.0,
-            119.063,
+            117.40675,
             151.0
           ],
           "bbox_reference": [
@@ -64479,10 +64479,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.03092,
+      "worst_e_a": 0.000311,
       "worst_e_c": 0.000035,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.03092,
+      "worst_e_w": 0.000311,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -64516,9 +64516,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 0.000035,
-        "worst_e_w": 0.03092,
+        "worst_e_w": 0.000311,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.03092,
+        "worst_e_a": 0.000311,
         "worst_analog": null
       }
     }
@@ -67343,28 +67343,28 @@
       "top5": [
         {
           "bbox_etassia": [
-            167.248,
-            459.216,
-            275.52,
-            513.216
+            148.401,
+            240.0,
+            293.617,
+            385.216
           ],
           "bbox_reference": [
-            167.265625,
-            459.28125,
-            274.796875,
-            513.28125
+            148.890625,
+            240.0,
+            294.171875,
+            385.28125
           ],
           "key": [
             "node",
             null,
-            "E"
+            "C"
           ]
         },
         {
           "bbox_etassia": [
-            325.52,
+            324.77,
             459.216,
-            430.512,
+            429.762,
             513.216
           ],
           "bbox_reference": [
@@ -67381,28 +67381,9 @@
         },
         {
           "bbox_etassia": [
-            156.352,
-            8.0,
-            286.416,
-            62.0
-          ],
-          "bbox_reference": [
-            155.992188,
-            8.0,
-            286.070313,
-            62.0
-          ],
-          "key": [
-            "node",
-            null,
-            "A"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            162.792,
+            162.417,
             136.0,
-            279.976,
+            279.601,
             190.0
           ],
           "bbox_reference": [
@@ -67419,40 +67400,59 @@
         },
         {
           "bbox_etassia": [
-            148.776,
-            240.0,
-            293.992,
-            385.216
+            8.0,
+            459.216,
+            117.248,
+            513.216
           ],
           "bbox_reference": [
-            148.890625,
-            240.0,
-            294.171875,
-            385.28125
+            8.0,
+            459.28125,
+            117.265625,
+            513.28125
           ],
           "key": [
             "node",
             null,
-            "C"
+            "D"
+          ]
+        },
+        {
+          "bbox_etassia": [
+            155.977,
+            8.0,
+            286.041,
+            62.0
+          ],
+          "bbox_reference": [
+            155.992188,
+            8.0,
+            286.070313,
+            62.0
+          ],
+          "key": [
+            "node",
+            null,
+            "A"
           ]
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.006889,
-      "worst_e_c": 0.001085,
+      "worst_e_a": 0.000225,
+      "worst_e_c": 0.000795,
       "worst_e_h": 0.000449,
-      "worst_e_w": 0.006889,
+      "worst_e_w": 0.000449,
       "worst_keys": {
         "analog": null,
         "e_a": [
           "node",
           null,
-          "E"
+          "F"
         ],
         "e_c": [
           "node",
           null,
-          "F"
+          "C"
         ],
         "e_h": [
           "node",
@@ -67462,7 +67462,7 @@
         "e_w": [
           "node",
           null,
-          "E"
+          "C"
         ]
       }
     },
@@ -67474,10 +67474,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001085,
-        "worst_e_w": 0.006889,
+        "worst_e_c": 0.000795,
+        "worst_e_w": 0.000449,
         "worst_e_h": 0.000449,
-        "worst_e_a": 0.006889,
+        "worst_e_a": 0.000225,
         "worst_analog": null
       }
     }
@@ -76563,9 +76563,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            71.2224,
+            69.626306,
             404.0,
-            71.2224,
+            69.626306,
             404.0
           ],
           "bbox_reference": [
@@ -76582,9 +76582,9 @@
         },
         {
           "bbox_etassia": [
-            67.8864,
+            66.290306,
             10.0,
-            67.8864,
+            66.290306,
             10.0
           ],
           "bbox_reference": [
@@ -76601,9 +76601,9 @@
         },
         {
           "bbox_etassia": [
-            67.8864,
+            66.290306,
             10.0,
-            67.8864,
+            66.290306,
             10.0
           ],
           "bbox_reference": [
@@ -76620,9 +76620,9 @@
         },
         {
           "bbox_etassia": [
-            71.312195,
+            69.716102,
             62.495991,
-            71.312195,
+            69.716102,
             62.495991
           ],
           "bbox_reference": [
@@ -76639,9 +76639,9 @@
         },
         {
           "bbox_etassia": [
-            71.312195,
+            69.716102,
             112.495991,
-            71.312195,
+            69.716102,
             112.495991
           ],
           "bbox_reference": [
@@ -76735,9 +76735,9 @@
         },
         {
           "bbox_etassia": [
-            124.838,
+            125.169055,
             64.0,
-            124.838,
+            125.169055,
             64.0
           ],
           "bbox_reference": [
@@ -77691,9 +77691,9 @@
         },
         {
           "bbox_etassia": [
-            504.4002,
+            504.876811,
             25.0,
-            504.4002,
+            504.876811,
             25.0
           ],
           "bbox_reference": [
@@ -82146,9 +82146,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            71.2224,
+            69.626306,
             154.0,
-            71.2224,
+            69.626306,
             154.0
           ],
           "bbox_reference": [
@@ -82165,9 +82165,9 @@
         },
         {
           "bbox_etassia": [
-            67.8864,
+            66.290306,
             540.0,
-            67.8864,
+            66.290306,
             540.0
           ],
           "bbox_reference": [
@@ -82184,9 +82184,9 @@
         },
         {
           "bbox_etassia": [
-            67.8864,
+            66.290306,
             540.0,
-            67.8864,
+            66.290306,
             540.0
           ],
           "bbox_reference": [
@@ -82203,9 +82203,9 @@
         },
         {
           "bbox_etassia": [
-            71.312195,
+            69.716102,
             512.495991,
-            71.312195,
+            69.716102,
             512.495991
           ],
           "bbox_reference": [
@@ -82222,9 +82222,9 @@
         },
         {
           "bbox_etassia": [
-            71.312195,
+            69.716102,
             462.495991,
-            71.312195,
+            69.716102,
             462.495991
           ],
           "bbox_reference": [
@@ -86982,6 +86982,25 @@
       "top5": [
         {
           "bbox_etassia": [
+            76.995142,
+            72.543735,
+            76.995142,
+            72.543735
+          ],
+          "bbox_reference": [
+            -0.408545,
+            31.708259,
+            -0.408545,
+            31.708259
+          ],
+          "key": [
+            "commit_label",
+            null,
+            "1111"
+          ]
+        },
+        {
+          "bbox_etassia": [
             72.068,
             24.0,
             72.068,
@@ -87016,25 +87035,6 @@
             "commit",
             null,
             "commit-1"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            75.590502,
-            73.871781,
-            75.590502,
-            73.871781
-          ],
-          "bbox_reference": [
-            -0.408545,
-            31.708259,
-            -0.408545,
-            31.708259
-          ],
-          "key": [
-            "commit_label",
-            null,
-            "1111"
           ]
         },
         {
@@ -87078,7 +87078,7 @@
       ],
       "worst_analog": 0.0,
       "worst_e_a": 0.0,
-      "worst_e_c": 0.003447,
+      "worst_e_c": 0.016871,
       "worst_e_h": 0.0,
       "worst_e_w": 0.0,
       "worst_keys": {
@@ -87092,9 +87092,9 @@
           "commit-1"
         ],
         "e_c": [
-          "tag_label",
+          "commit_label",
           null,
-          "test tag"
+          "1111"
         ],
         "e_h": [
           "commit",
@@ -87116,7 +87116,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.003447,
+        "worst_e_c": 0.016871,
         "worst_e_w": 0.0,
         "worst_e_h": 0.0,
         "worst_e_a": 0.0,
@@ -87250,6 +87250,25 @@
       "top5": [
         {
           "bbox_etassia": [
+            76.995142,
+            72.543735,
+            76.995142,
+            72.543735
+          ],
+          "bbox_reference": [
+            -0.408545,
+            31.708259,
+            -0.408545,
+            31.708259
+          ],
+          "key": [
+            "commit_label",
+            null,
+            "1111"
+          ]
+        },
+        {
+          "bbox_etassia": [
             72.068,
             24.0,
             72.068,
@@ -87284,25 +87303,6 @@
             "commit",
             null,
             "commit-1"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            75.590502,
-            73.871781,
-            75.590502,
-            73.871781
-          ],
-          "bbox_reference": [
-            -0.408545,
-            31.708259,
-            -0.408545,
-            31.708259
-          ],
-          "key": [
-            "commit_label",
-            null,
-            "1111"
           ]
         },
         {
@@ -87346,7 +87346,7 @@
       ],
       "worst_analog": 0.0,
       "worst_e_a": 0.0,
-      "worst_e_c": 0.003447,
+      "worst_e_c": 0.016871,
       "worst_e_h": 0.0,
       "worst_e_w": 0.0,
       "worst_keys": {
@@ -87360,9 +87360,9 @@
           "commit-1"
         ],
         "e_c": [
-          "tag_label",
+          "commit_label",
           null,
-          "test tag"
+          "1111"
         ],
         "e_h": [
           "commit",
@@ -87384,7 +87384,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.003447,
+        "worst_e_c": 0.016871,
         "worst_e_w": 0.0,
         "worst_e_h": 0.0,
         "worst_e_a": 0.0,
@@ -87534,6 +87534,25 @@
       "top5": [
         {
           "bbox_etassia": [
+            76.995142,
+            72.543735,
+            76.995142,
+            72.543735
+          ],
+          "bbox_reference": [
+            -0.408545,
+            31.708259,
+            -0.408545,
+            31.708259
+          ],
+          "key": [
+            "commit_label",
+            null,
+            "1111"
+          ]
+        },
+        {
+          "bbox_etassia": [
             76.172,
             30.0,
             96.172,
@@ -87549,25 +87568,6 @@
             "commit",
             null,
             "commit-1"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            75.590502,
-            73.871781,
-            75.590502,
-            73.871781
-          ],
-          "bbox_reference": [
-            -0.408545,
-            31.708259,
-            -0.408545,
-            31.708259
-          ],
-          "key": [
-            "commit_label",
-            null,
-            "1111"
           ]
         },
         {
@@ -87611,7 +87611,7 @@
       ],
       "worst_analog": 0.0,
       "worst_e_a": 0.0,
-      "worst_e_c": 0.001627,
+      "worst_e_c": 0.017257,
       "worst_e_h": 0.0,
       "worst_e_w": 0.0,
       "worst_keys": {
@@ -87625,9 +87625,9 @@
           "commit-1"
         ],
         "e_c": [
-          "commit",
+          "commit_label",
           null,
-          "commit-1"
+          "1111"
         ],
         "e_h": [
           "commit",
@@ -87649,7 +87649,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.001627,
+        "worst_e_c": 0.017257,
         "worst_e_w": 0.0,
         "worst_e_h": 0.0,
         "worst_e_a": 0.0,
@@ -87666,6 +87666,25 @@
       "matched": 5,
       "reference_elements": 5,
       "top5": [
+        {
+          "bbox_etassia": [
+            76.995142,
+            72.543735,
+            76.995142,
+            72.543735
+          ],
+          "bbox_reference": [
+            -0.408545,
+            31.708259,
+            -0.408545,
+            31.708259
+          ],
+          "key": [
+            "commit_label",
+            null,
+            "1111"
+          ]
+        },
         {
           "bbox_etassia": [
             72.068,
@@ -87706,25 +87725,6 @@
         },
         {
           "bbox_etassia": [
-            75.590502,
-            73.871781,
-            75.590502,
-            73.871781
-          ],
-          "bbox_reference": [
-            -0.408545,
-            31.708259,
-            -0.408545,
-            31.708259
-          ],
-          "key": [
-            "commit_label",
-            null,
-            "1111"
-          ]
-        },
-        {
-          "bbox_etassia": [
             0.0,
             29.5,
             0.0,
@@ -87764,7 +87764,7 @@
       ],
       "worst_analog": 0.0,
       "worst_e_a": 0.0,
-      "worst_e_c": 0.003447,
+      "worst_e_c": 0.016871,
       "worst_e_h": 0.0,
       "worst_e_w": 0.0,
       "worst_keys": {
@@ -87778,9 +87778,9 @@
           "commit-1"
         ],
         "e_c": [
-          "tag_label",
+          "commit_label",
           null,
-          "test tag"
+          "1111"
         ],
         "e_h": [
           "commit",
@@ -87802,7 +87802,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.003447,
+        "worst_e_c": 0.016871,
         "worst_e_w": 0.0,
         "worst_e_h": 0.0,
         "worst_e_a": 0.0,
@@ -88048,6 +88048,25 @@
       "top5": [
         {
           "bbox_etassia": [
+            76.995142,
+            72.543735,
+            76.995142,
+            72.543735
+          ],
+          "bbox_reference": [
+            -0.408545,
+            31.708259,
+            -0.408545,
+            31.708259
+          ],
+          "key": [
+            "commit_label",
+            null,
+            "1111"
+          ]
+        },
+        {
+          "bbox_etassia": [
             72.068,
             24.0,
             72.068,
@@ -88082,25 +88101,6 @@
             "commit",
             null,
             "commit-1"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            75.590502,
-            73.871781,
-            75.590502,
-            73.871781
-          ],
-          "bbox_reference": [
-            -0.408545,
-            31.708259,
-            -0.408545,
-            31.708259
-          ],
-          "key": [
-            "commit_label",
-            null,
-            "1111"
           ]
         },
         {
@@ -88144,7 +88144,7 @@
       ],
       "worst_analog": 0.0,
       "worst_e_a": 0.0,
-      "worst_e_c": 0.003447,
+      "worst_e_c": 0.016871,
       "worst_e_h": 0.0,
       "worst_e_w": 0.0,
       "worst_keys": {
@@ -88158,9 +88158,9 @@
           "commit-1"
         ],
         "e_c": [
-          "tag_label",
+          "commit_label",
           null,
-          "test tag"
+          "1111"
         ],
         "e_h": [
           "commit",
@@ -88182,7 +88182,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.003447,
+        "worst_e_c": 0.016871,
         "worst_e_w": 0.0,
         "worst_e_h": 0.0,
         "worst_e_a": 0.0,
@@ -88199,6 +88199,25 @@
       "matched": 5,
       "reference_elements": 5,
       "top5": [
+        {
+          "bbox_etassia": [
+            76.995142,
+            72.543735,
+            76.995142,
+            72.543735
+          ],
+          "bbox_reference": [
+            -0.408545,
+            31.708259,
+            -0.408545,
+            31.708259
+          ],
+          "key": [
+            "commit_label",
+            null,
+            "1111"
+          ]
+        },
         {
           "bbox_etassia": [
             72.068,
@@ -88235,25 +88254,6 @@
             "commit",
             null,
             "commit-1"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            75.590502,
-            73.871781,
-            75.590502,
-            73.871781
-          ],
-          "bbox_reference": [
-            -0.408545,
-            31.708259,
-            -0.408545,
-            31.708259
-          ],
-          "key": [
-            "commit_label",
-            null,
-            "1111"
           ]
         },
         {
@@ -88297,7 +88297,7 @@
       ],
       "worst_analog": 0.0,
       "worst_e_a": 0.0,
-      "worst_e_c": 0.003447,
+      "worst_e_c": 0.016871,
       "worst_e_h": 0.0,
       "worst_e_w": 0.0,
       "worst_keys": {
@@ -88311,9 +88311,9 @@
           "commit-1"
         ],
         "e_c": [
-          "tag_label",
+          "commit_label",
           null,
-          "test tag"
+          "1111"
         ],
         "e_h": [
           "commit",
@@ -88335,7 +88335,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.003447,
+        "worst_e_c": 0.016871,
         "worst_e_w": 0.0,
         "worst_e_h": 0.0,
         "worst_e_a": 0.0,
@@ -88352,6 +88352,25 @@
       "matched": 5,
       "reference_elements": 5,
       "top5": [
+        {
+          "bbox_etassia": [
+            76.995142,
+            72.543735,
+            76.995142,
+            72.543735
+          ],
+          "bbox_reference": [
+            -0.408545,
+            31.708259,
+            -0.408545,
+            31.708259
+          ],
+          "key": [
+            "commit_label",
+            null,
+            "1111"
+          ]
+        },
         {
           "bbox_etassia": [
             72.068,
@@ -88388,25 +88407,6 @@
             "commit",
             null,
             "commit-1"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            75.590502,
-            73.871781,
-            75.590502,
-            73.871781
-          ],
-          "bbox_reference": [
-            -0.408545,
-            31.708259,
-            -0.408545,
-            31.708259
-          ],
-          "key": [
-            "commit_label",
-            null,
-            "1111"
           ]
         },
         {
@@ -88450,7 +88450,7 @@
       ],
       "worst_analog": 0.0,
       "worst_e_a": 0.0,
-      "worst_e_c": 0.003447,
+      "worst_e_c": 0.016871,
       "worst_e_h": 0.0,
       "worst_e_w": 0.0,
       "worst_keys": {
@@ -88464,9 +88464,9 @@
           "commit-1"
         ],
         "e_c": [
-          "tag_label",
+          "commit_label",
           null,
-          "test tag"
+          "1111"
         ],
         "e_h": [
           "commit",
@@ -88488,7 +88488,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.003447,
+        "worst_e_c": 0.016871,
         "worst_e_w": 0.0,
         "worst_e_h": 0.0,
         "worst_e_a": 0.0,
@@ -91683,21 +91683,21 @@
         },
         {
           "bbox_etassia": [
-            172.3912,
-            25.0,
-            172.3912,
-            25.0
+            71.45556,
+            77.176147,
+            71.45556,
+            77.176147
           ],
           "bbox_reference": [
-            95.625,
-            -18.0,
-            95.625,
-            -18.0
+            -5.703883,
+            36.714847,
+            -5.703883,
+            36.714847
           ],
           "key": [
-            "tag_label",
+            "commit_label",
             null,
-            "MyTag"
+            "ZERO"
           ]
         }
       ],
@@ -99088,7 +99088,7 @@
           "bbox_etassia": [
             10.0,
             97.262787,
-            131.488,
+            130.738,
             131.262787
           ],
           "bbox_reference": [
@@ -99105,9 +99105,9 @@
         },
         {
           "bbox_etassia": [
-            25.352464,
+            25.422793,
             10.0,
-            132.424464,
+            131.604168,
             44.0
           ],
           "bbox_reference": [
@@ -99124,10 +99124,10 @@
         },
         {
           "bbox_etassia": [
-            44.016464,
-            184.525575,
-            113.760464,
-            218.525575
+            43.64148,
+            184.525573,
+            113.38548,
+            218.525573
           ],
           "bbox_reference": [
             35.910824,
@@ -99143,10 +99143,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.062208,
-      "worst_e_c": 0.049936,
+      "worst_e_a": 0.067998,
+      "worst_e_c": 0.048409,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.062208,
+      "worst_e_w": 0.067998,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -99179,10 +99179,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.049936,
-        "worst_e_w": 0.062208,
+        "worst_e_c": 0.048409,
+        "worst_e_w": 0.067998,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.062208,
+        "worst_e_a": 0.067998,
         "worst_analog": null
       }
     }
@@ -124944,9 +124944,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            394.102375,
+            394.488605,
             165.0,
-            778.866375,
+            778.480145,
             209.0
           ],
           "bbox_reference": [
@@ -125039,10 +125039,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 5.190759,
+      "worst_e_a": 5.17833,
       "worst_e_c": 1.036812,
       "worst_e_h": 0.568627,
-      "worst_e_w": 1.670523,
+      "worst_e_w": 1.665162,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -125076,9 +125076,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 1.036812,
-        "worst_e_w": 1.670523,
+        "worst_e_w": 1.665162,
         "worst_e_h": 0.568627,
-        "worst_e_a": 5.190759,
+        "worst_e_a": 5.17833,
         "worst_analog": null
       }
     }
@@ -125094,9 +125094,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            409.670375,
+            410.056605,
             165.0,
-            763.298375,
+            762.912145,
             209.0
           ],
           "bbox_reference": [
@@ -125189,10 +125189,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 4.689788,
+      "worst_e_a": 4.677359,
       "worst_e_c": 1.036812,
       "worst_e_h": 0.568627,
-      "worst_e_w": 1.454418,
+      "worst_e_w": 1.449057,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -125226,9 +125226,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 1.036812,
-        "worst_e_w": 1.454418,
+        "worst_e_w": 1.449057,
         "worst_e_h": 0.568627,
-        "worst_e_a": 4.689788,
+        "worst_e_a": 4.677359,
         "worst_analog": null
       }
     }
@@ -125544,9 +125544,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -125565,7 +125565,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -125582,9 +125582,9 @@
         },
         {
           "bbox_etassia": [
-            372.898438,
+            373.28125,
             369.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -125601,9 +125601,9 @@
         },
         {
           "bbox_etassia": [
-            122.898438,
+            123.28125,
             369.5,
-            184.789063,
+            185.171875,
             409.5
           ],
           "bbox_reference": [
@@ -125622,7 +125622,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -125640,7 +125640,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 6.013753,
-      "worst_e_c": 0.241222,
+      "worst_e_c": 0.24156,
       "worst_e_h": 0.664286,
       "worst_e_w": 1.354617,
       "worst_keys": {
@@ -125675,7 +125675,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.241222,
+        "worst_e_c": 0.24156,
         "worst_e_w": 1.354617,
         "worst_e_h": 0.664286,
         "worst_e_a": 6.013753,
@@ -125694,9 +125694,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -125715,7 +125715,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -125732,9 +125732,9 @@
         },
         {
           "bbox_etassia": [
-            372.898438,
+            373.28125,
             369.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -125751,9 +125751,9 @@
         },
         {
           "bbox_etassia": [
-            122.898438,
+            123.28125,
             369.5,
-            184.789063,
+            185.171875,
             409.5
           ],
           "bbox_reference": [
@@ -125772,7 +125772,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -125790,7 +125790,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 6.013753,
-      "worst_e_c": 0.241222,
+      "worst_e_c": 0.24156,
       "worst_e_h": 0.664286,
       "worst_e_w": 1.354617,
       "worst_keys": {
@@ -125825,7 +125825,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.241222,
+        "worst_e_c": 0.24156,
         "worst_e_w": 1.354617,
         "worst_e_h": 0.664286,
         "worst_e_a": 6.013753,
@@ -126518,7 +126518,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            299.515625,
+            298.265625,
             393.0
           ],
           "bbox_reference": [
@@ -126535,9 +126535,9 @@
         },
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            246.617188,
+            244.984375,
             355.5
           ],
           "bbox_reference": [
@@ -126556,7 +126556,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -126573,9 +126573,9 @@
         },
         {
           "bbox_etassia": [
-            167.757813,
+            167.132813,
             87.5,
-            181.757813,
+            181.132813,
             101.5
           ],
           "bbox_reference": [
@@ -126592,10 +126592,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.504707,
-      "worst_e_c": 0.208594,
+      "worst_e_a": 0.507188,
+      "worst_e_c": 0.20962,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.504707,
+      "worst_e_w": 0.507188,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -126628,10 +126628,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.208594,
-        "worst_e_w": 0.504707,
+        "worst_e_c": 0.20962,
+        "worst_e_w": 0.507188,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.504707,
+        "worst_e_a": 0.507188,
         "worst_analog": null
       }
     }
@@ -126649,7 +126649,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            299.515625,
+            298.265625,
             393.0
           ],
           "bbox_reference": [
@@ -126666,9 +126666,9 @@
         },
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            246.617188,
+            244.984375,
             355.5
           ],
           "bbox_reference": [
@@ -126687,7 +126687,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -126704,9 +126704,9 @@
         },
         {
           "bbox_etassia": [
-            167.757813,
+            167.132813,
             87.5,
-            181.757813,
+            181.132813,
             101.5
           ],
           "bbox_reference": [
@@ -126723,10 +126723,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.504707,
-      "worst_e_c": 0.208594,
+      "worst_e_a": 0.507188,
+      "worst_e_c": 0.20962,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.504707,
+      "worst_e_w": 0.507188,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -126759,10 +126759,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.208594,
-        "worst_e_w": 0.504707,
+        "worst_e_c": 0.20962,
+        "worst_e_w": 0.507188,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.504707,
+        "worst_e_a": 0.507188,
         "worst_analog": null
       }
     }
@@ -126780,7 +126780,7 @@
           "bbox_etassia": [
             300.0,
             250.0,
-            942.0,
+            941.0,
             542.0
           ],
           "bbox_reference": [
@@ -126835,9 +126835,9 @@
         },
         {
           "bbox_etassia": [
-            972.0,
+            971.0,
             50.0,
-            1033.890625,
+            1032.890625,
             90.0
           ],
           "bbox_reference": [
@@ -126856,7 +126856,7 @@
           "bbox_etassia": [
             820.0,
             304.0,
-            922.296875,
+            921.546875,
             344.0
           ],
           "bbox_reference": [
@@ -126873,10 +126873,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 2.658571,
+      "worst_e_a": 2.652872,
       "worst_e_c": 0.919525,
       "worst_e_h": 0.405416,
-      "worst_e_w": 1.175326,
+      "worst_e_w": 1.171938,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -126910,9 +126910,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 0.919525,
-        "worst_e_w": 1.175326,
+        "worst_e_w": 1.171938,
         "worst_e_h": 0.405416,
-        "worst_e_a": 2.658571,
+        "worst_e_a": 2.652872,
         "worst_analog": null
       }
     }
@@ -126930,7 +126930,7 @@
           "bbox_etassia": [
             300.0,
             250.0,
-            942.0,
+            941.0,
             542.0
           ],
           "bbox_reference": [
@@ -126985,9 +126985,9 @@
         },
         {
           "bbox_etassia": [
-            972.0,
+            971.0,
             50.0,
-            1033.890625,
+            1032.890625,
             90.0
           ],
           "bbox_reference": [
@@ -127006,7 +127006,7 @@
           "bbox_etassia": [
             820.0,
             304.0,
-            922.296875,
+            921.546875,
             344.0
           ],
           "bbox_reference": [
@@ -127023,10 +127023,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 2.658571,
+      "worst_e_a": 2.652872,
       "worst_e_c": 0.919525,
       "worst_e_h": 0.405416,
-      "worst_e_w": 1.175326,
+      "worst_e_w": 1.171938,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -127060,9 +127060,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 0.919525,
-        "worst_e_w": 1.175326,
+        "worst_e_w": 1.171938,
         "worst_e_h": 0.405416,
-        "worst_e_a": 2.658571,
+        "worst_e_a": 2.652872,
         "worst_analog": null
       }
     }
@@ -129151,9 +129151,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -129172,7 +129172,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -129189,9 +129189,9 @@
         },
         {
           "bbox_etassia": [
-            372.898438,
+            373.28125,
             369.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -129208,9 +129208,9 @@
         },
         {
           "bbox_etassia": [
-            122.898438,
+            123.28125,
             369.5,
-            184.789063,
+            185.171875,
             409.5
           ],
           "bbox_reference": [
@@ -129229,7 +129229,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -129247,7 +129247,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 6.013753,
-      "worst_e_c": 0.241222,
+      "worst_e_c": 0.24156,
       "worst_e_h": 0.664286,
       "worst_e_w": 1.354617,
       "worst_keys": {
@@ -129282,7 +129282,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.241222,
+        "worst_e_c": 0.24156,
         "worst_e_w": 1.354617,
         "worst_e_h": 0.664286,
         "worst_e_a": 6.013753,
@@ -129768,9 +129768,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -129789,7 +129789,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -129806,9 +129806,9 @@
         },
         {
           "bbox_etassia": [
-            372.898438,
+            373.28125,
             369.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -129825,9 +129825,9 @@
         },
         {
           "bbox_etassia": [
-            122.898438,
+            123.28125,
             369.5,
-            184.789063,
+            185.171875,
             409.5
           ],
           "bbox_reference": [
@@ -129846,7 +129846,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -129864,7 +129864,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 6.013753,
-      "worst_e_c": 0.241222,
+      "worst_e_c": 0.24156,
       "worst_e_h": 0.664286,
       "worst_e_w": 1.354617,
       "worst_keys": {
@@ -129899,7 +129899,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.241222,
+        "worst_e_c": 0.24156,
         "worst_e_w": 1.354617,
         "worst_e_h": 0.664286,
         "worst_e_a": 6.013753,
@@ -131659,7 +131659,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            299.515625,
+            298.265625,
             393.0
           ],
           "bbox_reference": [
@@ -131676,9 +131676,9 @@
         },
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            246.617188,
+            244.984375,
             355.5
           ],
           "bbox_reference": [
@@ -131697,7 +131697,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -131714,9 +131714,9 @@
         },
         {
           "bbox_etassia": [
-            167.757813,
+            167.132813,
             87.5,
-            181.757813,
+            181.132813,
             101.5
           ],
           "bbox_reference": [
@@ -131733,10 +131733,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.504707,
-      "worst_e_c": 0.208594,
+      "worst_e_a": 0.507188,
+      "worst_e_c": 0.20962,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.504707,
+      "worst_e_w": 0.507188,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -131769,10 +131769,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.208594,
-        "worst_e_w": 0.504707,
+        "worst_e_c": 0.20962,
+        "worst_e_w": 0.507188,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.504707,
+        "worst_e_a": 0.507188,
         "worst_analog": null
       }
     }
@@ -132107,7 +132107,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            299.515625,
+            298.265625,
             393.0
           ],
           "bbox_reference": [
@@ -132124,9 +132124,9 @@
         },
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            246.617188,
+            244.984375,
             355.5
           ],
           "bbox_reference": [
@@ -132145,7 +132145,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -132162,9 +132162,9 @@
         },
         {
           "bbox_etassia": [
-            167.757813,
+            167.132813,
             87.5,
-            181.757813,
+            181.132813,
             101.5
           ],
           "bbox_reference": [
@@ -132181,10 +132181,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.504707,
-      "worst_e_c": 0.208594,
+      "worst_e_a": 0.507188,
+      "worst_e_c": 0.20962,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.504707,
+      "worst_e_w": 0.507188,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -132217,10 +132217,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.208594,
-        "worst_e_w": 0.504707,
+        "worst_e_c": 0.20962,
+        "worst_e_w": 0.507188,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.504707,
+        "worst_e_a": 0.507188,
         "worst_analog": null
       }
     }
@@ -132891,7 +132891,7 @@
           "bbox_etassia": [
             300.0,
             250.0,
-            942.0,
+            941.0,
             542.0
           ],
           "bbox_reference": [
@@ -132946,9 +132946,9 @@
         },
         {
           "bbox_etassia": [
-            972.0,
+            971.0,
             50.0,
-            1033.890625,
+            1032.890625,
             90.0
           ],
           "bbox_reference": [
@@ -132967,7 +132967,7 @@
           "bbox_etassia": [
             820.0,
             304.0,
-            922.296875,
+            921.546875,
             344.0
           ],
           "bbox_reference": [
@@ -132984,10 +132984,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 2.658571,
+      "worst_e_a": 2.652872,
       "worst_e_c": 0.919525,
       "worst_e_h": 0.405416,
-      "worst_e_w": 1.175326,
+      "worst_e_w": 1.171938,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -133021,9 +133021,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 0.919525,
-        "worst_e_w": 1.175326,
+        "worst_e_w": 1.171938,
         "worst_e_h": 0.405416,
-        "worst_e_a": 2.658571,
+        "worst_e_a": 2.652872,
         "worst_analog": null
       }
     }
@@ -133227,9 +133227,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -133248,7 +133248,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -133265,9 +133265,9 @@
         },
         {
           "bbox_etassia": [
-            372.898438,
+            373.28125,
             369.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -133284,9 +133284,9 @@
         },
         {
           "bbox_etassia": [
-            122.898438,
+            123.28125,
             369.5,
-            184.789063,
+            185.171875,
             409.5
           ],
           "bbox_reference": [
@@ -133305,7 +133305,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -133323,7 +133323,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 6.013753,
-      "worst_e_c": 0.241222,
+      "worst_e_c": 0.24156,
       "worst_e_h": 0.664286,
       "worst_e_w": 1.354617,
       "worst_keys": {
@@ -133358,7 +133358,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.241222,
+        "worst_e_c": 0.24156,
         "worst_e_w": 1.354617,
         "worst_e_h": 0.664286,
         "worst_e_a": 6.013753,
@@ -133379,7 +133379,7 @@
           "bbox_etassia": [
             300.0,
             250.0,
-            942.0,
+            941.0,
             542.0
           ],
           "bbox_reference": [
@@ -133434,9 +133434,9 @@
         },
         {
           "bbox_etassia": [
-            972.0,
+            971.0,
             50.0,
-            1033.890625,
+            1032.890625,
             90.0
           ],
           "bbox_reference": [
@@ -133455,7 +133455,7 @@
           "bbox_etassia": [
             820.0,
             304.0,
-            922.296875,
+            921.546875,
             344.0
           ],
           "bbox_reference": [
@@ -133472,10 +133472,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 2.658571,
+      "worst_e_a": 2.652872,
       "worst_e_c": 0.919525,
       "worst_e_h": 0.405416,
-      "worst_e_w": 1.175326,
+      "worst_e_w": 1.171938,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -133509,9 +133509,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 0.919525,
-        "worst_e_w": 1.175326,
+        "worst_e_w": 1.171938,
         "worst_e_h": 0.405416,
-        "worst_e_a": 2.658571,
+        "worst_e_a": 2.652872,
         "worst_analog": null
       }
     }
@@ -134353,7 +134353,7 @@
           "bbox_etassia": [
             300.0,
             250.0,
-            942.0,
+            941.0,
             542.0
           ],
           "bbox_reference": [
@@ -134408,9 +134408,9 @@
         },
         {
           "bbox_etassia": [
-            972.0,
+            971.0,
             50.0,
-            1033.890625,
+            1032.890625,
             90.0
           ],
           "bbox_reference": [
@@ -134429,7 +134429,7 @@
           "bbox_etassia": [
             820.0,
             304.0,
-            922.296875,
+            921.546875,
             344.0
           ],
           "bbox_reference": [
@@ -134446,10 +134446,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 2.658571,
+      "worst_e_a": 2.652872,
       "worst_e_c": 0.919525,
       "worst_e_h": 0.405416,
-      "worst_e_w": 1.175326,
+      "worst_e_w": 1.171938,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -134483,9 +134483,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 0.919525,
-        "worst_e_w": 1.175326,
+        "worst_e_w": 1.171938,
         "worst_e_h": 0.405416,
-        "worst_e_a": 2.658571,
+        "worst_e_a": 2.652872,
         "worst_analog": null
       }
     }
@@ -134501,9 +134501,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            394.102375,
+            394.488605,
             165.0,
-            778.866375,
+            778.480145,
             209.0
           ],
           "bbox_reference": [
@@ -134596,10 +134596,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 5.190759,
+      "worst_e_a": 5.17833,
       "worst_e_c": 1.036812,
       "worst_e_h": 0.568627,
-      "worst_e_w": 1.670523,
+      "worst_e_w": 1.665162,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -134633,9 +134633,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 1.036812,
-        "worst_e_w": 1.670523,
+        "worst_e_w": 1.665162,
         "worst_e_h": 0.568627,
-        "worst_e_a": 5.190759,
+        "worst_e_a": 5.17833,
         "worst_analog": null
       }
     }
@@ -135306,9 +135306,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -135327,7 +135327,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -135344,9 +135344,9 @@
         },
         {
           "bbox_etassia": [
-            372.898438,
+            373.28125,
             369.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -135363,9 +135363,9 @@
         },
         {
           "bbox_etassia": [
-            122.898438,
+            123.28125,
             369.5,
-            184.789063,
+            185.171875,
             409.5
           ],
           "bbox_reference": [
@@ -135384,7 +135384,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -135402,7 +135402,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 6.013753,
-      "worst_e_c": 0.241222,
+      "worst_e_c": 0.24156,
       "worst_e_h": 0.664286,
       "worst_e_w": 1.354617,
       "worst_keys": {
@@ -135437,7 +135437,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.241222,
+        "worst_e_c": 0.24156,
         "worst_e_w": 1.354617,
         "worst_e_h": 0.664286,
         "worst_e_a": 6.013753,
@@ -136464,9 +136464,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            394.102375,
+            394.488605,
             165.0,
-            778.866375,
+            778.480145,
             209.0
           ],
           "bbox_reference": [
@@ -136559,10 +136559,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 5.190759,
+      "worst_e_a": 5.17833,
       "worst_e_c": 1.036812,
       "worst_e_h": 0.568627,
-      "worst_e_w": 1.670523,
+      "worst_e_w": 1.665162,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -136596,9 +136596,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 1.036812,
-        "worst_e_w": 1.670523,
+        "worst_e_w": 1.665162,
         "worst_e_h": 0.568627,
-        "worst_e_a": 5.190759,
+        "worst_e_a": 5.17833,
         "worst_analog": null
       }
     }
@@ -136616,7 +136616,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            299.515625,
+            298.265625,
             393.0
           ],
           "bbox_reference": [
@@ -136633,9 +136633,9 @@
         },
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            246.617188,
+            244.984375,
             355.5
           ],
           "bbox_reference": [
@@ -136654,7 +136654,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -136671,9 +136671,9 @@
         },
         {
           "bbox_etassia": [
-            167.757813,
+            167.132813,
             87.5,
-            181.757813,
+            181.132813,
             101.5
           ],
           "bbox_reference": [
@@ -136690,10 +136690,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.504707,
-      "worst_e_c": 0.208594,
+      "worst_e_a": 0.507188,
+      "worst_e_c": 0.20962,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.504707,
+      "worst_e_w": 0.507188,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -136726,10 +136726,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.208594,
-        "worst_e_w": 0.504707,
+        "worst_e_c": 0.20962,
+        "worst_e_w": 0.507188,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.504707,
+        "worst_e_a": 0.507188,
         "worst_analog": null
       }
     }
@@ -136895,9 +136895,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            394.102375,
+            394.488605,
             165.0,
-            778.866375,
+            778.480145,
             209.0
           ],
           "bbox_reference": [
@@ -136990,10 +136990,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 5.190759,
+      "worst_e_a": 5.17833,
       "worst_e_c": 1.036812,
       "worst_e_h": 0.568627,
-      "worst_e_w": 1.670523,
+      "worst_e_w": 1.665162,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -137027,9 +137027,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 1.036812,
-        "worst_e_w": 1.670523,
+        "worst_e_w": 1.665162,
         "worst_e_h": 0.568627,
-        "worst_e_a": 5.190759,
+        "worst_e_a": 5.17833,
         "worst_analog": null
       }
     }
@@ -138095,7 +138095,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            299.515625,
+            298.265625,
             393.0
           ],
           "bbox_reference": [
@@ -138112,9 +138112,9 @@
         },
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            246.617188,
+            244.984375,
             355.5
           ],
           "bbox_reference": [
@@ -138133,7 +138133,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -138150,9 +138150,9 @@
         },
         {
           "bbox_etassia": [
-            167.757813,
+            167.132813,
             87.5,
-            181.757813,
+            181.132813,
             101.5
           ],
           "bbox_reference": [
@@ -138169,10 +138169,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.504707,
-      "worst_e_c": 0.208594,
+      "worst_e_a": 0.507188,
+      "worst_e_c": 0.20962,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.504707,
+      "worst_e_w": 0.507188,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -138205,10 +138205,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.208594,
-        "worst_e_w": 0.504707,
+        "worst_e_c": 0.20962,
+        "worst_e_w": 0.507188,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.504707,
+        "worst_e_a": 0.507188,
         "worst_analog": null
       }
     }
@@ -139253,9 +139253,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            394.102375,
+            394.488605,
             165.0,
-            778.866375,
+            778.480145,
             209.0
           ],
           "bbox_reference": [
@@ -139348,10 +139348,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 5.190759,
+      "worst_e_a": 5.17833,
       "worst_e_c": 1.036812,
       "worst_e_h": 0.568627,
-      "worst_e_w": 1.670523,
+      "worst_e_w": 1.665162,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -139385,9 +139385,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 1.036812,
-        "worst_e_w": 1.670523,
+        "worst_e_w": 1.665162,
         "worst_e_h": 0.568627,
-        "worst_e_a": 5.190759,
+        "worst_e_a": 5.17833,
         "worst_analog": null
       }
     }
@@ -139629,7 +139629,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            299.515625,
+            298.265625,
             393.0
           ],
           "bbox_reference": [
@@ -139646,9 +139646,9 @@
         },
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            246.617188,
+            244.984375,
             355.5
           ],
           "bbox_reference": [
@@ -139667,7 +139667,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -139684,9 +139684,9 @@
         },
         {
           "bbox_etassia": [
-            167.757813,
+            167.132813,
             87.5,
-            181.757813,
+            181.132813,
             101.5
           ],
           "bbox_reference": [
@@ -139703,10 +139703,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.504707,
-      "worst_e_c": 0.208594,
+      "worst_e_a": 0.507188,
+      "worst_e_c": 0.20962,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.504707,
+      "worst_e_w": 0.507188,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -139739,10 +139739,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.208594,
-        "worst_e_w": 0.504707,
+        "worst_e_c": 0.20962,
+        "worst_e_w": 0.507188,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.504707,
+        "worst_e_a": 0.507188,
         "worst_analog": null
       }
     }
@@ -140282,9 +140282,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            409.670375,
+            410.056605,
             165.0,
-            763.298375,
+            762.912145,
             209.0
           ],
           "bbox_reference": [
@@ -140377,10 +140377,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 4.689788,
+      "worst_e_a": 4.677359,
       "worst_e_c": 1.036812,
       "worst_e_h": 0.568627,
-      "worst_e_w": 1.454418,
+      "worst_e_w": 1.449057,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -140414,9 +140414,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 1.036812,
-        "worst_e_w": 1.454418,
+        "worst_e_w": 1.449057,
         "worst_e_h": 0.568627,
-        "worst_e_a": 4.689788,
+        "worst_e_a": 4.677359,
         "worst_analog": null
       }
     }
@@ -140434,7 +140434,7 @@
           "bbox_etassia": [
             300.0,
             250.0,
-            942.0,
+            941.0,
             542.0
           ],
           "bbox_reference": [
@@ -140489,9 +140489,9 @@
         },
         {
           "bbox_etassia": [
-            972.0,
+            971.0,
             50.0,
-            1033.890625,
+            1032.890625,
             90.0
           ],
           "bbox_reference": [
@@ -140510,7 +140510,7 @@
           "bbox_etassia": [
             820.0,
             304.0,
-            922.296875,
+            921.546875,
             344.0
           ],
           "bbox_reference": [
@@ -140527,10 +140527,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 2.658571,
+      "worst_e_a": 2.652872,
       "worst_e_c": 0.919525,
       "worst_e_h": 0.405416,
-      "worst_e_w": 1.175326,
+      "worst_e_w": 1.171938,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -140564,9 +140564,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 0.919525,
-        "worst_e_w": 1.175326,
+        "worst_e_w": 1.171938,
         "worst_e_h": 0.405416,
-        "worst_e_a": 2.658571,
+        "worst_e_a": 2.652872,
         "worst_analog": null
       }
     }
@@ -140713,9 +140713,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            409.670375,
+            410.056605,
             165.0,
-            763.298375,
+            762.912145,
             209.0
           ],
           "bbox_reference": [
@@ -140808,10 +140808,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 4.689788,
+      "worst_e_a": 4.677359,
       "worst_e_c": 1.036812,
       "worst_e_h": 0.568627,
-      "worst_e_w": 1.454418,
+      "worst_e_w": 1.449057,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -140845,9 +140845,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 1.036812,
-        "worst_e_w": 1.454418,
+        "worst_e_w": 1.449057,
         "worst_e_h": 0.568627,
-        "worst_e_a": 4.689788,
+        "worst_e_a": 4.677359,
         "worst_analog": null
       }
     }
@@ -142209,9 +142209,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -142230,7 +142230,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -142247,9 +142247,9 @@
         },
         {
           "bbox_etassia": [
-            372.898438,
+            373.28125,
             369.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -142266,9 +142266,9 @@
         },
         {
           "bbox_etassia": [
-            122.898438,
+            123.28125,
             369.5,
-            184.789063,
+            185.171875,
             409.5
           ],
           "bbox_reference": [
@@ -142287,7 +142287,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -142305,7 +142305,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 6.013753,
-      "worst_e_c": 0.241222,
+      "worst_e_c": 0.24156,
       "worst_e_h": 0.664286,
       "worst_e_w": 1.354617,
       "worst_keys": {
@@ -142340,7 +142340,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.241222,
+        "worst_e_c": 0.24156,
         "worst_e_w": 1.354617,
         "worst_e_h": 0.664286,
         "worst_e_a": 6.013753,
@@ -142885,7 +142885,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            299.515625,
+            298.265625,
             393.0
           ],
           "bbox_reference": [
@@ -142902,9 +142902,9 @@
         },
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            246.617188,
+            244.984375,
             355.5
           ],
           "bbox_reference": [
@@ -142923,7 +142923,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -142940,9 +142940,9 @@
         },
         {
           "bbox_etassia": [
-            167.757813,
+            167.132813,
             87.5,
-            181.757813,
+            181.132813,
             101.5
           ],
           "bbox_reference": [
@@ -142959,10 +142959,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.504707,
-      "worst_e_c": 0.208594,
+      "worst_e_a": 0.507188,
+      "worst_e_c": 0.20962,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.504707,
+      "worst_e_w": 0.507188,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -142995,10 +142995,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.208594,
-        "worst_e_w": 0.504707,
+        "worst_e_c": 0.20962,
+        "worst_e_w": 0.507188,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.504707,
+        "worst_e_a": 0.507188,
         "worst_analog": null
       }
     }
@@ -143090,7 +143090,7 @@
           "bbox_etassia": [
             300.0,
             250.0,
-            942.0,
+            941.0,
             542.0
           ],
           "bbox_reference": [
@@ -143145,9 +143145,9 @@
         },
         {
           "bbox_etassia": [
-            972.0,
+            971.0,
             50.0,
-            1033.890625,
+            1032.890625,
             90.0
           ],
           "bbox_reference": [
@@ -143166,7 +143166,7 @@
           "bbox_etassia": [
             820.0,
             304.0,
-            922.296875,
+            921.546875,
             344.0
           ],
           "bbox_reference": [
@@ -143183,10 +143183,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 2.658571,
+      "worst_e_a": 2.652872,
       "worst_e_c": 0.919525,
       "worst_e_h": 0.405416,
-      "worst_e_w": 1.175326,
+      "worst_e_w": 1.171938,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -143220,9 +143220,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 0.919525,
-        "worst_e_w": 1.175326,
+        "worst_e_w": 1.171938,
         "worst_e_h": 0.405416,
-        "worst_e_a": 2.658571,
+        "worst_e_a": 2.652872,
         "worst_analog": null
       }
     }
@@ -143536,9 +143536,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -143557,7 +143557,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -143574,9 +143574,9 @@
         },
         {
           "bbox_etassia": [
-            372.898438,
+            373.28125,
             369.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -143593,9 +143593,9 @@
         },
         {
           "bbox_etassia": [
-            122.898438,
+            123.28125,
             369.5,
-            184.789063,
+            185.171875,
             409.5
           ],
           "bbox_reference": [
@@ -143614,7 +143614,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -143632,7 +143632,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 6.013753,
-      "worst_e_c": 0.241222,
+      "worst_e_c": 0.24156,
       "worst_e_h": 0.664286,
       "worst_e_w": 1.354617,
       "worst_keys": {
@@ -143667,7 +143667,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.241222,
+        "worst_e_c": 0.24156,
         "worst_e_w": 1.354617,
         "worst_e_h": 0.664286,
         "worst_e_a": 6.013753,
@@ -144941,7 +144941,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            299.515625,
+            298.265625,
             393.0
           ],
           "bbox_reference": [
@@ -144958,9 +144958,9 @@
         },
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            246.617188,
+            244.984375,
             355.5
           ],
           "bbox_reference": [
@@ -144979,7 +144979,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -144996,9 +144996,9 @@
         },
         {
           "bbox_etassia": [
-            167.757813,
+            167.132813,
             87.5,
-            181.757813,
+            181.132813,
             101.5
           ],
           "bbox_reference": [
@@ -145015,10 +145015,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.504707,
-      "worst_e_c": 0.208594,
+      "worst_e_a": 0.507188,
+      "worst_e_c": 0.20962,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.504707,
+      "worst_e_w": 0.507188,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -145051,10 +145051,10 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.208594,
-        "worst_e_w": 0.504707,
+        "worst_e_c": 0.20962,
+        "worst_e_w": 0.507188,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.504707,
+        "worst_e_a": 0.507188,
         "worst_analog": null
       }
     }
@@ -146287,9 +146287,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            409.670375,
+            410.056605,
             165.0,
-            763.298375,
+            762.912145,
             209.0
           ],
           "bbox_reference": [
@@ -146382,10 +146382,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 4.689788,
+      "worst_e_a": 4.677359,
       "worst_e_c": 1.036812,
       "worst_e_h": 0.568627,
-      "worst_e_w": 1.454418,
+      "worst_e_w": 1.449057,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -146419,9 +146419,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 1.036812,
-        "worst_e_w": 1.454418,
+        "worst_e_w": 1.449057,
         "worst_e_h": 0.568627,
-        "worst_e_a": 4.689788,
+        "worst_e_a": 4.677359,
         "worst_analog": null
       }
     }
@@ -146942,9 +146942,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            102.898438,
+            103.28125,
             315.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -146963,7 +146963,7 @@
           "bbox_etassia": [
             50.0,
             50.0,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -146980,9 +146980,9 @@
         },
         {
           "bbox_etassia": [
-            372.898438,
+            373.28125,
             369.5,
-            434.789063,
+            435.171875,
             409.5
           ],
           "bbox_reference": [
@@ -146999,9 +146999,9 @@
         },
         {
           "bbox_etassia": [
-            122.898438,
+            123.28125,
             369.5,
-            184.789063,
+            185.171875,
             409.5
           ],
           "bbox_reference": [
@@ -147020,7 +147020,7 @@
           "bbox_etassia": [
             98.351563,
             176.5,
-            251.164063,
+            249.914063,
             216.5
           ],
           "bbox_reference": [
@@ -147038,7 +147038,7 @@
       ],
       "worst_analog": null,
       "worst_e_a": 6.013753,
-      "worst_e_c": 0.241222,
+      "worst_e_c": 0.24156,
       "worst_e_h": 0.664286,
       "worst_e_w": 1.354617,
       "worst_keys": {
@@ -147073,7 +147073,7 @@
     "summary": {
       "hard_failure": false,
       "metrics": {
-        "worst_e_c": 0.241222,
+        "worst_e_c": 0.24156,
         "worst_e_w": 1.354617,
         "worst_e_h": 0.664286,
         "worst_e_a": 6.013753,
@@ -150960,9 +150960,9 @@
       "top5": [
         {
           "bbox_etassia": [
-            123.632,
+            123.956219,
             83.0,
-            303.368,
+            303.043781,
             209.0
           ],
           "bbox_reference": [
@@ -150998,10 +150998,10 @@
         }
       ],
       "worst_analog": null,
-      "worst_e_a": 0.089515,
+      "worst_e_a": 0.085585,
       "worst_e_c": 0.029274,
       "worst_e_h": 0.0,
-      "worst_e_w": 0.089515,
+      "worst_e_w": 0.085585,
       "worst_keys": {
         "analog": null,
         "e_a": [
@@ -151035,9 +151035,9 @@
       "hard_failure": false,
       "metrics": {
         "worst_e_c": 0.029274,
-        "worst_e_w": 0.089515,
+        "worst_e_w": 0.085585,
         "worst_e_h": 0.0,
-        "worst_e_a": 0.089515,
+        "worst_e_a": 0.085585,
         "worst_analog": null
       }
     }
@@ -152218,47 +152218,9 @@
         },
         {
           "bbox_etassia": [
-            8.016,
-            479.5,
-            8.016,
-            479.5
-          ],
-          "bbox_reference": [
-            -88.40625,
-            437.5,
-            -88.40625,
-            437.5
-          ],
-          "key": [
-            "branch_label",
-            null,
-            "release"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            8.016,
-            479.5,
-            8.016,
-            479.5
-          ],
-          "bbox_reference": [
-            -88.40625,
-            437.5,
-            -88.40625,
-            437.5
-          ],
-          "key": [
-            "lane",
-            null,
-            "release"
-          ]
-        },
-        {
-          "bbox_etassia": [
-            28.464,
+            29.6515,
             29.5,
-            28.464,
+            29.6515,
             29.5
           ],
           "bbox_reference": [
@@ -152271,6 +152233,44 @@
             "branch_label",
             null,
             "APA"
+          ]
+        },
+        {
+          "bbox_etassia": [
+            29.6515,
+            29.5,
+            29.6515,
+            29.5
+          ],
+          "bbox_reference": [
+            -74.546875,
+            -12.5,
+            -74.546875,
+            -12.5
+          ],
+          "key": [
+            "lane",
+            null,
+            "APA"
+          ]
+        },
+        {
+          "bbox_etassia": [
+            8.016,
+            479.5,
+            8.016,
+            479.5
+          ],
+          "bbox_reference": [
+            -88.40625,
+            437.5,
+            -88.40625,
+            437.5
+          ],
+          "key": [
+            "branch_label",
+            null,
+            "release"
           ]
         }
       ],

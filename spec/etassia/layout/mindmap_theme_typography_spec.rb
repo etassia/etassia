@@ -97,7 +97,7 @@ RSpec.describe Etassia::Layout::Mindmap do
 
   it "preserves the representative default SVG exactly" do
     expect(Digest::SHA256.hexdigest(Etassia.render(source))).to eq(
-      "cb25d7c0a0122bb4f73f22e5d6c7e303de5f81a911978cd9fd1c74d720944d78",
+      "4a8e076ead968022cb66821847b7e76a4b1fec66604dea56d1f20c2d21b34dc2",
     )
   end
 

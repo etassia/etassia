@@ -702,7 +702,7 @@ module Etassia
 
       def browser_text_width(text)
         width = TextMeasurement.measure_in(
-          :trebuchet, text, font_size: LABEL_FONT_SIZE
+          :trebuchet, text, font_size: LABEL_FONT_SIZE, kerning: false
         )[:width]
         pairs = text.each_char.each_cons(2)
         adjustment = pairs.sum { |pair| TREBUCHET_KERNING.fetch(pair.join, 0) }

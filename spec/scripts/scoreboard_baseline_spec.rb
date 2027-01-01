@@ -184,4 +184,53 @@ RSpec.describe ScoreboardBaseline, :aggregate_failures do
     expect(status.exitstatus).to eq(0), err
     expect(JSON.parse(out).fetch("errors")).to eq([])
   end
+
+  def layout_ledger(metric)
+    { "corpus" => {}, "conformance" => {}, "layout-parity" => {
+      "flowchart/a.mmd" => { "summary" => {
+        "hard_failure" => false,
+        "metrics" => { "worst_e_c" => metric, "worst_e_w" => nil,
+                       "worst_e_h" => nil, "worst_e_a" => nil,
+                       "worst_analog" => nil },
+      } },
+    } }
+  end
+
+  it "accepts metric changes witnessed by a font metrics pin bump" do
+    errors = described_class.regressions(
+      layout_ledger(0.1), layout_ledger(0.2),
+      witness: { font_metrics: true }
+    )
+
+    expect(errors).to eq([])
+  end
+
+  it "rejects metric increases without a font metrics witness" do
+    errors = described_class.regressions(
+      layout_ledger(0.1), layout_ledger(0.2), witness: {}
+    )
+
+    expect(errors).to include(/metric worst_e_c increased/)
+  end
+
+  def write_font_metrics(body)
+    FileUtils.mkdir_p(File.join(repo.dir, "config"))
+    File.write(File.join(repo.dir, "config", "font-metrics.yml"), body)
+    repo.git("add", "config/font-metrics.yml")
+  end
+
+  def witnessed_metric_bump
+    write_font_metrics("v: 1\n")
+    repo.commit
+    write_font_metrics("v: 2\n")
+    data = repo.ledgers
+    repo.metrics(data)["worst_e_c"] = 0.1
+    repo.record_and_run(data, "push", repo.event("push"))
+  end
+
+  it "witnesses layout metric changes from a font metrics pin bump" do
+    out, _err, status = witnessed_metric_bump
+
+    expect([status.exitstatus, JSON.parse(out).fetch("errors")]).to eq([0, []])
+  end
 end
