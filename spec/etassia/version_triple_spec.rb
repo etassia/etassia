@@ -7,7 +7,7 @@ RSpec.describe Etassia::VersionTriple do
   let(:info) { described_class.to_h }
   let(:flat) do
     {
-      "document" => "0.1", "layout_engine" => "elkr",
+      "document" => "0.2", "layout_engine" => "elkr",
       "layout_engine_version" => "0.2.0", "algorithm" => "layered",
       "renderer" => "etassia", "renderer_version" => Etassia::VERSION,
       "runtime" => "ruby"
@@ -15,7 +15,7 @@ RSpec.describe Etassia::VersionTriple do
   end
   let(:nested) do
     {
-      "document" => "0.1",
+      "document" => "0.2",
       "layout_engine" => { "name" => "elkr", "version" => "0.2.0",
                            "algorithm" => "layered" },
       "renderer" => { "name" => "etassia", "version" => Etassia::VERSION,
@@ -39,7 +39,7 @@ RSpec.describe Etassia::VersionTriple do
 
       expect([parsed["document"],
               parsed.dig("triple", "layout_engine", "algorithm")])
-        .to eq(["0.1", "layered"])
+        .to eq(["0.2", "layered"])
     end
   end
 end

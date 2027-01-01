@@ -72,7 +72,7 @@ RSpec.describe Etassia::Runtime do
     load_native
     skip "etassia-native is absent" unless described_class.native?
 
-    foreign = dim_source.sub('"dim":"0.1"', '"dim":"9.9"')
+    foreign = dim_source.sub('"dim":"0.2"', '"dim":"9.9"')
     expect { Etassia.render(foreign) }
       .to raise_error(an_object_having_attributes(error_class: "Unsupported"))
   end

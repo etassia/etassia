@@ -8,7 +8,7 @@ module Etassia
   # the DIM document version, the layout engine version and algorithm, and
   # the renderer runtime version.
   module VersionTriple
-    DIM_VERSION = "0.1"
+    DIM_VERSION = "0.2"
     ELKR_NAME = "elkr"
     ELKR_VERSION = "0.2.0"
     ELKR_ALGORITHM = "layered"

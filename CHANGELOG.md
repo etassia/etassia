@@ -22,6 +22,15 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+### Changed
+
+- `Etassia::Dim` speaks DIM 0.2 and reads DIM 0.1 documents unchanged:
+  node formations (`shape`, `stroke`, `bars`, `frame`, `divider`), edge
+  formations (`line`, `ends`), positioned `labels`, `link`, document
+  `title`/`description`, and the DIM 0.1 drift fixes (node `children`,
+  `ports`, `x`/`y`; edge `layoutOptions`, `sections`). `etassia render
+  --dump-dim` emits DIM 0.2, and the version triple reports document `0.2`.
+
 ## [0.1.4] - 2027-01-01
 
 ### Added

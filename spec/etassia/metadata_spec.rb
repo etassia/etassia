@@ -21,7 +21,7 @@ RSpec.describe Etassia::Metadata do
 
     expect(root.attributes["data-etassia-svg-sha256"])
       .to eq(Digest::SHA256.hexdigest(plain))
-    expect(triple["document"]).to eq("0.1")
+    expect(triple["document"]).to eq("0.2")
     expect(triple["layout_engine"]).to eq("elkr")
   end
 
