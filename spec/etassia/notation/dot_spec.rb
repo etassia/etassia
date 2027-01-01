@@ -195,5 +195,61 @@ RSpec.describe Etassia::Notation::Dot do
     out = described_class::Translator.new(dot).translate
     expect(out).to include("flowchart TD", 'B["x"]')
   end
+
+  it "raises on unbalanced block and bracket syntax" do
+    translate_error("digraph G { A [x={] }", /unexpected \{/)
+    translate_error("digraph G { A [x=}] }", /unexpected \}/)
+    translate_error("digraph G { subgraph S { A }", /missing closing brace/)
+    translate_error("digraph G { A { B } }", /unexpected block header/)
+  end
+
+  it "handles ignored assignments and default declarations" do
+    dot = "digraph G { node [fontname=Helvetica]; " \
+          "graph [label=\"Root\", rank=same]; rank=max; rankdir=XX; A }"
+    out = described_class::Translator.new(dot).translate
+    expect(out).to eq("flowchart TD\n  A[\"A\"]")
+  end
+
+  it "flattens unlabeled non-cluster subgraphs" do
+    dot = "digraph G { subgraph S { A -> B } }"
+    out = described_class::Translator.new(dot).translate
+    expect(out).to eq("flowchart TD\n  A[\"A\"]\n  B[\"B\"]\n  A --> B")
+  end
+
+  it "generates subgraph ids avoiding node collisions and reuses named ids" do
+    dot = "digraph G { subgraph1; subgraph { label=\"L\"; B } }"
+    out = described_class::Translator.new(dot).translate
+    expect(out).to include("subgraph subgraph2[L]")
+
+    quoted = 'digraph G { subgraph "cluster a" { label="L"; A } }'
+    expect(described_class::Translator.new(quoted).translate)
+      .to include("subgraph subgraph1[L]")
+
+    repeated = "digraph G { subgraph cluster_a { A } " \
+               "subgraph cluster_a { B } }"
+    out = described_class::Translator.new(repeated).translate
+    expect(out.scan("subgraph cluster_a[cluster_a]").length).to eq(2)
+  end
+
+  it "decodes named, numeric and invalid HTML entities" do
+    dot = "digraph G { A [label=<&apos; &nbsp; &#x5B;x&#x5D; &#91;y&#93; " \
+          "&#0; &#99999999; &#xD800; &bogus;>]; }"
+    out = described_class::Translator.new(dot).translate
+    expect(out).to include("' [x] [y] &#0; &#99999999; &#xD800; &bogus;")
+  end
+
+  it "keeps line breaks inside HTML table cells" do
+    dot = "digraph G { A [label=<<TABLE><TR><TH>H</TH></TR>" \
+          "<TR><TD>x<BR/>y</TD></TR></TABLE>>]; }"
+    out = described_class::Translator.new(dot).translate
+    expect(out).to include('A["H<br/>x<br/>y"]')
+  end
+
+  it "handles a table nested directly inside a table row" do
+    dot = "digraph G { A [label=<<TABLE><TR><TABLE><TR><TD>x</TD>" \
+          "</TR></TABLE></TR></TABLE>>]; }"
+    out = described_class::Translator.new(dot).translate
+    expect(out).to include('A["x"]')
+  end
 end
 # rubocop:enable Layout/LineLength, Metrics, RSpec/ExampleLength, RSpec/MultipleExpectations, RSpec/NoExpectationExample

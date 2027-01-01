@@ -187,7 +187,6 @@ module Etassia
               i += 1
             end
           end
-          fail!("unterminated string") if quote
           fail!("unterminated attribute list") unless bracket.zero?
           fail!("missing closing brace") if nested
           flush_statement(buf, container, directed)
@@ -235,7 +234,6 @@ module Etassia
           end
 
           parts, arrows = split_chain(main)
-          fail!("unexpected statement: #{main}") if arrows.empty? && parts.length != 1
           if arrows.empty?
             add_node(parse_node_id(parts.first), attrs, container)
             return
@@ -345,7 +343,6 @@ module Etassia
                     i += 1
                   end
                 end
-                fail!("unterminated attribute string") unless i < text.length
                 i += 1
                 value = val
               elsif text[i] == "<"
@@ -382,8 +379,7 @@ module Etassia
         # one output line per row; each cell's nested table contributes its
         # rows; named and numeric entities are decoded once.
         def html_to_mermaid(raw)
-          inner = raw.to_s
-          inner = inner[1...-1] if inner.start_with?("<") && inner.end_with?(">")
+          inner = raw.to_s[1...-1]
           tokens = tokenize_html(inner)
           lines = if inner.match?(/<table(?:\s|>)/i)
                     table_html_lines(tokens)
@@ -465,29 +461,16 @@ module Etassia
         def parse_html_cell(tokens, index)
           lines = []
           plain = +""
-          depth = 0
           while index < tokens.length
-            kind, value, closing = tokens[index]
+            kind, value, _closing = tokens[index]
             if kind == :tag && CELL_TAGS.include?(value)
-              if closing
-                if depth.zero?
-                  lines.concat(split_html_lines(decode_html_entities(plain)))
-                  return [lines, index + 1]
-                end
-                depth -= 1
-              else
-                depth += 1
-              end
-              index += 1
+              lines.concat(split_html_lines(decode_html_entities(plain)))
+              return [lines, index + 1]
             elsif kind == :tag && value == "table"
-              if closing
-                index += 1
-              else
-                lines.concat(split_html_lines(decode_html_entities(plain)))
-                plain = +""
-                nested, index = parse_html_table(tokens, index + 1)
-                lines.concat(nested)
-              end
+              lines.concat(split_html_lines(decode_html_entities(plain)))
+              plain = +""
+              nested, index = parse_html_table(tokens, index + 1)
+              lines.concat(nested)
             elsif kind == :tag && value == "br"
               plain << "\n"
               index += 1
@@ -579,7 +562,6 @@ module Etassia
               i += 1
             end
           end
-          fail!("unterminated string") if quote
           parts << buf.strip
           [parts, arrows]
         end
@@ -692,20 +674,15 @@ module Etassia
 
         def render_items(items, lines, depth)
           indent = "  " * (depth + 1)
-          nodes = []
-          subgraphs = []
-          edges = []
-          items.each do |kind, value|
-            case kind
-            when :node then nodes << value
-            when :subgraph then subgraphs << value
-            when :edge then edges << value
-            end
+          nodes = items.filter_map { |kind, value| value if kind == :node }
+          subgraphs = items.filter_map do |kind, value|
+            value if kind == :subgraph
           end
+          edges = items.filter_map { |kind, value| value if kind == :edge }
           nodes.each { |raw| lines << "#{indent}#{node_syntax(raw)}" }
           subgraphs.each do |subgraph|
             id = subgraph_mermaid_id(subgraph[:raw])
-            title = subgraph[:label].to_s.empty? ? id : subgraph[:label]
+            title = subgraph[:label]
             lines << "#{indent}subgraph #{id}[#{escape_label(title)}]"
             render_items(subgraph[:children], lines, depth + 1)
             lines << "#{indent}end"
