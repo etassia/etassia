@@ -339,10 +339,8 @@ RSpec.describe Etassia::Notation do
       end
 
       it "records no extension" do
-        expected = %w[
-          .dot .gv .mmd .salt .dim .dsl .d2
-        ]
-        expect(described_class.extensions).to eq(expected)
+        expect(described_class.extensions)
+          .to eq(%w[.dot .gv .mmd .salt .dim] + %w[.dsl .d2])
       end
     end
 
