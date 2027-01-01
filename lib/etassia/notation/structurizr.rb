@@ -37,7 +37,7 @@ module Etassia
         unless claims?(source)
           raise Engine::DiagramTypeError,
                 "Unable to detect diagram type from source. " \
-                "Source must open with a workspace block."
+                "Source must start with a workspace block."
         end
         Mermaid.parse(Translator.new(source).translate)
       end

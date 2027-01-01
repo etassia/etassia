@@ -30,10 +30,20 @@ RSpec.describe Etassia::Notation::D2 do
     D2
   end
 
+  let(:mermaid_fragments) do
+    [
+      "flowchart TD\n  A --> B",
+      "A -->|label text| B\nA -- label text --> B",
+      "source - relationship_type -> target",
+      "bit_start-bit_end: \"Field Label\"",
+    ].freeze
+  end
+
   it "claims D2 sources and rejects Mermaid sources" do
-    expect([described_class.claims?(sample),
-            described_class.claims?("flowchart TD\n  A --> B"),
-            described_class.claims?(nil)]).to eq([true, false, false])
+    flags = [sample, nil, *mermaid_fragments].map do |src|
+      described_class.claims?(src)
+    end
+    expect(flags).to eq([true, false, false, false, false, false])
   end
 
   it "translates shapes, containers, edges and styles to a flowchart" do

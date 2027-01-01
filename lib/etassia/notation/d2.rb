@@ -11,8 +11,13 @@ module Etassia
     module D2
       extend self
 
-      KEY = /(?:[A-Za-z_][A-Za-z0-9_.-]*|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/
-      CLAIM = /\A(?:\s|#[^\n]*\n)*(?:direction\s*:|shape\s*:|vars\s*:|classes\s*:|#{KEY}\s*->|#{KEY}\s*:\s*(?:"|\{|[^\n]*\n|\z))/
+      QUOTED = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/
+      KEY = /(?:[A-Za-z_](?:[A-Za-z0-9_.-]*[A-Za-z0-9_.])?|#{QUOTED})/
+      LEADING = /\A(?:\s|#[^\n]*\n)*/
+      RESERVED_START = /\A(?:direction|shape|vars|classes|layout)\s*:/
+      BLOCK_START = /\A#{KEY}\s*:\s*(?:#{QUOTED}|[^\n{}"']*?)?\{/
+      ARROW_START = /\A#{KEY}\s*(?:->|<-|<->|-\*|\*-)\s*#{KEY}/
+      DASH_START = /\A#{KEY}\s+--\s+#{KEY}\s*(?::[^\n]*)?(?:\n|\z)/
 
       def id
         :d2
@@ -29,7 +34,9 @@ module Etassia
       def claims?(source)
         return false unless source.is_a?(String)
 
-        source.b.match?(CLAIM)
+        head = source.b.sub(LEADING, "")
+        [RESERVED_START, BLOCK_START, ARROW_START, DASH_START]
+          .any? { |pattern| pattern.match?(head) }
       rescue StandardError
         false
       end
@@ -38,7 +45,7 @@ module Etassia
         unless claims?(source)
           raise Engine::DiagramTypeError,
                 "Unable to detect diagram type from source. " \
-                "Source must be a D2 diagram."
+                "Source must start with a D2 declaration."
         end
         translated = Translator.new(source).translate
         Mermaid.parse(translated).with_accessibility_source(translated)
