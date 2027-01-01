@@ -44,10 +44,14 @@ RSpec.describe Etassia::Notation::Dot do
     golden = File.join(fixture_root, entry.fetch("svg"))
     problems = []
     problems << "source sha256" unless
-      Digest::SHA256.file(dot).hexdigest == entry.fetch("source_sha256")
+      normalized_sha256(dot) == entry.fetch("source_sha256")
     problems << "golden sha256" unless
-      Digest::SHA256.file(golden).hexdigest == entry.fetch("svg_sha256")
+      normalized_sha256(golden) == entry.fetch("svg_sha256")
     problems
+  end
+
+  def normalized_sha256(path)
+    Digest::SHA256.hexdigest(File.binread(path).gsub("\r\n", "\n"))
   end
 
   def manifest_problems(entry)
