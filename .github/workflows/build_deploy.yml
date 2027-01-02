@@ -37,10 +37,13 @@ jobs:
           ruby-version: '4.1'
           bundler-cache: true
 
-      - name: Setup Ruby
+      # The Jekyll docs bundle pins eventmachine 1.2.7, which does not build
+      # on Ruby 4.1; keep the docs build on Ruby 3.3 until eventmachine or the
+      # Jekyll stack supports 4.1.
+      - name: Setup Ruby (docs bundle)
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.1'
+          ruby-version: '3.3'
           bundler-cache: true
           cache-version: 0
           working-directory: docs

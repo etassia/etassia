@@ -96,8 +96,8 @@ module WorkflowHelpers
   def expected_published_gem_values
     build =
       "mkdir -p \"$RUNNER_TEMP/gems\"\n" \
-      "gem build etassia.gemspec --output \\\n" \
-      "  \"$RUNNER_TEMP/gems/etassia-$TARGET_VERSION.gem\"\n"
+      "gem build etassia.gemspec --output " \
+      "\"$RUNNER_TEMP/gems/etassia-$TARGET_VERSION.gem\"\n"
     [build, true, nil]
   end
 
@@ -121,7 +121,9 @@ module WorkflowHelpers
 
   def build_uses_cross_gem?(jobs)
     steps = jobs.fetch("build-platform")["steps"]
-    steps.any? { |step| step["uses"].to_s.start_with?("oxidize-rb/actions/cross-gem@") }
+    steps.any? do |step|
+      step["uses"].to_s.start_with?("oxidize-rb/actions/cross-gem@")
+    end
   end
 
   def expected_unit_matrix
@@ -462,10 +464,8 @@ RSpec.describe WorkflowPins, :aggregate_failures do
     end
 
     it "authenticates before tagging and publishing" do
-      expected = ["authenticate with RubyGems",
-                  "build source gem",
-                  "download platform gems",
-                  "push the release tag",
+      expected = ["authenticate with RubyGems", "build source gem",
+                  "download platform gems", "push the release tag",
                   "publish gems"]
       expect(release_step_names(jobs) & expected).to eq(expected)
     end

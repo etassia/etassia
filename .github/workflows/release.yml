@@ -157,8 +157,7 @@ jobs:
       - name: build source gem
         run: |
           mkdir -p "$RUNNER_TEMP/gems"
-          gem build etassia.gemspec --output \
-            "$RUNNER_TEMP/gems/etassia-$TARGET_VERSION.gem"
+          gem build etassia.gemspec --output "$RUNNER_TEMP/gems/etassia-$TARGET_VERSION.gem"
       - name: download platform gems
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
         with:
