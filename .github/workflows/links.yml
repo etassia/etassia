@@ -21,17 +21,20 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
 
+      # Run before the docs-bundle Ruby setup: that second setup switches the
+      # job's default Ruby to 3.3, which does not have the root 4.1 bundle.
+      - name: Generate example SVGs into docs/assets
+        run: bundle exec rake examples:copy_to_docs
+
+      # eventmachine 1.2.7 in the Jekyll docs bundle does not build on Ruby 4.1.
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
           bundler-cache: true
           working-directory: docs
-
-      - name: Generate example SVGs into docs/assets
-        run: bundle exec rake examples:copy_to_docs
 
       - name: Build site
         env:

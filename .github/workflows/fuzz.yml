@@ -50,7 +50,7 @@ jobs:
           cache: npm
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
       - run: npm ci
       - name: Resolve the Chrome binary
@@ -124,7 +124,7 @@ jobs:
           path: etassia-rs
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
       - run: cargo build --release -p etassia-ffi
         working-directory: etassia-rs

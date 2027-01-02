@@ -24,7 +24,7 @@ Etassia currently supports the following diagram definition syntaxes:
   (`.dsl`)
 * Graphviz DOT - the DOT language (`.dot`, `.gv`)
 * DIM - Diagram Interchange Model 0.1 JSON documents, rendered through the
-  optional `etassia-native` engine
+  native engine bundled in platform builds of this gem
 
 Etassia aims to provide high compatibility with the original tools while offering
 a pure Ruby implementation that can be easily integrated into Ruby-based
@@ -153,8 +153,9 @@ unsupported-directive parse error).
 
 DIM 0.1 documents (`dim` notation, `.dim` files) are detected structurally — a
 JSON object carrying a `dim` version and a `graph` — and rendered through the
-optional native engine (`etassia-native`). The Ruby pipeline has no DIM
-renderer. The format is specified in the
+native engine bundled in platform builds of this gem. The pure-Ruby source gem
+has no DIM renderer (set `ETASSIA_NATIVE_LIB` to a built `libetassia_ffi` to
+enable it). The format is specified in the
 https://github.com/etassia/docs/blob/main/dim/SPEC.md[DIM specification].
 
 === Core capabilities
@@ -287,15 +288,18 @@ File.write('output.svg', svg)
 svg = Etassia.render(mermaid_code, theme: 'dark')
 ----
 
-==== Optional Rust runtime
+==== Native Rust runtime
 
-When the optional `etassia-native` gem (the Rust runtime from
-https://github.com/etassia/etassia-rs[etassia/etassia-rs]) is installed,
-`Etassia.render` with no options renders Mermaid sources through it. The SVG
-bytes are the same as the Ruby pipeline's. Without the gem, for an
-option-bearing render, for a diagram type the Rust runtime has not ported, or
-when it reports an error, Etassia renders in Ruby, so errors are always the
-Ruby exceptions. `etassia-native` is not a dependency of this gem.
+Platform builds of the `etassia` gem (the precompiled variants for Linux,
+macOS and Windows) bundle the Rust runtime from
+https://github.com/etassia/etassia-rs[etassia/etassia-rs] alongside the Ruby
+reference pipeline; the plain source gem installs without a binary. When the
+native library is present, `Etassia.render` with no options renders Mermaid
+sources through it. The SVG bytes are the same as the Ruby pipeline's. Without
+the library, for an option-bearing render, for a diagram type the Rust runtime
+has not ported, or when it reports an error, Etassia renders in Ruby, so errors
+are always the Ruby exceptions. Set `ETASSIA_NATIVE_LIB` to point at a built
+`libetassia_ffi` library when developing the engine locally.
 
 `ETASSIA_RUNTIME` selects the runtime: `auto` (default), `ruby` (never use
 Rust) or `rust` (raise `Etassia::Engine::PipelineError` instead of falling back).

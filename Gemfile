@@ -8,6 +8,8 @@ gem "benchmark"
 # Native Mermaid parse path; the Parslet grammars are the fallback.
 gem "parsanol", require: false
 gem "rake"
+# Build-time only: platform-gem cross builds (tasks/native.rake).
+gem "rb_sys", "~> 0.9.39"
 # corpus_sweep and the kanban integration spec both parse SVG output.
 gem "rexml"
 # verify_docs_site parses the BUILT HTML. It uses a real HTML5 parser

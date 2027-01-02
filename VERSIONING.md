@@ -44,9 +44,10 @@ plugin shape becomes public only when this file lists it.
    updating: `spec/etassia_spec.rb` derives the version from `version.rb`.
 3. The maintainer dispatches the `release` workflow (`workflow_dispatch`). It
    ships the version in `lib/etassia/version.rb`: repository-owned steps
-   verify the checked `main` head, build the gem, push the tag `vX.Y.Z` and
-   publish with the repository's RubyGems API key. The workflow never writes
-   to `main` and never bumps a version.
+   verify the checked `main` head, build the source gem and the five
+   precompiled platform gems (bundling `libetassia_ffi`), push the tag
+   `vX.Y.Z` and publish with RubyGems Trusted Publishing. The workflow never
+   writes to `main` and never bumps a version.
 4. The changelog preflight (`scripts/check_changelog.rb <next_version>`) must
    pass before the publishing job starts. It is a prerequisite job in
    `release.yml`, so a missing or empty release section stops the workflow

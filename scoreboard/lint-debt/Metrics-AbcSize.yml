@@ -12,5 +12,9 @@ rows:
   count: 2
 - file: lib/etassia/notation/structurizr.rb
   count: 25
+- file: spec/etassia/native_spec.rb
+  count: 1
 - file: tasks/benchmark.rake
   count: 9
+- file: tasks/native.rake
+  count: 2

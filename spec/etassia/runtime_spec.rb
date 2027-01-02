@@ -65,7 +65,7 @@ RSpec.describe Etassia::Runtime do
 
     after { described_class.reset! }
 
-    it "is false when the etassia-native gem cannot be required" do
+    it "is false when the native binding cannot be required" do
       allow(described_class).to receive(:require).and_raise(LoadError)
 
       expect(described_class).not_to be_native
@@ -130,7 +130,13 @@ RSpec.describe Etassia::Runtime do
       expect(described_class.render(pie, {})).to be_nil
     end
 
-    it "falls back when etassia-native is missing" do
+    it "falls back when the library lacks render options" do
+      fail_native_with(ArgumentError, "too many arguments")
+
+      expect(described_class.render(pie, {})).to be_nil
+    end
+
+    it "falls back when the native engine is missing" do
       allow(described_class).to receive(:library).and_return(nil)
 
       expect(described_class.render(pie, {})).to be_nil
@@ -161,8 +167,9 @@ RSpec.describe Etassia::Runtime do
     it "raises when the library is missing" do
       allow(described_class).to receive(:library).and_return(nil)
 
-      expect { described_class.render(pie, {}) }
-        .to raise_error(pipeline_error, /rust cannot render.*not installed/)
+      expect { described_class.render(pie, {}) }.to raise_error(
+        pipeline_error, /rust cannot render.*native engine is not available/
+      )
     end
 
     it "raises on Unported" do

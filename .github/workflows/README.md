@@ -4,7 +4,7 @@
 
 | Lane | Aggregator (required check) | Contents today | Budget |
 |---|---|---|---|
-| Fast | `fast-lane` | `unit` (`bundle exec rake` on Ruby 3.3/3.4 stable x ubuntu/macos/windows, 4.1 stable x ubuntu/macos, and 4.0 experimental x ubuntu/macos/windows), `pins`, `oracle-toolchain`, `scoreboard-baseline`, `lint` (`bundle exec rubocop` and `bundle exec rake lint:debt:check`) | < 10 min |
+| Fast | `fast-lane` | `unit` (`bundle exec rake` on Ruby 3.3/3.4 compatibility x ubuntu/macos/windows, 4.1 stable x ubuntu/macos, and 4.0 experimental x ubuntu/macos/windows), `pins`, `oracle-toolchain`, `scoreboard-baseline`, `lint` (`bundle exec rubocop` and `bundle exec rake lint:debt:check`) | < 10 min |
 | Full | `full-lane` | `docs-build` (build_deploy.yml), `links` (links.yml), `conformance` (`rake conformance:check`), `fresh-resolution` (no lockfile, `bundle exec rake`), `plantuml-toolchain` (pinned PlantUML jar + Java 21 + Graphviz, `spec/plantuml/toolchain_probe_spec.rb`), `coverage` (`bundle exec rake coverage:guard`), `scoreboard-baseline` | < 30 min |
 
 `coverage` measures the corpus-excluded suite once and enforces the configured
@@ -83,7 +83,7 @@ Worked example, a conformance job for the full lane:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: ruby/setup-ruby@v1
-        with: { ruby-version: '3.3', bundler-cache: true }
+        with: { ruby-version: '4.1', bundler-cache: true }
       - run: bundle exec rspec spec/etassia/svg_conformance_spec.rb
   # ...and in full-lane:  needs: [docs-build, links, conformance]
 ```
@@ -103,7 +103,7 @@ replace the SHA, update the comment, run `bundle exec rspec spec/workflows`.
 ## What generic-rake ran (audit, metanorma/ci@875ae77e)
 
 Explicit now in `unit`: checkout, `ruby/setup-ruby` with bundler cache,
-`bundle exec rake` over Ruby 3.3 and 3.4 as stable versions on every OS, Ruby
+`bundle exec rake` over Ruby 3.3 and 3.4 as compatibility versions on every OS, Ruby
 4.1 as a stable version on macOS and Ubuntu (ruby-builder ships no 4.1 build
 for Windows), and Ruby 4.0 as experimental on macOS, Ubuntu, and Windows.
 Not carried over: Java 17 setup

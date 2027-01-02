@@ -59,7 +59,7 @@ module WorkflowHelpers
 
   def checked_main_values(jobs)
     command = named_step(
-      jobs.fetch("release"),
+      jobs.fetch("preflight"),
       "require the checked main head",
     ).fetch("run")
     fragments = [
@@ -84,20 +84,21 @@ module WorkflowHelpers
 
   def published_gem_values(jobs)
     release_job = jobs.fetch("release")
-    build = named_step(release_job, "build gem").fetch("run")
-    publish = named_step(release_job, "publish gem").fetch("run")
+    build = named_step(release_job, "build source gem").fetch("run")
+    publish = named_step(release_job, "publish gems").fetch("run")
     [
       build,
-      publish.include?('gem push "$RUNNER_TEMP/etassia-$TARGET_VERSION.gem"'),
-      named_step(release_job, "publish gem").dig("env", "RUBYGEMS_API_KEY"),
+      publish.include?('for gem_file in "$RUNNER_TEMP/gems"/*.gem'),
+      named_step(release_job, "publish gems").dig("env", "RUBYGEMS_API_KEY"),
     ]
   end
 
   def expected_published_gem_values
-    command =
+    build =
+      "mkdir -p \"$RUNNER_TEMP/gems\"\n" \
       "gem build etassia.gemspec --output " \
-      '"$RUNNER_TEMP/etassia-$TARGET_VERSION.gem"'
-    [command, true, nil]
+      "\"$RUNNER_TEMP/gems/etassia-$TARGET_VERSION.gem\"\n"
+    [build, true, nil]
   end
 
   def authentication_step(jobs)
@@ -115,6 +116,13 @@ module WorkflowHelpers
         candidate["run"] == "npm run oracle:#{command}"
       end
       step.fetch("env", nil)
+    end
+  end
+
+  def build_uses_cross_gem?(jobs)
+    steps = jobs.fetch("build-platform")["steps"]
+    steps.any? do |step|
+      step["uses"].to_s.start_with?("oxidize-rb/actions/cross-gem@")
     end
   end
 
@@ -397,8 +405,17 @@ RSpec.describe WorkflowPins, :aggregate_failures do
       expect(changelog_values(changelog_step(jobs))).to eq(expected)
     end
 
-    it "requires the changelog preflight before the repository-owned release" do
-      expect(release_requirement_values(jobs)).to eq([["preflight"], nil])
+    it "requires preflight, platform builds and smoke before publishing" do
+      expect(release_requirement_values(jobs))
+        .to eq([%w[preflight build-platform smoke], nil])
+    end
+
+    it "builds and smoke-tests the five platform gems before release" do
+      build = jobs.fetch("build-platform").dig("strategy", "matrix", "platform")
+      expect(build).to eq(%w[x86_64-linux aarch64-linux arm64-darwin
+                             x86_64-darwin x64-mingw-ucrt])
+      expect(jobs.fetch("smoke")["needs"]).to eq(%w[preflight build-platform])
+      expect(build_uses_cross_gem?(jobs)).to be(true)
     end
 
     it "requires the exact checked main head before publishing a release" do
@@ -417,7 +434,7 @@ RSpec.describe WorkflowPins, :aggregate_failures do
     end
 
     it "tolerates a gem version RubyGems already holds" do
-      publish = named_step(jobs.fetch("release"), "publish gem").fetch("run")
+      publish = named_step(jobs.fetch("release"), "publish gems").fetch("run")
 
       expect(publish).to include("already (exists|pushed)|Conflict|Repushing")
     end
@@ -447,10 +464,9 @@ RSpec.describe WorkflowPins, :aggregate_failures do
     end
 
     it "authenticates before tagging and publishing" do
-      expected = ["authenticate with RubyGems",
-                  "build gem",
-                  "push the release tag",
-                  "publish gem"]
+      expected = ["authenticate with RubyGems", "build source gem",
+                  "download platform gems", "push the release tag",
+                  "publish gems"]
       expect(release_step_names(jobs) & expected).to eq(expected)
     end
 

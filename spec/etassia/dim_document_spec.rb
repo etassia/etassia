@@ -759,19 +759,20 @@ RSpec.describe Etassia::Dim do
       raise
     end
 
-    it "asks for the etassia-native gem when it is absent" do
-      unless defined?(Etassia::Native)
-        expect { person_graph_document.render }
-          .to raise_error(Etassia::Dim::Error, /etassia-native/)
-      end
+    it "asks for the native engine when it is absent" do
+      load_native
+      skip "the native library is installed here" if Etassia::Native.available?
+
+      expect { person_graph_document.render }
+        .to raise_error(Etassia::Dim::Error, /native engine/)
     end
 
     def require_native!(dim02: false)
       load_native
-      skip "the etassia-native gem is not installed" unless native_ready?
+      skip "the native library is not installed" unless native_ready?
       return unless dim02
 
-      skip "the installed etassia-native predates DIM 0.2" unless
+      skip "the installed native library predates DIM 0.2" unless
         dim_02_native?
     end
 

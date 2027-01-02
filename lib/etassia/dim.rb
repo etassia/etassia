@@ -742,8 +742,11 @@ module Etassia
       def render
         require "etassia/native"
         Etassia::Native.render_dim(to_json)
-      rescue LoadError
-        raise Error, "rendering DIM requires the etassia-native gem"
+      rescue LoadError, Etassia::Native::Unavailable
+        raise Error,
+              "rendering DIM requires the native engine " \
+              "(install a platform build of the etassia gem or set " \
+              "#{Etassia::Native::LIBRARY_ENV})"
       end
     end
   end

@@ -41,19 +41,19 @@ link:../../competitive-audit/[Competitive Audit].
 |Graph-focused
 
 |**Rendering**
-|Server-side (Ruby reference or optional native Rust)
+|Server-side (Ruby reference or bundled native Rust)
 |Client/Server (JS)
 |Server-side (Java)
 |Command-line
 
 |**Dependencies**
-|Ruby only by default; optional native engine; no Node.js or Java
+|Ruby with platform-bundled native engine; no Node.js or Java
 |Node.js + Browser
 |Java JRE
 |C/C++ runtime
 
 |**Installation**
-|`gem install etassia` (optional `etassia-native`)
+|`gem install etassia` (platform gem bundles the native engine)
 |`npm install mermaid`
 |JAR download
 |Binary install
