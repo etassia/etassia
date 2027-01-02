@@ -22,7 +22,7 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
-## [0.1.7] - 2027-01-02
+## [0.3.7] - 2027-01-02
 
 ### Changed
 

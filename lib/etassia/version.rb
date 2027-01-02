@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
 module Etassia
-  VERSION = "0.1.7"
+  VERSION = "0.3.7"
 end
