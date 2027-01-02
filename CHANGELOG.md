@@ -22,6 +22,8 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+## [0.3.8] - 2027-01-02
+
 ### Changed
 
 - Platform builds of the `etassia` gem now bundle the Rust native engine and `Etassia::Native`; the separate `etassia-native` gem is retired. The pure-Ruby source gem falls back to the Ruby reference pipeline when no native library is present, and `ETASSIA_NATIVE_LIB` still selects a locally built library.
