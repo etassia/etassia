@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
       - run: ruby scripts/check_workflow_pins.rb
 
   oracle-toolchain:
@@ -100,7 +100,7 @@ jobs:
           cache: npm
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
       - run: npm ci
       - run: npm run oracle:check
       - run: npm run oracle:canary
@@ -117,7 +117,7 @@ jobs:
         with:
           # The gemspec's declared floor, and the TargetRubyVersion the
           # cops are already configured against. Lint runs once, here.
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
           cache-version: >-
             ${{ inputs.cache_version && inputs.cache_version != '0' &&
@@ -135,7 +135,7 @@ jobs:
           fetch-depth: 0
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
           cache-version: >-
             ${{ inputs.cache_version && inputs.cache_version != '0' &&
@@ -165,7 +165,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
       - run: ruby scripts/lane_verdict.rb
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
@@ -192,7 +192,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
           cache-version: >-
             ${{ inputs.cache_version && inputs.cache_version != '0' &&
@@ -211,7 +211,7 @@ jobs:
           fetch-depth: 0
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
           cache-version: >-
             ${{ inputs.cache_version && inputs.cache_version != '0' &&
@@ -236,7 +236,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
       - run: bundle install
       - run: bundle exec rake
 
@@ -254,7 +254,7 @@ jobs:
           java-version: '21'
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
           cache-version: >-
             ${{ inputs.cache_version && inputs.cache_version != '0' &&
@@ -264,15 +264,15 @@ jobs:
       - run: bundle exec rspec spec/plantuml/toolchain_probe_spec.rb --tag toolchain
 
   native-runtime:
-    # The optional Rust runtime (etassia/etassia-rs, `etassia-native` gem). The
-    # shared library is built from a pinned etassia-rs commit and loaded through
-    # its Ruby binding; every other job runs without it and so proves the
-    # pure-Ruby path. Linux only: Ruby and Rust must share a libm.
+    # The bundled Rust runtime (etassia/etassia-rs). The shared library is built
+    # from the pinned etassia-rs commit and loaded through this gem's native
+    # binding; every other job runs without it and so proves the pure-Ruby path.
+    # Linux only: Ruby and Rust must share a libm.
     name: native-runtime
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      ETASSIA_RS_REF: e7a7c54c932c213f4d13f62c28f9d15f9855f989
+      ETASSIA_RS_REF: 74b0f60de076e130a828f849164af298fffb1c77
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
@@ -282,7 +282,7 @@ jobs:
           path: etassia-rs
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
           cache-version: >-
             ${{ inputs.cache_version && inputs.cache_version != '0' &&
@@ -292,7 +292,6 @@ jobs:
       - name: Rust runtime renders the corpus byte-identically
         env:
           ETASSIA_NATIVE_LIB: ${{ github.workspace }}/etassia-rs/target/release/libetassia_ffi.so
-          RUBYLIB: ${{ github.workspace }}/etassia-rs/bindings/ruby/lib
           ETASSIA_RUNTIME: rust
         run: >-
           bundle exec rspec spec/etassia/runtime_spec.rb
@@ -313,7 +312,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
       - run: ruby scripts/lane_verdict.rb
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}

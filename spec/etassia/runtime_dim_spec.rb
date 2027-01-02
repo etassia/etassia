@@ -39,38 +39,38 @@ RSpec.describe Etassia::Runtime do
 
   it "routes a DIM document to the native engine" do
     load_native
-    skip "etassia-native is absent" unless described_class.native?
+    skip "native library is absent" unless described_class.native?
 
     svg = Etassia.render(dim_source)
     expect(svg).to include("Person")
   end
 
-  it "refuses with the reason when the native gem is absent" do
-    skip "the etassia-native gem is installed here" if described_class.native?
+  it "refuses with the reason when the native library is absent" do
+    skip "the native library is present here" if described_class.native?
 
     expect { Etassia.render(dim_source) }
-      .to raise_error(Etassia::Engine::PipelineError, /etassia-native/)
+      .to raise_error(Etassia::Engine::PipelineError, /native engine/)
   end
 
   it "refuses the same way with the runtime forced to rust" do
-    skip "the etassia-native gem is installed here" if described_class.native?
+    skip "the native library is present here" if described_class.native?
 
     with_runtime("rust") do
       expect { Etassia.render(dim_source) }
-        .to raise_error(Etassia::Engine::PipelineError, /etassia-native/)
+        .to raise_error(Etassia::Engine::PipelineError, /native engine/)
     end
   end
 
   it "declines through parse when the runtime is forced to ruby" do
     with_runtime("ruby") do
       expect { Etassia.render(dim_source) }
-        .to raise_error(/etassia-native/)
+        .to raise_error(/native engine/)
     end
   end
 
   it "surfaces a foreign DIM version from the engine" do
     load_native
-    skip "etassia-native is absent" unless described_class.native?
+    skip "native library is absent" unless described_class.native?
 
     foreign = dim_source.sub('"dim":"0.2"', '"dim":"9.9"')
     expect { Etassia.render(foreign) }
@@ -79,7 +79,7 @@ RSpec.describe Etassia::Runtime do
 
   it "declines in parse with the reason" do
     expect { Etassia::Notation::Dim.parse(dim_source) }
-      .to raise_error(Etassia::Engine::PipelineError, /etassia-native/)
+      .to raise_error(Etassia::Engine::PipelineError, /native engine/)
   end
 
   it "validates the document before parse declines" do

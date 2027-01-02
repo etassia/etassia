@@ -16,6 +16,8 @@ rows:
   count: 5
 - file: spec/etassia/metadata_spec.rb
   count: 2
+- file: spec/etassia/native_spec.rb
+  count: 10
 - file: spec/etassia/notation/d2_spec.rb
   count: 18
 - file: spec/etassia/notation/dot_spec.rb

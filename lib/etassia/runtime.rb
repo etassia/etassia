@@ -6,16 +6,16 @@ require_relative "error/pipeline_error"
 require_relative "version_triple"
 
 module Etassia
-  # Picks the engine behind {Etassia.render}: the Rust runtime shipped by the
-  # optional `etassia-native` gem, or this gem's own Ruby pipeline.
+  # Picks the engine behind {Etassia.render}: the Rust runtime bundled in the
+  # native library (platform gems or ETASSIA_NATIVE_LIB), or this gem's own
+  # Ruby pipeline.
   #
   # `ETASSIA_RUNTIME` selects the mode:
   #
-  # - `auto` (default) -- Rust when `etassia-native` loads and finds its
-  #   shared library, Ruby otherwise. Whenever Rust cannot answer (the diagram
-  #   type is not ported, or it reports an error) the Ruby pipeline renders
-  #   the same source, so a failure is always the Ruby exception, never a
-  #   native one.
+  # - `auto` (default) -- Rust when the native library loads, Ruby otherwise.
+  #   Whenever Rust cannot answer (the diagram type is not ported, or it
+  #   reports an error) the Ruby pipeline renders the same source, so a
+  #   failure is always the Ruby exception, never a native one.
   # - `ruby` -- never touch the native runtime.
   # - `rust` -- require it: a missing library, an unported diagram type or a
   #   native error raises {Engine::PipelineError}. For CI jobs proving
@@ -115,7 +115,7 @@ module Etassia
       def native_render(source, options, strict:)
         lib = library
         if lib.nil?
-          return decline("etassia-native is not installed", strict: strict)
+          return decline("native engine is not available", strict: strict)
         end
 
         native_call(lib, source, options, strict)
@@ -130,7 +130,7 @@ module Etassia
       rescue EncodingError
         nil
       rescue ArgumentError
-        decline("etassia-native lacks render options", strict: strict)
+        decline("native engine lacks render options", strict: strict)
       end
 
       # Nil sends the caller to Ruby; strict mode refuses instead.
@@ -239,7 +239,8 @@ module Etassia
         return lib.render_dim(source) unless lib.nil?
 
         raise Engine::PipelineError,
-              "rendering a DIM document requires the etassia-native gem"
+              "rendering a DIM document requires the native engine " \
+              "(install a platform build of the etassia gem or set #{::Etassia::Native::LIBRARY_ENV})"
       end
 
       # The Native::Library, or nil. Probed once: `require` of an absent gem

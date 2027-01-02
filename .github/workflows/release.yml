@@ -6,9 +6,10 @@
 # lib/etassia/version.rb, so a bump travels in a Release PR like any other
 # change: version.rb and the CHANGELOG's `## [X.Y.Z] - YYYY-MM-DD` section,
 # merged through the required checks. This workflow verifies the checked main
-# head, builds the gem, pushes the tag vX.Y.Z and publishes it. Every write is
-# a no-op when an earlier run already made it (the tag exists, the gem version
-# exists), so a failed run is resumed by dispatching again.
+# head, builds the source gem and the five precompiled platform gems, pushes
+# the tag vX.Y.Z and publishes them. Every write is a no-op when an earlier
+# run already made it (the tag exists, the gem version exists), so a failed
+# run is resumed by dispatching again.
 name: release
 
 permissions:
@@ -38,7 +39,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
       - run: ruby scripts/check_changelog.rb "$NEXT_VERSION"
         env:
           NEXT_VERSION: ${{ inputs.next_version }}
@@ -51,26 +52,6 @@ jobs:
           echo "value=$target" >> "$GITHUB_OUTPUT"
         env:
           NEXT_VERSION: ${{ inputs.next_version }}
-
-  release:
-    name: publish gem
-    needs: [preflight]
-    permissions:
-      checks: read
-      contents: write
-      id-token: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      TARGET_VERSION: ${{ needs.preflight.outputs.target_version }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
-        with:
-          fetch-depth: 0
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3'
-
       - name: require the checked main head
         env:
           GH_TOKEN: ${{ github.token }}
@@ -81,16 +62,115 @@ jobs:
           ruby scripts/check_release_source.rb checked-main \
             "$GITHUB_SHA" "$main_sha" "$RUNNER_TEMP/check-runs.json"
 
+  build-platform:
+    name: Build platform gem (${{ matrix.platform }})
+    needs: [preflight]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - x86_64-linux
+          - aarch64-linux
+          - arm64-darwin
+          - x86_64-darwin
+          - x64-mingw-ucrt
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.1'
+          bundler-cache: false
+      - run: bundle install --jobs 4
+      - run: ruby scripts/fetch_engine.rb
+      - uses: oxidize-rb/actions/cross-gem@ec90b4aa48795518d79be3f5cc478d1d7ccd02a8  # v1
+        id: cross-gem
+        env:
+          ETASSIA_VENDOR_CDYLIB: "1"
+        with:
+          working-directory: .
+          platform: ${{ matrix.platform }}
+          ruby-versions: "4.1"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: cross-gem-${{ matrix.platform }}
+          path: pkg/*-${{ matrix.platform }}.gem
+          if-no-files-found: error
+
+  smoke:
+    name: Smoke ${{ matrix.platform }}
+    needs: [preflight, build-platform]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: x86_64-linux, os: ubuntu-22.04 }
+          - { platform: aarch64-linux, os: ubuntu-22.04-arm }
+          - { platform: arm64-darwin, os: macos-15 }
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
+        with:
+          name: "cross-gem-${{ matrix.platform }}"
+          path: pkg
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.1"
+      - run: |
+          set -euo pipefail
+          gem install --no-document pkg/etassia-*-${{ matrix.platform }}.gem
+          ruby -e '
+            require "etassia"
+            abort "native library missing" unless Etassia::Runtime.native?
+            src = "flowchart TD\n  A[Start] --> B[End]\n"
+            out = Etassia.render(src)
+            abort "empty render" if out.to_s.empty?
+            abort "render did not return SVG" unless out.start_with?("<svg")
+            puts "smoke OK: #{out.bytesize} bytes"'
+
+  release:
+    name: publish gems
+    needs: [preflight, build-platform, smoke]
+    permissions:
+      checks: read
+      contents: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TARGET_VERSION: ${{ needs.preflight.outputs.target_version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.1'
       - name: authenticate with RubyGems
         # RubyGems Trusted Publishing: the step exchanges the Actions id-token
         # (id-token: write above) for a short-lived push credential, matched
         # against the etassia/etassia release.yml publisher entry. No API-key
         # secret is used (with: api-token is deliberately absent).
         uses: rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a  # v2.1.0
-
-      - name: build gem
-        run: gem build etassia.gemspec --output "$RUNNER_TEMP/etassia-$TARGET_VERSION.gem"
-
+      - name: build source gem
+        run: |
+          mkdir -p "$RUNNER_TEMP/gems"
+          gem build etassia.gemspec --output \
+            "$RUNNER_TEMP/gems/etassia-$TARGET_VERSION.gem"
+      - name: download platform gems
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
+        with:
+          pattern: "cross-gem-*"
+          merge-multiple: true
+          path: ${{ runner.temp }}/gems
+      - name: verify gem set
+        run: |
+          set -euo pipefail
+          count=$(ls -1 "$RUNNER_TEMP/gems"/*.gem | wc -l)
+          [ "$count" -eq 6 ] || { echo "expected 6 gems, found $count" >&2; ls -l "$RUNNER_TEMP/gems"; exit 1; }
+          ls -l "$RUNNER_TEMP/gems"
       - name: push the release tag
         run: |
           tag="v$TARGET_VERSION"
@@ -102,23 +182,28 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag -a "$tag" -m "Release $tag" "$GITHUB_SHA"
           git push origin "refs/tags/$tag"
-
-      - name: publish gem
+      - name: publish gems
         run: |
-          if output=$(gem push "$RUNNER_TEMP/etassia-$TARGET_VERSION.gem" 2>&1); then
+          set +e
+          status=0
+          for gem_file in "$RUNNER_TEMP/gems"/*.gem; do
+            echo "Pushing $(basename "$gem_file")..."
+            output=$(gem push "$gem_file" 2>&1)
+            push_status=$?
             echo "$output"
-            exit 0
-          fi
-          # RubyGems rejects re-pushing a version (422). A re-dispatch after a
-          # run that published and then failed must not fail on the publish it
-          # already did.
-          if echo "$output" | grep -qE "already (exists|pushed)|Conflict|Repushing"; then
-            echo "etassia $TARGET_VERSION is already published; skipping the push"
-            exit 0
-          fi
-          echo "$output" >&2
-          exit 1
-
+            if [ "$push_status" -eq 0 ]; then
+              continue
+            fi
+            # RubyGems rejects re-pushing a version (422). A re-dispatch after a
+            # run that published and then failed must not fail on the publish it
+            # already did.
+            if echo "$output" | grep -qE "already (exists|pushed)|Conflict|Repushing"; then
+              echo "$(basename "$gem_file") is already published; skipping the push"
+              continue
+            fi
+            status=1
+          done
+          exit "$status"
       - name: remove publishing credentials
         if: always()
         run: rm -f "$HOME/.gem/credentials"

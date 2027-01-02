@@ -3,7 +3,7 @@
 
 # Native-run parity fuzz: generates random Mermaid sources with the same
 # seeded generators the mermaid-js differential fuzzers use and checks the
-# Rust runtime (the etassia-native binding over the C ABI) against the Ruby
+# Rust runtime (the native binding over the C ABI) against the Ruby
 # reference. The same source must render to the same SVG bytes through
 # both, and where the Ruby grammar rejects a source the Rust parser must
 # reject it too; any other outcome is a divergence, reported with the
@@ -39,7 +39,7 @@ require_relative "sequence_fuzz"
 begin
   require "etassia/native"
 rescue LoadError => e
-  abort "etassia-native is not loadable (set ETASSIA_NATIVE_LIB and " \
+  abort "native library is not loadable (set ETASSIA_NATIVE_LIB and " \
         "RUBYLIB): #{e.message}"
 end
 

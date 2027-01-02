@@ -12,3 +12,5 @@ rows:
   count: 26
 - file: tasks/benchmark.rake
   count: 9
+- file: tasks/native.rake
+  count: 2

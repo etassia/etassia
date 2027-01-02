@@ -34,13 +34,13 @@ jobs:
       - name: Setup Ruby (repo root, for example assets)
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '4.1'
           bundler-cache: true
           cache-version: 0
           working-directory: docs

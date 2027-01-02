@@ -3,13 +3,13 @@
 require "spec_helper"
 require_relative "../support/native_equality"
 
-# Runs only where `etassia-native` is installed and finds its shared library
+# Runs only where the native library is installed and findable
 # (the CI job `native-runtime`, or a local build via ETASSIA_NATIVE_LIB). It
 # proves the Rust runtime and the Ruby pipeline write the same SVG bytes for
 # the Mermaid corpus, one example per diagram type. Elsewhere it is skipped
 # and the Ruby path is the one the rest of the suite covers.
 RSpec.describe Etassia::Runtime do
-  skipped = described_class.native? ? false : "etassia-native not loadable"
+  skipped = described_class.native? ? false : "native library not loadable"
 
   it "loads the native runtime when ETASSIA_RUNTIME=rust demands it",
      skip: (ENV["ETASSIA_RUNTIME"] == "rust" ? false : "not demanded") do

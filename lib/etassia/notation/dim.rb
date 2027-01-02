@@ -10,8 +10,8 @@ module Etassia
     # a `dim` version and a `graph`.
     #
     # There is no Ruby DIM pipeline — layout and rendering live in the
-    # engine, which reaches them through etassia-native. The runtime
-    # routes DIM sources straight to the native engine; this plugin's
+    # native engine. The runtime routes DIM sources straight to the native
+    # engine; this plugin's
     # `parse` is reached only when ETASSIA_RUNTIME=ruby forced the Ruby
     # pipeline on, and it declines with the reason.
     module Dim
@@ -49,8 +49,9 @@ module Etassia
 
         Etassia::Dim::Document.parse(source)
         raise Engine::PipelineError,
-              "rendering a DIM document requires the etassia-native gem; " \
-              "the Ruby pipeline has no DIM renderer"
+              "rendering a DIM document requires the native engine " \
+              "(install a platform build of the etassia gem or set " \
+              "ETASSIA_NATIVE_LIB); the Ruby pipeline has no DIM renderer"
       end
 
       private

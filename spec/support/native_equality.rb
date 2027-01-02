@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Compares the Rust runtime's SVG with the Ruby pipeline's for Mermaid corpus
-# paths. Needs `etassia-native` loaded (see runtime_native_equality_spec.rb).
+# paths. Needs the native library loaded (see runtime_native_equality_spec.rb).
 require "etassia/notation/plantuml"
 # The external notations ride the registry opt-in, not the require.
 Etassia::Notation.register(Etassia::Notation::PlantUML) unless
