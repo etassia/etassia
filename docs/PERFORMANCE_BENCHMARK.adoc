@@ -18,13 +18,13 @@ or browser process). Every figure below comes from one run on one machine.
 
 == System Information
 
-*Benchmark Date:* 2027-01-02T12:20:54+08:00
+*Benchmark Date:* 2027-01-02T17:15:41+08:00
 
 *System Configuration:*
 
 * Ruby Version: 4.1.0
 * Platform: arm64-darwin27
-* Etassia Version: 0.1.6
+* Etassia Version: 0.3.7
 * Mermaid Version: 13.0.0 (deterministic Node API)
 * Node Version: v26.15.1
 * CPU: Apple M5 Max
@@ -51,32 +51,32 @@ Warm in-process render time per diagram (median, with p95 in parentheses):
 
 
       |flowchart
-      |8.95ms (p95 11.81ms)
-      |252us (p95 549us)
-      |35.6x slower
+      |8.41ms (p95 11.03ms)
+      |214us (p95 545us)
+      |39.2x slower
 
       |sequence
-      |4.47ms (p95 6.11ms)
-      |118us (p95 306us)
-      |37.8x slower
+      |4.38ms (p95 4.87ms)
+      |104us (p95 282us)
+      |42.2x slower
 
       |class
-      |4.26ms (p95 5.88ms)
-      |126us (p95 526us)
-      |33.9x slower
+      |4.15ms (p95 4.91ms)
+      |121us (p95 280us)
+      |34.4x slower
 
       |gantt
-      |4.92ms (p95 6.3ms)
-      |153us (p95 373us)
-      |32.2x slower
+      |4.72ms (p95 5.57ms)
+      |145us (p95 349us)
+      |32.5x slower
 
       |pie
-      |2.1ms (p95 2.9ms)
-      |56us (p95 150us)
-      |37.8x slower
+      |1.92ms (p95 2.68ms)
+      |49us (p95 173us)
+      |38.9x slower
 |===
 
-*Average median speedup:* 35.3x slower
+*Average median speedup:* 37.1x slower
 
 == Batch Rendering Performance
 
@@ -87,19 +87,19 @@ Performance rendering 50 diagrams:
 |Metric |Etassia |Mermaid.js
 
 |Total Time
-|270.65ms
-|8.55ms
+|253.02ms
+|6.53ms
 
 |Per Diagram
-|5.41ms
-|171us
+|5.06ms
+|131us
 
 |Throughput
-|184.7 diagrams/sec
-|5845.6 diagrams/sec
+|197.6 diagrams/sec
+|7654.5 diagrams/sec
 
 |Speedup
-|31.6x slower
+|38.7x slower
 |-
 |===
 
@@ -114,13 +114,13 @@ Fresh process startup (time to import and render the first flowchart, average):
 |Tool |Average Startup Time
 
 |Etassia
-|1.342s
+|1.404s
 
 |Mermaid.js
-|83.32ms
+|82.6ms
 |===
 
-*Startup speedup:* 16.1x slower
+*Startup speedup:* 17.0x slower
 
 == Memory Usage
 
@@ -131,10 +131,10 @@ Peak resident set size around one fresh render:
 |Tool |Peak RSS
 
 |Etassia
-|124.5 MiB (130564096 bytes)
+|122.4 MiB (128335872 bytes)
 
 |Mermaid.js
-|62.4 MiB (65437696 bytes)
+|61.9 MiB (64880640 bytes)
 |===
 
 
@@ -145,10 +145,10 @@ Peak resident set size around one fresh render:
 
 *Measured Results:*
 
-. *Rendering Speed:* 35.3x slower median warm rendering on average for single diagrams
-. *Batch Processing:* 31.6x slower for rendering 50 diagrams
-. *Startup Time (cold start):* 16.1x slower
-. *Peak RSS:* Etassia 124.5 MiB (130564096 bytes), Mermaid 62.4 MiB (65437696 bytes)
+. *Rendering Speed:* 37.1x slower median warm rendering on average for single diagrams
+. *Batch Processing:* 38.7x slower for rendering 50 diagrams
+. *Startup Time (cold start):* 17.0x slower
+. *Peak RSS:* Etassia 122.4 MiB (128335872 bytes), Mermaid 61.9 MiB (64880640 bytes)
 . *Dependencies:* No browser or Chromium required for either tool in this configuration
 
 === Architectural Differences
@@ -197,9 +197,9 @@ bundle exec rake benchmark:quick
 
 Measured against Mermaid 13.0.0 deterministic Node on this machine:
 
-* **35.3x slower** warm rendering, averaged over the sample diagrams above
-* **Cold start: 16.1x slower** than launching Mermaid in a fresh Node process
-* **Peak RSS:** Etassia 124.5 MiB (130564096 bytes), Mermaid 62.4 MiB (65437696 bytes)
+* **37.1x slower** warm rendering, averaged over the sample diagrams above
+* **Cold start: 17.0x slower** than launching Mermaid in a fresh Node process
+* **Peak RSS:** Etassia 122.4 MiB (128335872 bytes), Mermaid 61.9 MiB (64880640 bytes)
 * **In-process Ruby integration** (no Node.js required at render time)
 
 These are single-machine measurements from one run, not a general claim; reproduce
