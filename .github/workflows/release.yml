@@ -91,7 +91,11 @@ jobs:
         with:
           working-directory: .
           platform: ${{ matrix.platform }}
-          ruby-versions: "4.1"
+          # rb-sys-dock / rake-compiler-dock 1.12 cross-ruby table stops at
+          # 4.0. The gem has no Ruby C extension (the vendored cdylib loads
+          # through ffi), so packaging under 4.0 yields ABI-neutral platform
+          # gems; the smoke job runs them on Ruby 4.1.
+          ruby-versions: "4.0"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: cross-gem-${{ matrix.platform }}
