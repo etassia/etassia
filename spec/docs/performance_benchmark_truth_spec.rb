@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# rubocop:disable RSpec/ExampleLength
 require "spec_helper"
 require "yaml"
 
@@ -60,7 +61,16 @@ RSpec.describe PerformanceBenchmarkTruth do
   end
 
   it "dates the recorded benchmark run" do
-    expect(described_class.report).to include("*Benchmark Date:* 2026-12-30")
+    expect(described_class.report)
+      .to match(/\*Benchmark Date:\* \d{4}-\d{2}-\d{2}T/)
+  end
+
+  it "names the pinned Mermaid 13 deterministic Node comparison" do
+    expect(described_class.report).to include(
+      "* Mermaid Version: 13.0.0 (deterministic Node API)",
+      "* Node Version:",
+      "* Etassia Version:",
+    )
   end
 
   it "documents both runnable benchmark tasks" do
@@ -73,7 +83,18 @@ RSpec.describe PerformanceBenchmarkTruth do
   it "scopes the results to their measured evidence" do
     expect(described_class.report).to include(
       "single-machine measurements from one run",
+      "median",
+      "p95",
+      "peak resident set size",
+      "Peak RSS",
+    )
+  end
+
+  it "no longer carries the obsolete unmeasured-memory or mmdc claims" do
+    expect(described_class.report).not_to include(
       "Memory usage was not measured in this run",
+      "mermaid-cli",
+      "mmdc",
     )
   end
 
@@ -89,3 +110,4 @@ RSpec.describe PerformanceBenchmarkTruth do
     expect(described_class.surviving_unattributed_figures).to eq([])
   end
 end
+# rubocop:enable RSpec/ExampleLength

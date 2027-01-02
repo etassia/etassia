@@ -1,0 +1,4 @@
+cop: RSpec/LetBeforeExamples
+rows:
+- file: spec/rake/dsl_benchmark_spec.rb
+  count: 1

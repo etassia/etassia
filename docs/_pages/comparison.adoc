@@ -137,8 +137,8 @@ Mermaid `accTitle`/`accDescr`
   byte-identical Rust engine, plus Python and TypeScript bindings
 * Callable directly from Rails, Jekyll, and other Ruby applications (no
   dedicated integration layer built yet)
-* A dated Apple M2 run against mermaid-cli is published with reproduction
-  commands and scope limits (see Performance Benchmarks below)
+* A dated Apple M5 Max run against Mermaid 13 deterministic Node is published
+  with reproduction commands and scope limits (see Performance Benchmarks below)
 * YAML-based theme system (4 built-in themes plus custom themes)
 * Measured Mermaid.js syntax coverage: 1590/1590 valid corpus cases with
   PRs #531 and #529 (1554/1590 on main), plus 15 PlantUML families
@@ -181,9 +181,9 @@ Mermaid `accTitle`/`accDescr`
 
 **Limitations:**
 
-* Requires Node.js for CLI
-* Requires Puppeteer/Chrome for server rendering
-* Server-rendering memory was not measured in the linked report
+* Requires Node.js for the deterministic Node API used in the linked comparison
+* Browser/CLI rendering adds Puppeteer/Chrome overhead; the linked report uses the DOM-free Node API
+* Server-rendering peak RSS is measured in the linked report
 * Startup was measured only in the linked, single-machine report
 * Complex deployment (browser dependencies)
 * CSS-based theming (more complex)
@@ -251,11 +251,12 @@ Mermaid `accTitle`/`accDescr`
 === Performance Benchmarks
 
 The `benchmark:compare` and `benchmark:quick` rake tasks run against
-`Etassia.render`. One dated Apple M2 comparison with mermaid-cli, its method,
-and reproduction commands is published in the
-link:../../performance-benchmark/[Performance Benchmark report]. That report did
-not measure memory, and one machine's result is not a general performance
-guarantee or a comparison with PlantUML or Graphviz.
+`Etassia.render`. One dated Apple M5 Max comparison with Mermaid 13.0.0's
+deterministic Node API, its method, and reproduction commands is published in
+the link:../../performance-benchmark/[Performance Benchmark report]. It records
+median and p95 warm timings, fresh-process startup, batch throughput and peak
+RSS; one machine's result is not a general performance guarantee or a
+comparison with PlantUML or Graphviz.
 
 === Migration Paths
 

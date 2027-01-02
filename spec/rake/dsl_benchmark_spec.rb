@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
+# rubocop:disable Layout/LineLength, RSpec/ExampleLength, RSpec/LetBeforeExamples, RSpec/ScatteredLet, Style/TrailingCommaInHashLiteral
 require "spec_helper"
 require "rake"
 require "open3"
+require "rbconfig"
 require "tmpdir"
 require "fileutils"
 
@@ -11,7 +13,6 @@ require "fileutils"
 # Shell out to a fresh `ruby` process instead, loading only what the real
 # Rakefile loads before `tasks/*.rake` (a bare Etassia module via
 # lib/etassia/version.rb).
-#
 module BareEtassiaModuleHelper
   def run_against_bare_etassia_module(repo_root, ruby_after_load)
     script = <<~RUBY
@@ -24,32 +25,8 @@ module BareEtassiaModuleHelper
   end
 end
 
-# Puts a fake executable named `name` at the front of PATH for the duration of
-# the block, so any `system("<name> ...")` call in the code under test finds it
-# instead of the real tool. Used to simulate mmdc (or, with name: "ruby", the
-# subprocess Etassia's own startup benchmark shells out to) failing without
-# depending on the real tool's actual availability on the machine running specs.
-module FakeExecutableHelper
-  def with_fake_executable(name, exit_code: 1)
-    Dir.mktmpdir do |dir|
-      script_path = File.join(dir, name)
-      File.write(script_path, "#!/bin/sh\nexit #{exit_code}\n")
-      FileUtils.chmod("+x", script_path)
-
-      original_path = ENV.fetch("PATH", nil)
-      ENV["PATH"] = "#{dir}:#{original_path}"
-      begin
-        yield
-      ensure
-        ENV["PATH"] = original_path
-      end
-    end
-  end
-end
-
 RSpec.describe Rake::DSL, :aggregate_failures do
   include BareEtassiaModuleHelper
-  include FakeExecutableHelper
 
   let(:repo_root) { File.expand_path("../..", __dir__) }
 
@@ -87,14 +64,9 @@ RSpec.describe Rake::DSL, :aggregate_failures do
     end
   end
 
-  describe "#speedup_label" do
-    subject(:benchmarker) { PerformanceBenchmarker.new }
+  describe "benchmark helpers" do
+    subject(:benchmarker) { PerformanceBenchmarker.new(iterations: 3, startup_runs: 1) }
 
-    # PerformanceBenchmarker is defined once tasks/benchmark.rake is loaded.
-    # Loading it twice in this process (spec_helper already required 'etassia',
-    # so the load-order bug above does not apply here) would redefine the class
-    # harmlessly, but Rake tasks can only be defined once per
-    # Rake::Application -- load in a fresh one.
     around do |example|
       original_application = Rake.application
       Rake.application = Rake::Application.new
@@ -114,9 +86,50 @@ RSpec.describe Rake::DSL, :aggregate_failures do
       expect(benchmarker.send(:speedup_label, 0.5)).to eq("2.0x slower")
       expect(benchmarker.send(:speedup_label, 0.25)).to eq("4.0x slower")
     end
+
+    it "reports median and p95 from warm samples" do
+      stats = benchmarker.send(:stats_for, [0.004, 0.001, 0.003, 0.002])
+      expect(stats[:count]).to eq(4)
+      expect(stats[:median]).to eq(0.0025)
+      expect(stats[:p95]).to eq(0.004)
+    end
+
+    it "parses macOS maximum resident set size in bytes" do
+      output = "   123456  maximum resident set size\n   9999  peak memory footprint\n"
+      expect(benchmarker.send(:parse_peak_rss, output)).to eq(123_456)
+    end
+
+    it "parses Linux maximum resident set size in kilobytes" do
+      output = "\tMaximum resident set size (kbytes): 512\n"
+      expect(benchmarker.send(:parse_peak_rss, output)).to eq(524_288)
+    end
+
+    it "returns nil when no RSS line is present" do
+      expect(benchmarker.send(:parse_peak_rss, "no time output")).to be_nil
+    end
+
+    it "reports a plain note when peak RSS could not be measured" do
+      stub = Class.new(PerformanceBenchmarker) do
+        def mermaid_available? = false
+        def measure_peak_rss(_command) = nil
+      end.new(iterations: 1, startup_runs: 1)
+      expect(stub.send(:benchmark_memory_usage)).to eq(
+        { note: "Peak RSS was not measured in this run" },
+      )
+    end
+
+    it "reports measured peak RSS when /usr/bin/time output is available" do
+      stub = Class.new(PerformanceBenchmarker) do
+        def mermaid_available? = false
+        def measure_peak_rss(_command) = 104_857_600
+      end.new(iterations: 1, startup_runs: 1)
+      expect(stub.send(:benchmark_memory_usage)).to eq(
+        { etassia: { peak_rss_bytes: 104_857_600 } },
+      )
+    end
   end
 
-  describe "#benchmark_memory_usage" do
+  describe "Mermaid failure handling" do
     around do |example|
       original_application = Rake.application
       Rake.application = Rake::Application.new
@@ -126,109 +139,84 @@ RSpec.describe Rake::DSL, :aggregate_failures do
       Rake.application = original_application
     end
 
-    let(:available_benchmarker) do
+    let(:failing_benchmarker) do
       Class.new(PerformanceBenchmarker) do
-        def mermaid_cli_available?
-          true
+        def mermaid_available? = true
+
+        def capture_mermaid_worker(_mode, _argument) = nil
+
+        def etassia_samples(_source) = [0.001, 0.002, 0.001]
+
+        def batch_sources
+          ["graph TD\nA-->B\n", "pie\n  \"a\": 1\n"]
         end
-      end.new
-    end
-    let(:memory_usage) { available_benchmarker.send(:benchmark_memory_usage) }
-
-    it "reports no numbers, only that nothing was measured -- " \
-       "no hardcoded estimate" do
-      expect(memory_usage.keys).to eq([:note])
-      expect(memory_usage[:note])
-        .to eq("Memory usage was not measured in this run")
-    end
-  end
-
-  describe "mmdc failure handling" do
-    # with_fake_executable writes a #!/bin/sh script and relies on PATH-based
-    # lookup to shadow a real executable -- Windows has neither shebang
-    # execution nor bare-name PATH resolution the same way, so a fake "ruby"
-    # or "mmdc" placed at the front of PATH does not shadow the real one; it
-    # instead breaks Ruby's OWN subsequent subprocess calls (observed on CI:
-    # "The system cannot find the path specified" repeated for unrelated
-    # system() calls after the fake executable is installed). Same convention
-    # as spec/scripts/hardened_mmdc_spec.rb and
-    # spec/scripts/mermaid_diff_spec.rb.
-    before { skip("the harness is POSIX-only") if Gem.win_platform? }
-
-    around do |example|
-      original_application = Rake.application
-      Rake.application = Rake::Application.new
-      load File.expand_path("../../tasks/benchmark.rake", __dir__)
-      example.run
-    ensure
-      Rake.application = original_application
+      end.new(iterations: 3, startup_runs: 1)
     end
 
-    let(:failed_batch_results) do
+    it "reports no Mermaid timing for a single render when the worker fails" do
+      results = failing_benchmarker.send(:benchmark_single_renders)
+      expect(results).not_to be_empty
+      expect(results.values.map { |data| data[:mermaid_time] }).to all(be_nil)
+      expect(results.values.map { |data| data[:mermaid_stats] }).to all(be_nil)
+    end
+
+    it "omits mermaid_total from a batch render when the worker fails" do
+      results = failing_benchmarker.send(:benchmark_batch_renders)
+      expect(results[:etassia_total]).not_to be_nil
+      expect(results).not_to have_key(:mermaid_total)
+      expect(results).not_to have_key(:mermaid_per_diagram)
+    end
+
+    let(:failed_results) do
       {
         system_info: {
           ruby_version: "0", platform: "x", etassia_version: "0",
-          mermaid_cli_version: "unknown",
-          cpu_info: "x",
-          timestamp: Time.now.iso8601
+          mermaid_version: "not installed", node_version: "unknown",
+          cpu_info: "x", iterations: 1, startup_runs: 1,
+          timestamp: Time.now.iso8601,
         },
-        single_diagram: { flowchart: { etassia_time: 0.01,
-                                       mermaid_time: nil } },
+        single_diagram: {
+          flowchart: {
+            etassia_time: 0.01,
+            etassia_stats: { count: 1, mean: 0.01, median: 0.01, p95: 0.01 },
+            mermaid_time: nil,
+            mermaid_stats: nil,
+          },
+        },
         batch_rendering: {
           diagram_count: 50,
           etassia_total: 0.5,
           etassia_per_diagram: 0.01,
+          etassia_throughput: 100.0,
         },
-        memory_usage: {},
+        memory_usage: { note: "Peak RSS was not measured in this run" },
         startup_time: { etassia: 0.5, mermaid: nil },
       }
-    end
-
-    let(:single_results) do
-      with_fake_executable("mmdc") do
-        PerformanceBenchmarker.new.send(:benchmark_single_renders)
-      end
-    end
-
-    let(:batch_results) do
-      with_fake_executable("mmdc") do
-        PerformanceBenchmarker.new.send(:benchmark_batch_renders)
-      end
-    end
-
-    it "reports no mermaid timing for a single render when every mmdc " \
-       "invocation fails" do
-      expect(single_results).not_to be_empty
-      expect(single_results.values.map { |data| data[:mermaid_time] })
-        .to all(be_nil)
-    end
-
-    it "omits mermaid_total from a batch render when every mmdc " \
-       "invocation fails" do
-      expect(batch_results[:etassia_total]).not_to be_nil
-      expect(batch_results).not_to have_key(:mermaid_total)
-      expect(batch_results).not_to have_key(:mermaid_per_diagram)
     end
 
     it "generates a report from a failed batch without raising " \
        "(regression for the nil-division crash)" do
       expect do
-        PerformanceBenchmarker.new.send(:generate_report, failed_batch_results)
+        failing_benchmarker.send(:generate_report, failed_results)
       end.not_to raise_error
     end
 
     it "marks absent timings in the failed batch report as not measured" do
-      report = PerformanceBenchmarker.new.send(:generate_report,
-                                               failed_batch_results)
+      report = failing_benchmarker.send(:generate_report, failed_results)
       expect(report).to include("not measured")
+      expect(report).to include("Peak RSS was not measured in this run")
     end
 
     it "raises if the Etassia subprocess itself fails " \
        "(not an external-tool flake)" do
-      with_fake_executable("ruby") do
-        expect { PerformanceBenchmarker.new.send(:benchmark_startup_time) }
-          .to raise_error(/Etassia subprocess startup benchmark failed/)
-      end
+      stub = Class.new(PerformanceBenchmarker) do
+        def etassia_cold_command
+          [RbConfig.ruby, "-e", "exit 1"]
+        end
+      end.new(iterations: 1, startup_runs: 1)
+      expect { stub.send(:benchmark_startup_time) }
+        .to raise_error(/Etassia subprocess startup benchmark failed/)
     end
   end
 end
+# rubocop:enable Layout/LineLength, RSpec/ExampleLength, RSpec/LetBeforeExamples, RSpec/ScatteredLet, Style/TrailingCommaInHashLiteral

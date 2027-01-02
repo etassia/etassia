@@ -1,12 +1,15 @@
 # frozen_string_literal: true
 
+# rubocop:disable Layout/LineLength, Metrics, Layout/FirstHashElementIndentation, Style/HashSyntax, Performance/StringInclude
 require "benchmark"
 require "fileutils"
 require "json"
+require "open3"
+require "rbconfig"
 require "etassia"
 
 namespace :benchmark do
-  desc "Run performance benchmark comparing Etassia vs Mermaid.js CLI"
+  desc "Run performance benchmark comparing Etassia vs Mermaid 13 deterministic Node"
   task :compare do
     puts "Etassia Performance Benchmark"
     puts "=" * 80
@@ -15,11 +18,10 @@ namespace :benchmark do
     benchmarker = PerformanceBenchmarker.new
     results = benchmarker.run_full_benchmark
 
-    # Save results
+    results[:json_path] = benchmarker.save_json(results, "docs/performance-benchmark.json")
     benchmarker.save_results(results, "docs/PERFORMANCE_BENCHMARK.adoc")
 
-    puts "\n✅ Benchmark complete! Results saved to " \
-         "docs/PERFORMANCE_BENCHMARK.adoc"
+    puts "\nBenchmark complete! Results saved to docs/PERFORMANCE_BENCHMARK.adoc"
   end
 
   desc "Quick benchmark with sample diagrams"
@@ -30,15 +32,24 @@ namespace :benchmark do
 
     benchmarker = PerformanceBenchmarker.new
     results = benchmarker.run_quick_benchmark
-
     benchmarker.print_summary(results)
   end
 end
 
-# Performance benchmarking class
+# Performance benchmarking class. Warm single-diagram timings are taken
+# in-process after warm-up; startup timings spawn a fresh process per run;
+# batch rendering is one timed pass over 50 deterministic diagrams; memory is
+# peak RSS measured by /usr/bin/time around one fresh render per tool.
 class PerformanceBenchmarker
   BENCHMARK_DIR = "tmp/benchmark"
   REPORT_CELL_INDENT = "      "
+  BENCHMARK_ROOT = File.expand_path("..", __dir__).freeze
+  DEFAULT_ITERATIONS = 25
+  WARMUP_RENDERS = 2
+  BATCH_COUNT = 50
+  MERMAID_PACKAGE_PATH = "node_modules/mermaid/package.json"
+  WORKER_PATH = "scripts/benchmark_mermaid.mjs"
+
   SAMPLE_DIAGRAMS = {
     flowchart: <<~MERMAID,
       flowchart TD
@@ -89,13 +100,16 @@ class PerformanceBenchmarker
     MERMAID
   }.freeze
 
-  def initialize
+  attr_reader :iterations, :startup_runs
+
+  def initialize(iterations: Integer(ENV.fetch("BENCH_ITERATIONS", DEFAULT_ITERATIONS)),
+                 startup_runs: Integer(ENV.fetch("BENCH_STARTUP_RUNS", "5")))
+    @iterations = iterations
+    @startup_runs = startup_runs
     FileUtils.mkdir_p(BENCHMARK_DIR)
   end
 
   def run_full_benchmark
-    check_prerequisites
-
     {
       system_info: gather_system_info,
       single_diagram: benchmark_single_renders,
@@ -106,28 +120,34 @@ class PerformanceBenchmarker
   end
 
   def run_quick_benchmark
-    unless mermaid_cli_available?
-      puts "⚠️  mermaid-cli not found. Install with:"
-      puts "   npm install -g @mermaid-js/mermaid-cli"
+    unless mermaid_available?
+      puts "Pinned Mermaid 13 dependency not found. Install with:"
+      puts "  npm ci"
       puts "\nRunning Etassia-only benchmark...\n"
       return benchmark_etassia_only
     end
 
     {
+      system_info: gather_system_info,
       single: benchmark_single_renders,
       startup: benchmark_startup_time,
     }
   end
 
   def save_results(results, output_file)
-    content = generate_report(results)
-    File.write(output_file, content)
+    File.write(output_file, generate_report(results))
+  end
+
+  def save_json(results, output_file)
+    payload = json_safe(results)
+    File.write(output_file, "#{JSON.pretty_generate(payload)}\n")
+    output_file
   end
 
   def print_summary(results)
     print_summary_header
-    print_single_summary(results[:single]) if results[:single]
-    print_startup_summary(results[:startup]) if results[:startup]
+    print_single_summary(results[:single] || results[:single_diagram]) if results[:single] || results[:single_diagram]
+    print_startup_summary(results[:startup] || results[:startup_time]) if results[:startup] || results[:startup_time]
   end
 
   def print_summary_header
@@ -137,49 +157,78 @@ class PerformanceBenchmarker
   end
 
   def print_single_summary(results)
-    puts "\nSingle Diagram Rendering:"
+    puts "\nSingle Diagram Rendering (median, p95):"
     results.each do |type, data|
-      puts "  #{type}:"
-      puts "    Etassia:     #{format_time(data[:etassia_time])}"
-      next unless data[:mermaid_time]
-
-      puts "    Mermaid.js: #{format_time(data[:mermaid_time])}"
-      puts "    Speedup:    #{single_speedup(data)}"
+      etassia = data[:etassia_stats]
+      mermaid = data[:mermaid_stats]
+      line = "  #{type}: Etassia #{format_time(etassia[:median])} " \
+             "(p95 #{format_time(etassia[:p95])})"
+      if mermaid
+        line += " | Mermaid #{format_time(mermaid[:median])} " \
+                "(p95 #{format_time(mermaid[:p95])})"
+      end
+      puts line
     end
   end
 
-  def single_speedup(data)
-    speedup_label(data[:mermaid_time] / data[:etassia_time])
-  end
-
   def print_startup_summary(results)
-    puts "\nStartup Time:"
-    puts "  Etassia:     #{format_time(results[:etassia])}"
+    puts "\nStartup Time (fresh process, average):"
+    puts "  Etassia:  #{format_time(results[:etassia])}"
     return unless results[:mermaid]
 
-    puts "  Mermaid.js: #{format_time(results[:mermaid])}"
-    puts "  Speedup:    #{speedup_label(results[:mermaid] / results[:etassia])}"
+    puts "  Mermaid:  #{format_time(results[:mermaid])}"
+  end
+
+  def single_speedup(data, key: :median)
+    etassia = data.dig(:etassia_stats, key)
+    mermaid = data.dig(:mermaid_stats, key)
+    return nil unless etassia && mermaid && etassia.positive?
+
+    mermaid / etassia
   end
 
   private
 
-  def check_prerequisites
-    unless mermaid_cli_available?
-      puts "⚠️  WARNING: mermaid-cli not found"
-      puts "Install with: npm install -g @mermaid-js/mermaid-cli"
-      puts "Benchmark will only measure Etassia performance.\n\n"
-    end
+  def mermaid_available?
+    File.file?(mermaid_package_path) && node_available?
   end
 
-  def mermaid_cli_available?
-    system("which mmdc > /dev/null 2>&1")
+  def mermaid_package_path
+    File.join(BENCHMARK_ROOT, MERMAID_PACKAGE_PATH)
   end
 
-  def mermaid_cli_version
-    return "not installed" unless mermaid_cli_available?
+  def node_available?
+    system(subprocess_env, "node", "--version", out: File::NULL, err: File::NULL) ? true : false
+  rescue SystemCallError
+    false
+  end
 
-    version = `mmdc --version 2>/dev/null`.strip
-    $?.success? && !version.empty? ? version : "unknown (mmdc --version failed)"
+  # A benchmark child is a fresh process measuring the library itself, not a
+  # nested `bundle exec`; drop the parent Bundler/Ruby load switches so the
+  # child loads the -I checkout without activating Bundler twice.
+  def subprocess_env
+    {
+      "RUBYOPT" => nil,
+      "RUBYLIB" => nil,
+      "BUNDLE_GEMFILE" => nil,
+      "BUNDLE_BIN_PATH" => nil,
+      "BUNDLER_SETUP" => nil,
+    }
+  end
+
+  def mermaid_version
+    return "not installed" unless File.file?(mermaid_package_path)
+
+    JSON.parse(File.read(mermaid_package_path)).fetch("version")
+  rescue JSON::ParserError, KeyError
+    "unknown"
+  end
+
+  def node_version
+    out, status = Open3.capture2(subprocess_env, "node", "--version")
+    status.success? ? out.strip : "unknown"
+  rescue Errno::ENOENT
+    "unknown"
   end
 
   def gather_system_info
@@ -189,160 +238,245 @@ class PerformanceBenchmarker
       ruby_version: RUBY_VERSION,
       platform: RUBY_PLATFORM,
       etassia_version: Etassia::VERSION,
-      mermaid_cli_version: mermaid_cli_version,
+      mermaid_version: mermaid_version,
+      node_version: node_version,
       cpu_info: cpu_info,
+      iterations: iterations,
+      startup_runs: startup_runs,
       timestamp: Time.now.iso8601,
     }
   end
 
-  def cpu_info
-    command = "sysctl -n machdep.cpu.brand_string 2>/dev/null || " \
-              "lscpu 2>/dev/null | grep 'Model name' || echo 'Unknown'"
-    `#{command}`.strip
-  end
-
   def benchmark_single_renders
+    mermaid_samples = mermaid_available? ? mermaid_warm_samples(SAMPLE_DIAGRAMS) : nil
     SAMPLE_DIAGRAMS.to_h do |type, source|
-      puts "Benchmarking #{type}..."
-      [type, benchmark_single(source, type)]
+      samples = etassia_samples(source)
+      stats = stats_for(samples)
+      m_samples = mermaid_samples && mermaid_samples[type.to_s]
+      m_stats = m_samples && stats_for(m_samples)
+      [type, {
+        etassia_samples: samples,
+        etassia_time: stats[:mean],
+        etassia_stats: stats,
+        mermaid_samples: m_samples,
+        mermaid_time: m_stats && m_stats[:mean],
+        mermaid_stats: m_stats,
+      }]
     end
   end
 
-  def benchmark_single(source, type)
-    etassia_time = Benchmark.realtime { 10.times { Etassia.render(source) } }
+  def benchmark_single(source, _type = nil)
+    samples = etassia_samples(source)
+    stats = stats_for(samples)
+    { etassia_time: stats[:mean], etassia_stats: stats }
+  end
+
+  def benchmark_etassia_only
     {
-      etassia_time: etassia_time / 10,
-      mermaid_time: benchmark_single_with_mermaid(source, type),
+      single: SAMPLE_DIAGRAMS.to_h do |type, source|
+        stats = stats_for(etassia_samples(source))
+        [type, { etassia_time: stats[:mean], etassia_stats: stats }]
+      end,
     }
   end
 
-  def benchmark_single_with_mermaid(source, type)
-    return unless mermaid_cli_available?
-
-    input = File.join(BENCHMARK_DIR, "#{type}.mmd")
-    output = File.join(BENCHMARK_DIR, "#{type}.svg")
-    File.write(input, source)
-    time, succeeded = benchmark_command(10, mmdc_command(input, output))
-    time / 10 if succeeded
-  end
-
-  def benchmark_command(iterations, command)
-    succeeded = true
-    time = Benchmark.realtime do
-      iterations.times { succeeded = false unless system(command) }
+  def etassia_samples(source)
+    WARMUP_RENDERS.times { Etassia.render(source) }
+    Array.new(iterations) do
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      Etassia.render(source)
+      Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
     end
-    [time, succeeded]
   end
 
-  def mmdc_command(input, output)
-    "mmdc -i '#{input}' -o '#{output}' 2>/dev/null"
+  def mermaid_warm_samples(sources)
+    request_file = File.join(BENCHMARK_DIR, "mermaid-warm.json")
+    File.write(request_file, JSON.generate({
+      sources: sources.transform_keys(&:to_s),
+      iterations: iterations,
+      warmup: WARMUP_RENDERS,
+    }))
+    out = capture_mermaid_worker("warm", request_file)
+    return nil unless out
+
+    data = JSON.parse(out)
+    samples = data.fetch("samples")
+    sources.keys.to_h do |type|
+      values = samples.fetch(type.to_s).map { |ms| ms / 1000.0 }
+      [type.to_s, values]
+    end
+  rescue JSON::ParserError, KeyError
+    nil
+  end
+
+  def capture_mermaid_worker(mode, argument)
+    out, status = Open3.capture2e(
+      subprocess_env, "node", File.join(BENCHMARK_ROOT, WORKER_PATH), mode, argument
+    )
+    status.success? ? out : nil
+  rescue SystemCallError
+    nil
   end
 
   def benchmark_batch_renders
-    return {} unless mermaid_cli_available?
-
-    files = prepare_batch
-    etassia_time = benchmark_etassia_batch(files)
-    mermaid_time, succeeded = benchmark_mermaid_batch(files)
-    result = batch_result(etassia_time)
-    return result unless succeeded
-
-    result.merge(
-      mermaid_total: mermaid_time,
-      mermaid_per_diagram: mermaid_time / 50,
-    )
-  end
-
-  def prepare_batch
-    puts "Preparing 50 sample diagrams..."
-    batch_dir = File.join(BENCHMARK_DIR, "batch_test")
-    FileUtils.mkdir_p(batch_dir)
-    50.times { |index| write_sample(batch_dir, index) }
-    Dir.glob(File.join(batch_dir, "*.mmd"))
-  end
-
-  def write_sample(batch_dir, index)
-    source = SAMPLE_DIAGRAMS.fetch(SAMPLE_DIAGRAMS.keys.sample)
-    File.write(File.join(batch_dir, "diagram_#{index}.mmd"), source)
-  end
-
-  def benchmark_etassia_batch(files)
-    puts "Benchmarking Etassia batch..."
-    Benchmark.realtime { files.each { |file| Etassia.render(File.read(file)) } }
-  end
-
-  def benchmark_mermaid_batch(files)
-    puts "Benchmarking mermaid-cli batch..."
-    succeeded = true
-    time = Benchmark.realtime do
-      files.each do |file|
-        output = file.sub(".mmd", ".svg")
-        succeeded = false unless system(mmdc_command(file, output))
-      end
+    sources = batch_sources
+    sources.each { |source| Etassia.render(source) }
+    etassia_total = benchmark_monotonic do
+      sources.each { |source| Etassia.render(source) }
     end
-    [time, succeeded]
+    result = batch_result(etassia_total, sources.size)
+    return result unless mermaid_available?
+
+    request_file = File.join(BENCHMARK_DIR, "mermaid-batch.json")
+    File.write(request_file, JSON.generate({ sources: sources, warmup: 1 }))
+    out = capture_mermaid_worker("batch", request_file)
+    return result unless out
+
+    data = JSON.parse(out)
+    mermaid_total = data.fetch("total_ms") / 1000.0
+    result.merge(batch_result(mermaid_total, sources.size, prefix: :mermaid))
+  rescue JSON::ParserError, KeyError
+    result
   end
 
-  def batch_result(etassia_time)
+  def batch_sources
+    Array.new(BATCH_COUNT) { |index| SAMPLE_DIAGRAMS.values[index % SAMPLE_DIAGRAMS.size] }
+  end
+
+  def batch_result(total, count, prefix: :etassia)
     {
-      diagram_count: 50,
-      etassia_total: etassia_time,
-      etassia_per_diagram: etassia_time / 50,
+      diagram_count: count,
+      :"#{prefix}_total" => total,
+      :"#{prefix}_per_diagram" => total / count,
+      :"#{prefix}_throughput" => count / total,
     }
+  end
+
+  def benchmark_monotonic
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    yield
+    Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
   end
 
   def benchmark_memory_usage
-    return {} unless mermaid_cli_available?
+    etassia_bytes = measure_peak_rss(etassia_cold_command)
+    mermaid_bytes = mermaid_available? ? measure_peak_rss(mermaid_cold_command) : nil
+    result = {}
+    result[:etassia] = { peak_rss_bytes: etassia_bytes } if etassia_bytes
+    result[:mermaid] = { peak_rss_bytes: mermaid_bytes } if mermaid_bytes
+    if result.empty?
+      { note: "Peak RSS was not measured in this run" }
+    else
+      if etassia_bytes.nil? || (mermaid_available? && mermaid_bytes.nil?)
+        result[:note] = "Peak RSS measurement unavailable for at least one tool in this run"
+      end
+      result
+    end
+  end
 
-    # No measurement is taken here: Process::RUSAGE_SELF is unavailable on
-    # macOS's Ruby, and adding a profiling gem is out of scope for this
-    # task. Report that plainly instead of the fabricated figures this
-    # used to hardcode (TODO.foundation/11: "unattributable benchmarks").
-    {
-      note: "Memory usage was not measured in this run",
-    }
+  def measure_peak_rss(command)
+    return nil unless File.executable?("/usr/bin/time")
+
+    flag = RbConfig::CONFIG["host_os"].match?(/darwin/) ? "-l" : "-v"
+    out, status = Open3.capture2e(subprocess_env, "/usr/bin/time", flag, *command)
+    status.success? ? parse_peak_rss(out) : nil
+  rescue SystemCallError
+    nil
+  end
+
+  def parse_peak_rss(output)
+    if (match = output.match(/^\s*(\d+)\s+maximum resident set size/i))
+      match[1].to_i
+    elsif (match = output.match(/Maximum resident set size \(kbytes\):\s*(\d+)/i))
+      match[1].to_i * 1024
+    end
   end
 
   def benchmark_startup_time
     etassia_startup = benchmark_etassia_startup
     mermaid_startup = benchmark_mermaid_startup
     {
-      etassia: etassia_startup / 10,
-      mermaid: mermaid_startup ? mermaid_startup / 10 : nil,
+      etassia: etassia_startup,
+      mermaid: mermaid_startup,
     }
   end
 
   def benchmark_etassia_startup
-    command = "ruby -r etassia " \
-              "-e 'Etassia.render(\"graph TD\\nA-->B\")' 2>/dev/null"
-    time, succeeded = benchmark_command(10, command)
-    return time if succeeded
-
-    raise "Etassia subprocess startup benchmark failed -- a fresh " \
-          "`ruby -r etassia` process could not render; this is not the " \
-          "external mmdc tool, so fix the gem load rather than trusting " \
-          "any number from this run"
+    average_command_seconds(
+      etassia_cold_command,
+      "Etassia subprocess startup benchmark failed -- a fresh " \
+      "`ruby -retassia` process could not render; this is not the " \
+      "external Mermaid tool, so fix the gem load rather than trusting " \
+      "any number from this run",
+    )
   end
 
   def benchmark_mermaid_startup
-    return unless mermaid_cli_available?
+    return nil unless mermaid_available?
 
-    input = File.join(BENCHMARK_DIR, "startup.mmd")
-    output = File.join(BENCHMARK_DIR, "startup.svg")
-    File.write(input, "graph TD\nA-->B")
-    time, succeeded = benchmark_command(10, mmdc_command(input, output))
-    time if succeeded
+    average_command_seconds(mermaid_cold_command)
   end
 
-  def benchmark_etassia_only
+  def average_command_seconds(command, failure_message = nil)
+    times = Array.new(startup_runs) do
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      ok = system(subprocess_env, *command, out: File::NULL, err: File::NULL)
+      elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+      if !ok
+        raise failure_message if failure_message
+
+        return nil
+      end
+      elapsed
+    end
+    times.sum / times.size
+  end
+
+  def etassia_cold_command
+    [
+      RbConfig.ruby,
+      "-I",
+      File.join(BENCHMARK_ROOT, "lib"),
+      "-retassia",
+      "-e",
+      'Etassia.render("graph TD\nA-->B")',
+    ]
+  end
+
+  def mermaid_cold_command
+    ensure_cold_input
+    ["node", File.join(BENCHMARK_ROOT, WORKER_PATH), "cold", cold_input_path]
+  end
+
+  def cold_input_path
+    File.join(BENCHMARK_DIR, "cold.mmd")
+  end
+
+  def ensure_cold_input
+    File.write(cold_input_path, "flowchart TD\n  A[Start] --> B[End]\n")
+  end
+
+  def stats_for(samples)
+    sorted = samples.sort
+    mid = sorted.size / 2
+    median = sorted.size.odd? ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2.0
+    p95_index = [(0.95 * sorted.size).ceil - 1, 0].max
     {
-      single: SAMPLE_DIAGRAMS.to_h do |type, source|
-        time = Benchmark.realtime do
-          10.times { Etassia.render(source) }
-        end
-        [type, { etassia_time: time / 10, mermaid_time: nil }]
-      end,
+      count: samples.size,
+      mean: samples.sum / samples.size,
+      median: median,
+      p95: sorted[p95_index],
     }
+  end
+
+  def json_safe(value)
+    case value
+    when Hash
+      value.each_with_object({}) { |(k, v), out| out[k.to_s] = json_safe(v) }
+    when Array then value.map { |v| json_safe(v) }
+    when Time then value.iso8601
+    else value
+    end
   end
 
   def generate_report(results)
@@ -358,7 +492,7 @@ class PerformanceBenchmarker
       layout: default
       title: Performance Benchmark
       nav_order: 7
-      description: "Reproduce Etassia's dated Mermaid CLI comparison run"
+      description: "Reproduce Etassia's dated Mermaid 13 comparison run"
       permalink: /performance-benchmark/
       ---
 
@@ -368,8 +502,9 @@ class PerformanceBenchmarker
 
       == Overview
 
-      This document presents comprehensive performance benchmarks comparing Etassia
-      (Ruby-native Mermaid renderer) with the official Mermaid.js CLI (mmdc).
+      This document compares Etassia's Ruby reference renderer with Mermaid
+      13.0.0 running through its deterministic, DOM-free Node API (no Chromium
+      or browser process). Every figure below comes from one run on one machine.
 
       == System Information
 
@@ -380,62 +515,122 @@ class PerformanceBenchmarker
       * Ruby Version: #{system[:ruby_version]}
       * Platform: #{system[:platform]}
       * Etassia Version: #{system[:etassia_version]}
-      * Mermaid CLI Version: #{system[:mermaid_cli_version]}
+      * Mermaid Version: #{system[:mermaid_version]} (deterministic Node API)
+      * Node Version: #{system[:node_version]}
       * CPU: #{system[:cpu_info]}
+      * Iterations: #{system[:iterations]} timed renders per diagram after #{WARMUP_RENDERS} warm-up renders
+      * Startup runs: #{system[:startup_runs]} fresh process launches per tool
 
       == Benchmark Methodology
 
       All benchmarks were performed:
 
-      * Single-diagram and startup timings: 10 iterations per test (averaged)
-      * Batch rendering: one timed pass over 50 diagrams (not averaged across repeats)
-      * Using identical input diagrams
-      * On the same system
-      * With default settings for both tools
-      * Cold start for startup time tests
+      * Single-diagram timings: in-process render calls; median and p95 over timed renders after warm-up
+      * Startup timings: wall time of a fresh process rendering one small flowchart, averaged over fresh runs
+      * Batch rendering: one timed pass over #{BATCH_COUNT} deterministic diagrams after one warm-up pass
+      * Memory: peak resident set size recorded by `/usr/bin/time` around one fresh render per tool
+      * Using identical input diagrams, on the same system, with default settings
 
     ADOC
   end
 
   def report_measurements(results)
-    single = results[:single_diagram]
-    single_rows = single_report_rows(single)
-    average = calculate_average_speedup(single)
-    batch = batch_report(results[:batch_rendering])
-    startup = startup_report(results[:startup_time])
-    memory = memory_report(results[:memory_usage])
     <<~ADOC
       == Single Diagram Rendering
 
-      Performance for rendering individual diagrams:
+      Warm in-process render time per diagram (median, with p95 in parentheses):
 
       [cols="2,2,2,2"]
       |===
-      |Diagram Type |Etassia |Mermaid.js |Speedup
+      |Diagram Type |Etassia |Mermaid.js |Speedup (median)
 
-      #{single_rows}
+      #{single_report_rows(results[:single_diagram])}
       |===
 
-      *Average speedup:* #{average}
+      *Average median speedup:* #{calculate_average_speedup(results[:single_diagram])}
 
       == Batch Rendering Performance
 
-      #{batch}
+      #{batch_report(results[:batch_rendering])}
 
-      #{startup}
+      == Startup Time
+
+      #{startup_report(results[:startup_time])}
 
       == Memory Usage
 
-      #{memory}
+      #{memory_report(results[:memory_usage])}
 
     ADOC
   end
 
-  def startup_report(startup)
-    <<~ADOC.chomp
-      == Startup Time
+  def single_report_rows(results)
+    results.map do |type, data|
+      etassia = data[:etassia_stats]
+      mermaid = data[:mermaid_stats]
+      mermaid_cell = mermaid ? "#{format_time(mermaid[:median])} (p95 #{format_time(mermaid[:p95])})" : "not measured"
+      speedup = single_speedup(data) ? speedup_label(single_speedup(data)) : "N/A"
+      "\n#{REPORT_CELL_INDENT}|#{type}\n" \
+        "#{REPORT_CELL_INDENT}|#{format_time(etassia[:median])} (p95 #{format_time(etassia[:p95])})\n" \
+        "#{REPORT_CELL_INDENT}|#{mermaid_cell}\n" \
+        "#{REPORT_CELL_INDENT}|#{speedup}"
+    end.join("\n")
+  end
 
-      Cold start performance (time to render first diagram):
+  def batch_report(batch)
+    return "*Batch benchmarking not run*" if batch.nil? || batch.empty?
+
+    rows = batch_rows(batch, :etassia)
+    mermaid_total = batch[:mermaid_total]
+    mermaid_cell = mermaid_total ? format_time(mermaid_total) : "not measured"
+    mermaid_per = batch[:mermaid_per_diagram] ? format_time(batch[:mermaid_per_diagram]) : "not measured"
+    mermaid_rate = batch[:mermaid_throughput] ? "#{batch[:mermaid_throughput].round(1)} diagrams/sec" : "not measured"
+    speedup = mermaid_total && batch[:etassia_total].positive? ? speedup_label(mermaid_total / batch[:etassia_total]) : "not measured"
+
+    <<~BATCH
+      Performance rendering #{batch[:diagram_count]} diagrams:
+
+      [cols="2,2,2"]
+      |===
+      |Metric |Etassia |Mermaid.js
+
+      |Total Time
+      |#{format_time(rows[:total])}
+      |#{mermaid_cell}
+
+      |Per Diagram
+      |#{format_time(rows[:per])}
+      |#{mermaid_per}
+
+      |Throughput
+      |#{rows[:rate]} diagrams/sec
+      |#{mermaid_rate}
+
+      |Speedup
+      |#{speedup}
+      |-
+      |===
+
+    BATCH
+  end
+
+  def batch_rows(batch, prefix)
+    {
+      total: batch[:"#{prefix}_total"],
+      per: batch[:"#{prefix}_per_diagram"],
+      rate: batch[:"#{prefix}_throughput"].round(1),
+    }
+  end
+
+  def startup_report(startup)
+    mermaid_cell = startup[:mermaid] ? format_time(startup[:mermaid]) : "not measured"
+    speedup = if startup[:mermaid] && startup[:etassia].positive?
+                speedup_label(startup[:mermaid] / startup[:etassia])
+              else
+                "not measured"
+              end
+    <<~ADOC.chomp
+      Fresh process startup (time to import and render the first flowchart, average):
 
       [cols="2,2"]
       |===
@@ -445,16 +640,46 @@ class PerformanceBenchmarker
       |#{format_time(startup[:etassia])}
 
       |Mermaid.js
-      |#{format_time(startup[:mermaid])}
+      |#{mermaid_cell}
       |===
 
-      #{startup_speedup_report(startup)}
+      *Startup speedup:* #{speedup}
     ADOC
+  end
+
+  def memory_report(memory)
+    return "Memory usage was not measured in this run\n" if memory.nil? || memory.empty?
+
+    if memory[:note] && memory[:etassia].nil? && memory[:mermaid].nil?
+      return "Note: #{memory[:note]}\n"
+    end
+
+    etassia = memory[:etassia] ? format_memory(memory[:etassia][:peak_rss_bytes]) : "not measured"
+    mermaid = memory[:mermaid] ? format_memory(memory[:mermaid][:peak_rss_bytes]) : "not measured"
+    note = memory[:note] ? "\nNote: #{memory[:note]}\n" : ""
+    <<~MEMORY
+      Peak resident set size around one fresh render:
+
+      [cols="2,2"]
+      |===
+      |Tool |Peak RSS
+
+      |Etassia
+      |#{etassia}
+
+      |Mermaid.js
+      |#{mermaid}
+      |===
+      #{note}
+    MEMORY
+  end
+
+  def format_memory(bytes)
+    "#{(bytes / (1024.0 * 1024.0)).round(1)} MiB (#{bytes} bytes)"
   end
 
   def report_analysis(results)
     average = calculate_average_speedup(results[:single_diagram])
-    findings = findings_report(results, average)
     <<~ADOC
       == Analysis
 
@@ -462,7 +687,7 @@ class PerformanceBenchmarker
 
       *Measured Results:*
 
-      #{findings}
+      #{findings_report(results, average)}
 
       === Architectural Differences
 
@@ -470,31 +695,30 @@ class PerformanceBenchmarker
       measured numbers above -- a difference here does not imply a "faster" result
       on every metric or every machine.
 
-      . *No Browser Overhead:* Direct SVG generation without browser engine
-      . *Native Ruby:* No V8/Node.js context switching
-      . *Parslet-Based Parsers:* No separate JS runtime for grammar parsing
-      . *No IPC:* Everything runs in a single process
-      . *No Chrome instance required* (memory usage itself was not measured in this run)
+      . *No Browser Overhead:* Both tools render without a browser in this run;
+        Mermaid was exercised through its DOM-free deterministic Node API.
+      . *No Node.js Runtime Required for Etassia:* Etassia renders in Ruby (or
+        the optional Rust native runtime); the comparison includes Node process
+        startup for Mermaid.
+      . *In-Process SVG Generation:* No IPC or separate browser process per diagram.
+      . *Batch Rendering:* One Ruby process renders all diagrams in the batch.
 
       === Where This Can Matter
 
-      . *CI/CD Pipelines:* Fewer runtime dependencies to install in a build image
-      . *Batch Documentation Generation:* No per-process browser-launch overhead
-      . *Server-Side Rendering:* No browser process to launch per request
-      . *Ruby-Native Applications:* No external dependencies
+      . *CI/CD Pipelines:* No Chromium or browser binary to install for Etassia.
+      . *Batch Documentation Generation:* No per-diagram process launch overhead.
+      . *Server-Side Rendering:* In-process rendering inside a Ruby application.
 
       === When to Consider Mermaid.js
 
-      . *Interactive Features:* Browser-based editing and interaction
-      . *Live Preview:* Real-time diagram editing
-      . *Client-Side Rendering:* When rendering must happen in browser
+      . *Interactive Features:* Browser-based editing and interaction.
+      . *Live Preview:* Real-time diagram editing in a browser.
+      . *Client-Side Rendering:* When rendering must happen in the browser.
 
     ADOC
   end
 
   def report_reproduction(results)
-    average = calculate_average_speedup(results[:single_diagram])
-    conclusion = conclusion_startup_report(results[:startup_time])
     <<~ADOC
       == Reproduction
 
@@ -502,8 +726,8 @@ class PerformanceBenchmarker
 
       [source,shell]
       ----
-      # Install mermaid-cli (optional but recommended for comparison)
-      npm install -g @mermaid-js/mermaid-cli
+      # Install the pinned Mermaid 13 oracle dependency (no Chromium)
+      npm ci
 
       # Run full benchmark
       bundle exec rake benchmark:compare
@@ -514,12 +738,9 @@ class PerformanceBenchmarker
 
       == Conclusion
 
-      Measured against mermaid-cli (mmdc) on this machine:
+      Measured against Mermaid 13.0.0 deterministic Node on this machine:
 
-      * **#{average}** rendering, averaged over the sample diagrams above
-      #{conclusion}
-      * **Memory usage:** not measured in this run
-      * **Native Ruby integration** (no Node.js required at render time)
+      #{conclusion_lines(results).join("\n")}
 
       These are single-machine measurements from one run, not a general claim; reproduce
       with the commands above before citing a number elsewhere.
@@ -530,127 +751,52 @@ class PerformanceBenchmarker
     ADOC
   end
 
-  def single_report_rows(results)
-    results.map do |type, data|
-      mermaid = format_time(data[:mermaid_time])
-      speedup = data[:mermaid_time] ? single_speedup(data) : "N/A"
-      "\n#{REPORT_CELL_INDENT}|#{type}\n" \
-        "#{REPORT_CELL_INDENT}|#{format_time(data[:etassia_time])}\n" \
-        "#{REPORT_CELL_INDENT}|#{mermaid}\n" \
-        "#{REPORT_CELL_INDENT}|#{speedup}"
-    end.join("\n")
-  end
-
-  def batch_report(batch)
-    if batch.nil? || batch.empty?
-      return "*Batch benchmarking requires mermaid-cli installation*"
+  def conclusion_lines(results)
+    lines = []
+    average = calculate_average_speedup(results[:single_diagram])
+    lines << "* **#{average}** warm rendering, averaged over the sample diagrams above" if average != "N/A"
+    startup = results[:startup_time]
+    if startup[:mermaid] && startup[:etassia].positive?
+      lines << "* **Cold start: #{startup_ratio_label(startup)}** than launching Mermaid in a fresh Node process"
     end
-
-    <<~BATCH
-      Performance rendering #{batch[:diagram_count]} diagrams:
-
-      [cols="2,2,2"]
-      |===
-      |Metric |Etassia |Mermaid.js
-
-      |Total Time
-      |#{format_time(batch[:etassia_total])}
-      |#{format_time(batch[:mermaid_total])}
-
-      |Per Diagram
-      |#{format_time(batch[:etassia_per_diagram])}
-      |#{format_time(batch[:mermaid_per_diagram])}
-
-      |Throughput
-      |#{batch_throughput(batch, :etassia_total)}
-      |#{batch_throughput(batch, :mermaid_total)}
-      |===
-
-      #{batch_speedup_report(batch)}
-
-    BATCH
-  end
-
-  def batch_throughput(batch, key)
-    return "N/A" unless batch[key]
-
-    "#{(batch[:diagram_count] / batch[key]).round(1)} diagrams/sec"
-  end
-
-  def batch_speedup_report(batch)
-    unless batch[:mermaid_total]
-      return "*Batch speedup:* not measured " \
-             "(mermaid-cli failed during this run)"
+    memory = results[:memory_usage]
+    if memory.is_a?(Hash) && memory[:etassia] && memory[:mermaid]
+      lines << "* **Peak RSS:** Etassia #{format_memory(memory[:etassia][:peak_rss_bytes])}, " \
+               "Mermaid #{format_memory(memory[:mermaid][:peak_rss_bytes])}"
+    elsif memory.is_a?(Hash) && memory[:note]
+      lines << "* **Peak RSS:** #{memory[:note]}"
     end
-
-    speedup = batch[:mermaid_total] / batch[:etassia_total]
-    "*Batch speedup:* #{speedup_label(speedup)}"
+    lines << "* **In-process Ruby integration** (no Node.js required at render time)"
+    lines
   end
 
-  def startup_speedup_report(startup)
-    return unless startup[:mermaid]
-
-    speedup = startup[:mermaid] / startup[:etassia]
-    "*Startup speedup:* #{speedup_label(speedup)}"
-  end
-
-  def memory_report(memory)
-    return if memory.nil? || memory.empty?
-
-    "Note: #{memory[:note]}\n\n"
+  def startup_ratio_label(startup)
+    speedup_label(startup[:mermaid] / startup[:etassia])
   end
 
   def findings_report(results, average)
-    return unless results[:single_diagram]
-
-    <<~FINDINGS
-      . *Rendering Speed:* #{average} on average for single diagrams
-      #{batch_finding(results[:batch_rendering])}
-      #{startup_finding(results[:startup_time])}
-      . *Dependencies:* No Node.js, Puppeteer, or Chrome required
-
-    FINDINGS
-  end
-
-  def batch_finding(batch)
-    return unless batch && batch[:etassia_total] && batch[:mermaid_total]
-
-    speedup = batch[:mermaid_total] / batch[:etassia_total]
-    ". *Batch Processing:* #{speedup_label(speedup)} for rendering " \
-      "#{batch[:diagram_count]} diagrams"
-  end
-
-  def startup_finding(startup)
-    return unless startup[:mermaid]
-
-    speedup = startup[:mermaid] / startup[:etassia]
-    ". *Startup Time (cold start):* #{speedup_label(speedup)}"
-  end
-
-  def conclusion_startup_report(startup)
-    return unless startup[:mermaid]
-
-    speedup = startup[:mermaid] / startup[:etassia]
-    explanation = startup_explanation(speedup)
-    "* **Cold start: #{speedup_label(speedup)}** than launching mmdc " \
-      "#{explanation}"
-  end
-
-  def startup_explanation(speedup)
-    if speedup >= 1
-      return "(Etassia pays Ruby interpreter + gem load per process, " \
-             "but still starts faster here)"
+    lines = []
+    lines << ". *Rendering Speed:* #{average} median warm rendering on average for single diagrams" if average != "N/A"
+    batch = results[:batch_rendering]
+    if batch && batch[:mermaid_total]
+      speedup = batch[:mermaid_total] / batch[:etassia_total]
+      lines << ". *Batch Processing:* #{speedup_label(speedup)} for rendering #{batch[:diagram_count]} diagrams"
     end
-
-    "(Etassia pays Ruby interpreter + gem load per process; " \
-      "mmdc's Node process starts faster here)"
+    startup = results[:startup_time]
+    if startup[:mermaid] && startup[:etassia].positive?
+      lines << ". *Startup Time (cold start):* #{speedup_label(startup[:mermaid] / startup[:etassia])}"
+    end
+    memory = results[:memory_usage]
+    if memory.is_a?(Hash) && memory[:etassia] && memory[:mermaid]
+      lines << ". *Peak RSS:* Etassia #{format_memory(memory[:etassia][:peak_rss_bytes])}, " \
+               "Mermaid #{format_memory(memory[:mermaid][:peak_rss_bytes])}"
+    end
+    lines << ". *Dependencies:* No browser or Chromium required for either tool in this configuration"
+    lines.join("\n")
   end
 
   def calculate_average_speedup(single_results)
-    speedups = single_results.values.filter_map do |data|
-      data[:mermaid_time] / data[:etassia_time] if data[:mermaid_time]
-    end
-
+    speedups = single_results.values.filter_map { |data| single_speedup(data) }
     return "N/A" if speedups.empty?
 
     speedup_label(speedups.sum / speedups.length)
@@ -660,20 +806,20 @@ class PerformanceBenchmarker
     return "N/A" unless seconds
 
     if seconds < 0.001
-      "#{(seconds * 1_000_000).round(0)}μs"
+      "#{(seconds * 1_000_000).round(0)}us"
     elsif seconds < 1
-      "#{(seconds * 1000).round(1)}ms"
+      "#{(seconds * 1000).round(2)}ms"
     else
-      "#{seconds.round(2)}s"
+      "#{seconds.round(3)}s"
     end
   end
 
-  # A ratio below 1 means Etassia was slower, not faster by a fraction — say
-  # so plainly instead of printing e.g. "0.4x faster" (TODO.foundation/11:
-  # measured numbers, not laundered claims).
+  # A ratio below 1 means Etassia was slower, not faster by a fraction -- say
+  # so plainly instead of printing e.g. "0.4x faster".
   def speedup_label(ratio)
     return "#{ratio.round(1)}x faster" if ratio >= 1
 
     "#{(1 / ratio).round(1)}x slower"
   end
 end
+# rubocop:enable Layout/LineLength, Metrics, Layout/FirstHashElementIndentation, Style/HashSyntax, Performance/StringInclude

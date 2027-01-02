@@ -22,9 +22,10 @@ Welcome to Etassia, a deterministic diagram rendering library that converts Merm
 === No Browser Dependency
 * No headless browser launch required
 * Suitable for serverless environments
-* A dated Apple M2 comparison run and its reproduction commands are published in
-  the link:performance-benchmark/[Performance Benchmark report]; memory was not
-  measured, and the report does not generalize one machine's timings
+* A dated Apple M5 Max comparison run and its reproduction commands are published in
+  the link:performance-benchmark/[Performance Benchmark report]; the report records
+  median and p95 warm timings, cold-process startup, batch throughput and peak RSS,
+  and does not generalize one machine's timings
 
 === Diagram Support
 * 24 Mermaid diagram types registered (compatibility varies by type; see the compatibility page)

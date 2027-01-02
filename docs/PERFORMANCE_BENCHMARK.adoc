@@ -2,7 +2,7 @@
 layout: default
 title: Performance Benchmark
 nav_order: 7
-description: "Reproduce Etassia's dated Mermaid CLI comparison run"
+description: "Reproduce Etassia's dated Mermaid 13 comparison run"
 permalink: /performance-benchmark/
 ---
 
@@ -12,68 +12,71 @@ permalink: /performance-benchmark/
 
 == Overview
 
-This document presents comprehensive performance benchmarks comparing Etassia
-(Ruby-native Mermaid renderer) with the official Mermaid.js CLI (mmdc).
+This document compares Etassia's Ruby reference renderer with Mermaid
+13.0.0 running through its deterministic, DOM-free Node API (no Chromium
+or browser process). Every figure below comes from one run on one machine.
 
 == System Information
 
-*Benchmark Date:* 2026-12-30T23:59:01+08:00
+*Benchmark Date:* 2027-01-02T12:20:54+08:00
 
 *System Configuration:*
 
-* Ruby Version: 4.0.7
-* Platform: arm64-darwin23
-* Etassia Version: 0.1.2
-* Mermaid CLI Version: 11.12.0
-* CPU: Apple M1 Max
+* Ruby Version: 4.1.0
+* Platform: arm64-darwin27
+* Etassia Version: 0.1.6
+* Mermaid Version: 13.0.0 (deterministic Node API)
+* Node Version: v26.15.1
+* CPU: Apple M5 Max
+* Iterations: 25 timed renders per diagram after 2 warm-up renders
+* Startup runs: 5 fresh process launches per tool
 
 == Benchmark Methodology
 
 All benchmarks were performed:
 
-* Single-diagram and startup timings: 10 iterations per test (averaged)
-* Batch rendering: one timed pass over 50 diagrams (not averaged across repeats)
-* Using identical input diagrams
-* On the same system
-* With default settings for both tools
-* Cold start for startup time tests
+* Single-diagram timings: in-process render calls; median and p95 over timed renders after warm-up
+* Startup timings: wall time of a fresh process rendering one small flowchart, averaged over fresh runs
+* Batch rendering: one timed pass over 50 deterministic diagrams after one warm-up pass
+* Memory: peak resident set size recorded by `/usr/bin/time` around one fresh render per tool
+* Using identical input diagrams, on the same system, with default settings
 
 == Single Diagram Rendering
 
-Performance for rendering individual diagrams:
+Warm in-process render time per diagram (median, with p95 in parentheses):
 
 [cols="2,2,2,2"]
 |===
-|Diagram Type |Etassia |Mermaid.js |Speedup
+|Diagram Type |Etassia |Mermaid.js |Speedup (median)
 
 
       |flowchart
-      |222.0ms
-      |10.01s
-      |45.1x faster
+      |8.95ms (p95 11.81ms)
+      |252us (p95 549us)
+      |35.6x slower
 
       |sequence
-      |11.8ms
-      |2.74s
-      |231.3x faster
+      |4.47ms (p95 6.11ms)
+      |118us (p95 306us)
+      |37.8x slower
 
       |class
-      |14.8ms
-      |2.07s
-      |140.3x faster
+      |4.26ms (p95 5.88ms)
+      |126us (p95 526us)
+      |33.9x slower
 
       |gantt
-      |14.0ms
-      |2.7s
-      |192.2x faster
+      |4.92ms (p95 6.3ms)
+      |153us (p95 373us)
+      |32.2x slower
 
       |pie
-      |6.2ms
-      |2.35s
-      |377.7x faster
+      |2.1ms (p95 2.9ms)
+      |56us (p95 150us)
+      |37.8x slower
 |===
 
-*Average speedup:* 197.3x faster
+*Average median speedup:* 35.3x slower
 
 == Batch Rendering Performance
 
@@ -84,42 +87,55 @@ Performance rendering 50 diagrams:
 |Metric |Etassia |Mermaid.js
 
 |Total Time
-|593.7ms
-|91.25s
+|270.65ms
+|8.55ms
 
 |Per Diagram
-|11.9ms
-|1.83s
+|5.41ms
+|171us
 
 |Throughput
-|84.2 diagrams/sec
-|0.5 diagrams/sec
-|===
+|184.7 diagrams/sec
+|5845.6 diagrams/sec
 
-*Batch speedup:* 153.7x faster
+|Speedup
+|31.6x slower
+|-
+|===
 
 
 
 == Startup Time
 
-Cold start performance (time to render first diagram):
+Fresh process startup (time to import and render the first flowchart, average):
 
 [cols="2,2"]
 |===
 |Tool |Average Startup Time
 
 |Etassia
-|2.84s
+|1.342s
 
 |Mermaid.js
-|1.38s
+|83.32ms
 |===
 
-*Startup speedup:* 2.1x slower
+*Startup speedup:* 16.1x slower
 
 == Memory Usage
 
-Note: Memory usage was not measured in this run
+Peak resident set size around one fresh render:
+
+[cols="2,2"]
+|===
+|Tool |Peak RSS
+
+|Etassia
+|124.5 MiB (130564096 bytes)
+
+|Mermaid.js
+|62.4 MiB (65437696 bytes)
+|===
 
 
 
@@ -129,12 +145,11 @@ Note: Memory usage was not measured in this run
 
 *Measured Results:*
 
-. *Rendering Speed:* 197.3x faster on average for single diagrams
-. *Batch Processing:* 153.7x faster for rendering 50 diagrams
-. *Startup Time (cold start):* 2.1x slower
-. *Dependencies:* No Node.js, Puppeteer, or Chrome required
-
-
+. *Rendering Speed:* 35.3x slower median warm rendering on average for single diagrams
+. *Batch Processing:* 31.6x slower for rendering 50 diagrams
+. *Startup Time (cold start):* 16.1x slower
+. *Peak RSS:* Etassia 124.5 MiB (130564096 bytes), Mermaid 62.4 MiB (65437696 bytes)
+. *Dependencies:* No browser or Chromium required for either tool in this configuration
 
 === Architectural Differences
 
@@ -142,24 +157,25 @@ These are structural facts about the two tools, not a restatement of the
 measured numbers above -- a difference here does not imply a "faster" result
 on every metric or every machine.
 
-. *No Browser Overhead:* Direct SVG generation without browser engine
-. *Native Ruby:* No V8/Node.js context switching
-. *Parslet-Based Parsers:* No separate JS runtime for grammar parsing
-. *No IPC:* Everything runs in a single process
-. *No Chrome instance required* (memory usage itself was not measured in this run)
+. *No Browser Overhead:* Both tools render without a browser in this run;
+  Mermaid was exercised through its DOM-free deterministic Node API.
+. *No Node.js Runtime Required for Etassia:* Etassia renders in Ruby (or
+  the optional Rust native runtime); the comparison includes Node process
+  startup for Mermaid.
+. *In-Process SVG Generation:* No IPC or separate browser process per diagram.
+. *Batch Rendering:* One Ruby process renders all diagrams in the batch.
 
 === Where This Can Matter
 
-. *CI/CD Pipelines:* Fewer runtime dependencies to install in a build image
-. *Batch Documentation Generation:* No per-process browser-launch overhead
-. *Server-Side Rendering:* No browser process to launch per request
-. *Ruby-Native Applications:* No external dependencies
+. *CI/CD Pipelines:* No Chromium or browser binary to install for Etassia.
+. *Batch Documentation Generation:* No per-diagram process launch overhead.
+. *Server-Side Rendering:* In-process rendering inside a Ruby application.
 
 === When to Consider Mermaid.js
 
-. *Interactive Features:* Browser-based editing and interaction
-. *Live Preview:* Real-time diagram editing
-. *Client-Side Rendering:* When rendering must happen in browser
+. *Interactive Features:* Browser-based editing and interaction.
+. *Live Preview:* Real-time diagram editing in a browser.
+. *Client-Side Rendering:* When rendering must happen in the browser.
 
 == Reproduction
 
@@ -167,8 +183,8 @@ To reproduce these benchmarks:
 
 [source,shell]
 ----
-# Install mermaid-cli (optional but recommended for comparison)
-npm install -g @mermaid-js/mermaid-cli
+# Install the pinned Mermaid 13 oracle dependency (no Chromium)
+npm ci
 
 # Run full benchmark
 bundle exec rake benchmark:compare
@@ -179,12 +195,12 @@ bundle exec rake benchmark:quick
 
 == Conclusion
 
-Measured against mermaid-cli (mmdc) on this machine:
+Measured against Mermaid 13.0.0 deterministic Node on this machine:
 
-* **197.3x faster** rendering, averaged over the sample diagrams above
-* **Cold start: 2.1x slower** than launching mmdc (Etassia pays Ruby interpreter + gem load per process; mmdc's Node process starts faster here)
-* **Memory usage:** not measured in this run
-* **Native Ruby integration** (no Node.js required at render time)
+* **35.3x slower** warm rendering, averaged over the sample diagrams above
+* **Cold start: 16.1x slower** than launching Mermaid in a fresh Node process
+* **Peak RSS:** Etassia 124.5 MiB (130564096 bytes), Mermaid 62.4 MiB (65437696 bytes)
+* **In-process Ruby integration** (no Node.js required at render time)
 
 These are single-machine measurements from one run, not a general claim; reproduce
 with the commands above before citing a number elsewhere.
@@ -192,40 +208,3 @@ with the commands above before citing a number elsewhere.
 ---
 
 _Benchmark generated by Etassia Performance Suite_
-
-== Measured snapshot (2027-01-01)
-
-Hardware: Apple M1 Max, Node 24.24.0. Method: warm-up + 100 distinct simple flowchart
-sources in one Node process, after measuring module import and first render
-(including wasm instantiation); RSS from `process.memoryUsage()`.
-
-[cols="3,3,3"]
-|===
-|Metric |Etassia 0.1.4 (wasm) |Mermaid 13.0.0 deterministic Node
-
-|Module import
-|~6 ms
-|~697 ms
-
-|First render (cold, incl. wasm instantiation)
-|~807 ms
-|~1435 ms
-
-|Warm render median
-|~0.19 ms
-|~0.26 ms
-
-|Resident memory (RSS)
-|~110 MB
-|~158 MB
-
-|Published package artifact
-|3.18 MB gzip wasm + 3 KB JS
-|17 MB unpacked npm package
-|===
-
-Version matrix recorded for comparison: Mermaid 13.0.0, PlantUML 1.2026.10,
-Graphviz 16.1.3, D2 0.12 and Structurizr vNext. Only tools runnable in this
-environment were measured; vendor numbers are not copied into Etassia results.
-The earlier mmdc 11.12.0 / Chromium tables above remain as a historical
-baseline and are not the current comparison.
