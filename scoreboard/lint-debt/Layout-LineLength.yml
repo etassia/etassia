@@ -5,7 +5,7 @@ rows:
 - file: lib/etassia/mcp_server.rb
   count: 7
 - file: lib/etassia/notation/d2.rb
-  count: 17
+  count: 16
 - file: lib/etassia/notation/dot.rb
   count: 10
 - file: lib/etassia/notation/structurizr.rb
