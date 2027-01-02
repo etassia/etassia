@@ -103,9 +103,9 @@ No caching layer or plugin system exists yet.
 * **No Browser** - No Puppeteer/headless Chrome
 * **Native Ruby** - First-class Ruby integration
 
-A dated Apple M2 comparison run and the commands used to reproduce it are published
-in the link:../../performance-benchmark/[Performance Benchmark report]. It did not
-measure memory and does not establish a machine-independent speed multiplier.
+A dated Apple M5 Max comparison run and the commands used to reproduce it are published
+in the link:../../performance-benchmark/[Performance Benchmark report]. It records median and p95 warm timings, cold-process startup, batch throughput
+and peak RSS, and does not establish a machine-independent speed multiplier.
 
 == Extensibility
 

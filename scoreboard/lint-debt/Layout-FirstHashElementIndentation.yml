@@ -1,0 +1,4 @@
+cop: Layout/FirstHashElementIndentation
+rows:
+- file: tasks/benchmark.rake
+  count: 2

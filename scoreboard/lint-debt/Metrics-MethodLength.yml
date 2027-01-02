@@ -10,3 +10,5 @@ rows:
   count: 17
 - file: lib/etassia/notation/structurizr.rb
   count: 26
+- file: tasks/benchmark.rake
+  count: 9

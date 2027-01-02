@@ -47,19 +47,19 @@ Etassia's reference parser and renderer read Mermaid.js syntax in Ruby; an optio
 |Optional native engine; no Node.js or Java required
 
 |**File Size**
-|~3.4 MB (mermaid.min.js in mermaid-cli 11.12.0)
+|See the linked dated report
 |Ruby gem
 |Not benchmarked
 
 |**Startup Time**
 |Measured in the linked dated Etassia report
 |Measured in the linked dated Etassia report
-|One Apple M2 run; see Performance Comparison below
+|One Apple M5 Max run (2027-01-02); see Performance Comparison below
 
 |**Memory Usage**
 |Not benchmarked
 |Not benchmarked
-|The recorded Etassia run did not measure memory
+|Measured as peak RSS in the linked report
 
 |**Interactive Features**
 |Supported
@@ -293,12 +293,13 @@ class styles to output. Use the theme system for consistent styling.
 === Performance Comparison
 
 The `benchmark:compare` and `benchmark:quick` rake tasks run against
-`Etassia.render`. One dated Apple M2 comparison with mermaid-cli, its method,
-and reproduction commands is published in the
-link:../../performance-benchmark/[Performance Benchmark report]. That report did
-not measure memory, and one machine's result is not a general performance
-guarantee. Etassia's lack of a browser or Node.js dependency remains a
-structural difference, not itself a timing measurement.
+`Etassia.render`. One dated Apple M5 Max comparison with Mermaid 13.0.0's
+deterministic Node API, its method, and reproduction commands is published in
+the link:../../performance-benchmark/[Performance Benchmark report]. It records
+median and p95 warm timings, fresh-process startup, batch throughput and peak
+RSS; one machine's result is not a general performance guarantee. Etassia's
+lack of a browser or Node.js dependency at render time remains a structural
+difference, not itself a timing measurement.
 
 === Migration Benefits
 
@@ -362,7 +363,7 @@ rake mermaid:validate
 
 # Compare output with Mermaid.js
 etassia render diagram.mmd -o etassia-output.svg
-# Compare with mermaid-cli output
+# Compare with Mermaid oracle output
 ----
 
 === Future Compatibility

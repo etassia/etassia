@@ -1,0 +1,4 @@
+cop: Performance/StringInclude
+rows:
+- file: tasks/benchmark.rake
+  count: 1

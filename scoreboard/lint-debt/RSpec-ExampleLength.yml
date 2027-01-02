@@ -1,5 +1,7 @@
 cop: RSpec/ExampleLength
 rows:
+- file: spec/docs/performance_benchmark_truth_spec.rb
+  count: 1
 - file: spec/etassia/cli_notation_spec.rb
   count: 1
 - file: spec/etassia/coverage_branch_closures_spec.rb
@@ -24,3 +26,5 @@ rows:
   count: 16
 - file: spec/etassia/notation_spec.rb
   count: 1
+- file: spec/rake/dsl_benchmark_spec.rb
+  count: 3
