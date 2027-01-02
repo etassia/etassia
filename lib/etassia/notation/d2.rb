@@ -1010,9 +1010,16 @@ module Etassia
 
           v = paint_value(value)
           return false if v.empty?
-          return false if v.match?(/[\s,;'"<>{}|]/)
 
-          v.match?(/\A#[0-9A-Fa-f]{3,8}\z/) || v.match?(/\A(?:rgb|rgba|hsl|hsla)\([^)]*\)\z/) || v.match?(/\A[a-zA-Z][a-zA-Z0-9-]*\z/)
+          if v.start_with?("#")
+            hex = v[1..]
+            return [3, 4, 6, 8].include?(hex.length) &&
+                hex.match?(/\A[0-9A-Fa-f]+\z/)
+          end
+          color_fn = /\A(?:rgb|rgba|hsl|hsla)\([^()"';<>{}|]*\)\z/
+          return true if v.match?(color_fn)
+
+          v.match?(/\A[a-zA-Z][a-zA-Z0-9-]*\z/)
         end
 
         def paint_value(value)

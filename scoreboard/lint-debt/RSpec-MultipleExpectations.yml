@@ -11,7 +11,7 @@ rows:
 - file: spec/etassia/metadata_spec.rb
   count: 2
 - file: spec/etassia/notation/d2_spec.rb
-  count: 13
+  count: 14
 - file: spec/etassia/notation/dot_spec.rb
   count: 5
 - file: spec/etassia/notation/mermaid/theme_config_spec.rb

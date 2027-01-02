@@ -315,7 +315,30 @@ RSpec.describe Etassia::Notation::D2 do
       expect(out).to include("accTitle: Title", "accDescr: Desc", "Foo label")
       expect(out).to include("fill:none", "stroke:none")
       expect(out).to include("style f fill:blue", "style t fill:none,stroke:none")
-      expect(out).to include("style a fill:none,stroke:none", "style b fill:#123456")
+      expect(out).to include("style a fill:rgb(1,2,3),stroke:none", "style b fill:#123456")
+    end
+
+    it "accepts CSS color functions and strict hex paints" do
+      source = <<~D2
+        direction: right
+        a: "A" { style.fill: "rgb(1, 2, 3)" }
+        b: "B" { style.fill: "rgba(1,2,3,0.5)" }
+        c: "C" { style.fill: "hsl(120, 50%, 50%)" }
+        d: "D" { style.fill: "hsla(120,50%,50%,0.5)" }
+        e: "E" { style.fill: "#abcd" }
+        f: "F" { style.fill: "#12345678" }
+        g: "G" { style.fill: "#12345" }
+        h: "H" { style.fill: "rgb(1;2)" }
+        i: "I" { style.fill: "rgb(1,2,3) bad" }
+      D2
+      out = translate(source)
+
+      expect(out).to include("style a fill:rgb(1, 2, 3)")
+      expect(out).to include("style b fill:rgba(1,2,3,0.5)")
+      expect(out).to include("style c fill:hsl(120, 50%, 50%)")
+      expect(out).to include("style d fill:hsla(120,50%,50%,0.5)")
+      expect(out).to include("style e fill:#abcd", "style f fill:#12345678")
+      expect(out).not_to include("style g", "style h", "style i")
     end
 
     it "deduplicates identifiers and resolves parent references" do
