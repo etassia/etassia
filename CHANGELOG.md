@@ -22,6 +22,12 @@ number makes is in [VERSIONING.md](VERSIONING.md).
 
 ## [Unreleased]
 
+## [0.3.7] - 2027-01-02
+
+### Changed
+
+- `benchmark:compare` and `benchmark:quick` now compare against pinned Mermaid 13.0.0 through its deterministic, DOM-free Node API instead of mermaid-cli/Chromium, and record warm median/p95, fresh-process startup, deterministic batch throughput and peak RSS; the generated report and JSON are dated single-machine snapshots.
+
 ## [0.1.6] - 2027-01-02
 
 ### Added
